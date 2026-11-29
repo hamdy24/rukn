@@ -1,0 +1,152 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../spaces/spaces_providers.dart';
+import 'inventory_item.dart';
+import 'inventory_providers.dart';
+
+/// Inventory list for the active space (FR-INV-01…03).
+class InventoryScreen extends ConsumerWidget {
+  const InventoryScreen({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final spacesAsync = ref.watch(spacesProvider);
+    final activeSpaceId =
+        ref.watch(lastActiveSpaceIdProvider).value ?? '';
+
+    return Scaffold(
+      appBar: AppBar(title: const Text('Inventory')),
+      body: spacesAsync.when(
+        loading: () => const Center(child: CircularProgressIndicator()),
+        error: (e, _) => Center(child: Text('Could not load: $e')),
+        data: (spaces) {
+          if (spaces.isEmpty) return const _NoSpaces();
+          final spaceId = activeSpaceId.isEmpty ? spaces.first.id : activeSpaceId;
+          return _ItemList(spaceId: spaceId);
+        },
+      ),
+      floatingActionButton: FloatingActionButton(
+        onPressed: () => _promptAdd(context, ref, activeSpaceId),
+        child: const Icon(Icons.add),
+      ),
+    );
+  }
+
+  Future<void> _promptAdd(
+    BuildContext context,
+    WidgetRef ref,
+    String spaceId,
+  ) async {
+    final controller = TextEditingController();
+    final name = await showDialog<String>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text('Add item'),
+        content: TextField(
+          controller: controller,
+          autofocus: true,
+          decoration: const InputDecoration(labelText: 'Item name'),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext),
+            child: const Text('Cancel'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(dialogContext, controller.text),
+            child: const Text('Add'),
+          ),
+        ],
+      ),
+    );
+    if (!context.mounted || name == null || name.trim().isEmpty) return;
+    if (spaceId.isEmpty) return;
+    final messenger = ScaffoldMessenger.of(context);
+    try {
+      await ref
+          .read(inventoryRepositoryProvider)
+          .createItem(spaceId: spaceId, name: name.trim());
+    } catch (e) {
+      messenger.showSnackBar(SnackBar(content: Text('$e')));
+    }
+  }
+}
+
+class _NoSpaces extends StatelessWidget {
+  const _NoSpaces();
+
+  @override
+  Widget build(BuildContext context) {
+    return const Center(
+      child: Padding(
+        padding: EdgeInsets.all(24),
+        child: Text('Create or join a space first.', textAlign: TextAlign.center),
+      ),
+    );
+  }
+}
+
+class _ItemList extends ConsumerWidget {
+  const _ItemList({required this.spaceId});
+
+  final String spaceId;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final itemsAsync = ref.watch(itemsProvider(spaceId));
+
+    return itemsAsync.when(
+      loading: () => const Center(child: CircularProgressIndicator()),
+      error: (e, _) => Center(child: Text('Could not load items: $e')),
+      data: (items) => items.isEmpty
+          ? const Center(child: Text('No items yet — add one.'))
+          : ListView.builder(
+              itemCount: items.length,
+              itemBuilder: (context, index) {
+                final item = items[index];
+                return ListTile(
+                  title: Text(item.name),
+                  subtitle: Text(
+                    '${item.priority.name.toUpperCase()}'
+                    '${item.remainingQuantity != null ? ' · ${item.remainingQuantity} ${item.remainingUnit ?? ''}' : ''}',
+                  ),
+                  trailing: _StatusChip(item: item),
+                  onTap: () => ref
+                      .read(inventoryRepositoryProvider)
+                      .toggleStatus(item),
+                );
+              },
+            ),
+    );
+  }
+}
+
+class _StatusChip extends StatelessWidget {
+  const _StatusChip({required this.item});
+
+  final InventoryItem item;
+
+  @override
+  Widget build(BuildContext context) {
+    final (label, color) = switch (item.stockStatus) {
+      StockStatus.inStock => (
+          'IN STOCK',
+          Theme.of(context).colorScheme.primary,
+        ),
+      StockStatus.lowStock => (
+          'LOW',
+          Theme.of(context).colorScheme.tertiary,
+        ),
+      StockStatus.outOfStock => (
+          'OUT',
+          Theme.of(context).colorScheme.error,
+        ),
+    };
+    return Chip(
+      label: Text(label),
+      side: BorderSide(color: color),
+      labelStyle: TextStyle(color: color, fontSize: 12),
+    );
+  }
+}
