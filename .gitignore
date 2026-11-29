@@ -54,6 +54,7 @@ TODO.md
 .env
 .env.*
 *.env.local
+config.json
 secrets/
 **/google-services.json
 **/GoogleService-Info.plist
