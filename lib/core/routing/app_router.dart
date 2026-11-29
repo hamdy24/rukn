@@ -5,6 +5,7 @@ import '../../features/auth/auth_providers.dart';
 import '../../features/auth/auth_screen.dart';
 import '../../features/home/home_screen.dart';
 import '../../features/inventory/inventory_screen.dart';
+import '../../features/shopping/shopping_screen.dart';
 import '../../features/spaces/spaces_screen.dart';
 import '../config/app_config.dart';
 
@@ -43,6 +44,11 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/inventory',
         name: 'inventory',
         builder: (context, state) => const InventoryScreen(),
+      ),
+      GoRoute(
+        path: '/shopping',
+        name: 'shopping',
+        builder: (context, state) => const ShoppingScreen(),
       ),
     ],
   );
