@@ -69,6 +69,12 @@ class HomeScreen extends ConsumerWidget {
             subtitle: 'Switch, create, or join a shared space',
             onTap: () => context.go('/spaces'),
           ),
+          _NavCard(
+            icon: Icons.notifications_outlined,
+            title: 'Activity',
+            subtitle: 'What everyone did, and notification settings',
+            onTap: () => context.go('/activity'),
+          ),
         ],
       ),
     );

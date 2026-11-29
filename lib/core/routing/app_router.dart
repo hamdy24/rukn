@@ -6,6 +6,7 @@ import '../../features/auth/auth_screen.dart';
 import '../../features/history/history_screen.dart';
 import '../../features/home/home_screen.dart';
 import '../../features/inventory/inventory_screen.dart';
+import '../../features/notifications/activity_screen.dart';
 import '../../features/shopping/shopping_screen.dart';
 import '../../features/spaces/spaces_screen.dart';
 import '../config/app_config.dart';
@@ -55,6 +56,11 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/history',
         name: 'history',
         builder: (context, state) => const HistoryScreen(),
+      ),
+      GoRoute(
+        path: '/activity',
+        name: 'activity',
+        builder: (context, state) => const ActivityScreen(),
       ),
     ],
   );
