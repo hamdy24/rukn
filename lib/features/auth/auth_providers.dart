@@ -1,0 +1,25 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
+
+import '../../core/config/app_config.dart';
+import 'auth_repository.dart';
+
+final authRepositoryProvider = Provider<AuthRepository>((ref) {
+  if (!AppConfig.hasSupabaseConfig) {
+    throw StateError('Supabase not configured (config.json missing)');
+  }
+  return AuthRepository(Supabase.instance.client);
+});
+
+/// Current session user; null when signed out or Supabase unconfigured.
+final currentUserProvider = Provider<User?>((ref) {
+  if (!AppConfig.hasSupabaseConfig) return null;
+  return ref.watch(authRepositoryProvider).currentUser;
+});
+
+/// Emits on every auth state change — drives the route guard.
+/// Unconfigured Supabase yields an empty (never-emitting) stream.
+final authStateChangesProvider = StreamProvider<AuthState>((ref) {
+  if (!AppConfig.hasSupabaseConfig) return const Stream.empty();
+  return ref.watch(authRepositoryProvider).authStateChanges;
+});

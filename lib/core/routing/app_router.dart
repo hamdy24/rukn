@@ -1,15 +1,43 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/auth/auth_providers.dart';
+import '../../features/auth/auth_screen.dart';
 import '../../features/home/home_screen.dart';
+import '../config/app_config.dart';
 
 /// Root router — grows per milestone (see extras/IMPLEMENTATION_PLAN.md).
-final GoRouter appRouter = GoRouter(
-  initialLocation: '/',
-  routes: [
-    GoRoute(
-      path: '/',
-      name: 'home',
-      builder: (context, state) => const HomeScreen(),
-    ),
-  ],
-);
+///
+/// Guard (FR-AUTH-01): signed-out users go to /auth. When Supabase isn't
+/// configured (tests, local shells) the guard is inert and / renders directly.
+final routerProvider = Provider<GoRouter>((ref) {
+  final router = GoRouter(
+    initialLocation: '/',
+    redirect: (context, state) {
+      if (!AppConfig.hasSupabaseConfig) return null;
+      final signedIn = ref.read(currentUserProvider) != null;
+      final onAuth = state.matchedLocation == '/auth';
+      if (!signedIn && !onAuth) return '/auth';
+      if (signedIn && onAuth) return '/';
+      return null;
+    },
+    routes: [
+      GoRoute(
+        path: '/',
+        name: 'home',
+        builder: (context, state) => const HomeScreen(),
+      ),
+      GoRoute(
+        path: '/auth',
+        name: 'auth',
+        builder: (context, state) => const AuthScreen(),
+      ),
+    ],
+  );
+
+  // Re-run redirects whenever the session appears/disappears/refreshes.
+  ref.listen(authStateChangesProvider, (_, _) => router.refresh());
+  ref.onDispose(router.dispose);
+
+  return router;
+});
