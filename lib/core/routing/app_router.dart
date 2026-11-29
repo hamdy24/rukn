@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import '../../features/auth/auth_providers.dart';
 import '../../features/auth/auth_screen.dart';
 import '../../features/home/home_screen.dart';
+import '../../features/spaces/spaces_screen.dart';
 import '../config/app_config.dart';
 
 /// Root router — grows per milestone (see extras/IMPLEMENTATION_PLAN.md).
@@ -31,6 +32,11 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/auth',
         name: 'auth',
         builder: (context, state) => const AuthScreen(),
+      ),
+      GoRoute(
+        path: '/spaces',
+        name: 'spaces',
+        builder: (context, state) => const SpacesScreen(),
       ),
     ],
   );

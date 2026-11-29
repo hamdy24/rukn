@@ -1,0 +1,41 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
+
+import '../../core/config/app_config.dart';
+import 'space_model.dart';
+import 'spaces_repository.dart';
+
+const _kLastSpaceKey = 'last_active_space_id';
+
+final spacesRepositoryProvider = Provider<SpacesRepository>((ref) {
+  if (!AppConfig.hasSupabaseConfig) {
+    throw StateError('Supabase not configured (config.json missing)');
+  }
+  return SpacesRepository(Supabase.instance.client);
+});
+
+/// Live list of spaces the signed-in user belongs to (FR-SPC-01).
+final spacesProvider = StreamProvider<List<Space>>((ref) {
+  if (!AppConfig.hasSupabaseConfig) return const Stream.empty();
+  return ref.watch(spacesRepositoryProvider).watchMySpaces();
+});
+
+/// Last active space, persisted across restarts (FR-SPC-04).
+final lastActiveSpaceIdProvider =
+    AsyncNotifierProvider<LastActiveSpaceNotifier, String?>(
+    LastActiveSpaceNotifier.new);
+
+class LastActiveSpaceNotifier extends AsyncNotifier<String?> {
+  @override
+  Future<String?> build() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getString(_kLastSpaceKey);
+  }
+
+  Future<void> select(String spaceId) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(_kLastSpaceKey, spaceId);
+    state = AsyncData(spaceId);
+  }
+}

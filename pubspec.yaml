@@ -39,6 +39,7 @@ dependencies:
   intl: any
   flutter_riverpod: any
   go_router: any
+  shared_preferences: any
   supabase_flutter: any
 
 dev_dependencies:
