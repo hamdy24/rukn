@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/offline/offline_queue.dart';
 import '../../core/utils/currency.dart';
+import '../categories/categories_providers.dart';
 import '../inventory/inventory_item.dart';
 import '../inventory/inventory_providers.dart';
 import '../spaces/spaces_providers.dart';
@@ -75,6 +76,7 @@ class _ShoppingList extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final itemsAsync = ref.watch(itemsProvider(spaceId));
+    final categories = ref.watch(categoriesProvider(spaceId)).value ?? const [];
 
     return itemsAsync.when(
       loading: () => const Center(child: CircularProgressIndicator()),
@@ -115,19 +117,18 @@ class _ShoppingList extends ConsumerWidget {
               child: ListView(
                 children: [
                   for (final entry in groups) ...[
-                    if (entry.key != null)
-                      Padding(
-                        padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
-                        child: Text(
-                          entry.key!,
-                          style: Theme.of(context)
-                              .textTheme
-                              .labelLarge
-                              ?.copyWith(
-                                color: Theme.of(context).colorScheme.primary,
-                              ),
-                        ),
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
+                      child: Text(
+                        categoryLabel(categories, entry.key),
+                        style: Theme.of(context)
+                            .textTheme
+                            .labelLarge
+                            ?.copyWith(
+                              color: Theme.of(context).colorScheme.primary,
+                            ),
                       ),
+                    ),
                     for (final item in entry.value)
                       _ShoppingTile(item: item),
                   ],

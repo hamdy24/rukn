@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/offline/offline_queue.dart';
+import '../categories/manage_categories_dialog.dart';
 import '../spaces/spaces_providers.dart';
 import 'inventory_item.dart';
 import 'inventory_providers.dart';
@@ -20,7 +21,22 @@ class InventoryScreen extends ConsumerWidget {
         resolveActiveSpaceId(spacesAsync.value ?? const [], storedSpaceId);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Inventory')),
+      appBar: AppBar(
+        title: const Text('Inventory'),
+        actions: [
+          IconButton(
+            tooltip: 'Categories',
+            icon: const Icon(Icons.category_outlined),
+            onPressed: spaceId.isEmpty
+                ? null
+                : () => showDialog<void>(
+                      context: context,
+                      builder: (_) =>
+                          ManageCategoriesDialog(spaceId: spaceId),
+                    ),
+          ),
+        ],
+      ),
       body: spacesAsync.when(
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (e, _) => Center(child: Text('Could not load: $e')),
