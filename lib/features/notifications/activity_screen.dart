@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
+import '../../core/widgets/ledger_art.dart';
+import '../../core/widgets/mistara.dart';
 import '../spaces/spaces_providers.dart';
 import 'notifications_providers.dart';
 
@@ -20,7 +23,18 @@ class ActivityScreen extends ConsumerWidget {
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (e, _) => Center(child: Text('Could not load: $e')),
         data: (spaces) {
-          if (spaces.isEmpty) return const Center(child: Text('No spaces yet.'));
+          if (spaces.isEmpty) {
+            return EmptyLedger(
+              art: const CornerArt(),
+              title: 'No space yet',
+              body: 'Activity and notification settings live inside a '
+                  'space — create your corner or join your partner\u2019s.',
+              action: FilledButton(
+                onPressed: () => context.push('/spaces'),
+                child: const Text('Open spaces'),
+              ),
+            );
+          }
           final spaceId =
               resolveActiveSpaceId(spaces, storedSpaceId);
           final muted =
@@ -28,6 +42,7 @@ class ActivityScreen extends ConsumerWidget {
 
           return Column(
             children: [
+              SectionHeading('Notify me', first: true),
               ListTile(
                 leading: const Icon(Icons.notifications_outlined),
                 title: const Text('Mute notifications for this space'),
@@ -38,6 +53,7 @@ class ActivityScreen extends ConsumerWidget {
                           .toggleMute(spaceId),
                 ),
               ),
+              const Divider(),
               ListTile(
                 leading: const Icon(Icons.priority_high),
                 title: const Text('URGENT items only'),
@@ -48,7 +64,7 @@ class ActivityScreen extends ConsumerWidget {
                           .setUrgentOnly(v),
                 ),
               ),
-              const Divider(),
+              SectionHeading('The log'),
               Expanded(
                 child: _EventList(spaceId: spaceId),
               ),
@@ -73,7 +89,12 @@ class _EventList extends ConsumerWidget {
       loading: () => const Center(child: CircularProgressIndicator()),
       error: (e, _) => Center(child: Text('Could not load activity: $e')),
       data: (events) => events.isEmpty
-          ? const Center(child: Text('No activity yet.'))
+          ? EmptyLedger(
+              art: const CornerArt(),
+              title: 'Nothing has happened yet',
+              body: 'When someone adds, edits, or buys something, the '
+                  'line appears here — the household\u2019s trail of hands.',
+            )
           : ListView.separated(
               itemCount: events.length,
               separatorBuilder: (_, _) => const Divider(height: 1),

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/widgets/ledger_art.dart';
 import 'auth_providers.dart';
 
 /// Email/password sign-in and sign-up (FR-AUTH-01).
@@ -67,12 +68,27 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
+                  const InkWordReveal(
+                    word: 'ركن',
+                    fontSize: 64,
+                    duration: Duration(milliseconds: 1300),
+                  ),
+                  const SizedBox(height: 4),
                   Text(
                     'Rukn',
                     textAlign: TextAlign.center,
-                    style: Theme.of(context).textTheme.headlineMedium,
+                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                          letterSpacing: 6,
+                          color: Theme.of(context).colorScheme.onSurfaceVariant,
+                        ),
                   ),
-                  const SizedBox(height: 32),
+                  const SizedBox(height: 6),
+                  Container(
+                    width: 96,
+                    height: 1,
+                    color: Theme.of(context).colorScheme.outline,
+                  ),
+                  const SizedBox(height: 28),
                   TextFormField(
                     controller: _emailController,
                     keyboardType: TextInputType.emailAddress,

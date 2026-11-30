@@ -1,13 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../core/offline/offline_queue.dart';
+import '../../core/theme/app_theme.dart';
+import '../../core/widgets/ledger_art.dart';
+import '../../core/widgets/mistara.dart';
 import '../categories/manage_categories_dialog.dart';
 import '../spaces/spaces_providers.dart';
 import 'inventory_item.dart';
 import 'inventory_providers.dart';
 
-/// Inventory list for the active space (FR-INV-01…03).
+/// Inventory list for the active space (FR-INV-01…03) — ruled ledger rows
+/// with status stamps, one hint at the point of use, illustrated empties.
 class InventoryScreen extends ConsumerWidget {
   const InventoryScreen({super.key});
 
@@ -48,49 +53,50 @@ class InventoryScreen extends ConsumerWidget {
       floatingActionButton: FloatingActionButton(
         onPressed: spaceId.isEmpty
             ? null
-            : () => _promptAdd(context, ref, spaceId),
+            : () => promptAddItem(context, ref, spaceId),
         child: const Icon(Icons.add),
       ),
     );
   }
+}
 
-  Future<void> _promptAdd(
-    BuildContext context,
-    WidgetRef ref,
-    String spaceId,
-  ) async {
-    final controller = TextEditingController();
-    final name = await showDialog<String>(
-      context: context,
-      builder: (dialogContext) => AlertDialog(
-        title: const Text('Add item'),
-        content: TextField(
-          controller: controller,
-          autofocus: true,
-          decoration: const InputDecoration(labelText: 'Item name'),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(dialogContext),
-            child: const Text('Cancel'),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(dialogContext, controller.text),
-            child: const Text('Add'),
-          ),
-        ],
+/// Add-item dialog, shared by the FAB and the empty-state CTA.
+Future<void> promptAddItem(
+  BuildContext context,
+  WidgetRef ref,
+  String spaceId,
+) async {
+  if (spaceId.isEmpty) return;
+  final controller = TextEditingController();
+  final name = await showDialog<String>(
+    context: context,
+    builder: (dialogContext) => AlertDialog(
+      title: const Text('Add item'),
+      content: TextField(
+        controller: controller,
+        autofocus: true,
+        decoration: const InputDecoration(labelText: 'Item name'),
       ),
-    );
-    if (!context.mounted || name == null || name.trim().isEmpty) return;
-    if (spaceId.isEmpty) return;
-    final messenger = ScaffoldMessenger.of(context);
-    try {
-      await ref
-          .read(inventoryRepositoryProvider)
-          .createItem(spaceId: spaceId, name: name.trim());
-    } catch (e) {
-      messenger.showSnackBar(SnackBar(content: Text('$e')));
-    }
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(dialogContext),
+          child: const Text('Cancel'),
+        ),
+        FilledButton(
+          onPressed: () => Navigator.pop(dialogContext, controller.text),
+          child: const Text('Add'),
+        ),
+      ],
+    ),
+  );
+  if (!context.mounted || name == null || name.trim().isEmpty) return;
+  final messenger = ScaffoldMessenger.of(context);
+  try {
+    await ref
+        .read(inventoryRepositoryProvider)
+        .createItem(spaceId: spaceId, name: name.trim());
+  } catch (e) {
+    messenger.showSnackBar(SnackBar(content: Text('$e')));
   }
 }
 
@@ -99,10 +105,14 @@ class _NoSpaces extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Center(
-      child: Padding(
-        padding: EdgeInsets.all(24),
-        child: Text('Create or join a space first.', textAlign: TextAlign.center),
+    return EmptyLedger(
+      art: const CornerArt(),
+      title: 'No space yet',
+      body: 'Inventory lives inside a space. Create your home\u2019s corner '
+          'or join your partner\u2019s first.',
+      action: FilledButton(
+        onPressed: () => context.push('/spaces'),
+        child: const Text('Open spaces'),
       ),
     );
   }
@@ -116,85 +126,126 @@ class _ItemList extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final itemsAsync = ref.watch(itemsProvider(spaceId));
+    final theme = Theme.of(context);
 
     return itemsAsync.when(
       loading: () => const Center(child: CircularProgressIndicator()),
       error: (e, _) => Center(child: Text('Could not load items: $e')),
-      data: (items) => items.isEmpty
-          ? const Center(child: Text('No items yet — add one.'))
-          : ListView.builder(
-              itemCount: items.length,
-              itemBuilder: (context, index) {
-                final item = items[index];
-                return ListTile(
-                  title: Text(item.name),
-                  subtitle: Text(
-                    '${item.priority.name.toUpperCase()}'
-                    '${item.remainingQuantity != null ? ' · ${item.remainingQuantity} ${item.remainingUnit ?? ''}' : ''}',
-                  ),
-                  trailing: _StatusChip(item: item),
-                  onTap: () => _toggle(context, ref, item),
-                );
-              },
+      data: (items) {
+        if (items.isEmpty) {
+          return EmptyLedger(
+            art: const ShelfArt(),
+            title: 'The shelf is bare',
+            body: 'Add what your home keeps — staples, cleaners, '
+                'anything. Status and priority turn it into a shopping '
+                'list by itself.',
+            action: FilledButton.icon(
+              onPressed: () => promptAddItem(context, ref, spaceId),
+              icon: const Icon(Icons.add),
+              label: const Text('Add your first item'),
             ),
-    );
-  }
-
-  /// 1-tap status toggle (FR-INV-03); queues the mutation when offline.
-  Future<void> _toggle(
-    BuildContext context,
-    WidgetRef ref,
-    InventoryItem item,
-  ) async {
-    final messenger = ScaffoldMessenger.of(context);
-    try {
-      await ref.read(inventoryRepositoryProvider).toggleStatus(item);
-    } catch (e) {
-      if (isNetworkError(e)) {
-        await ref.read(offlineQueueProvider).enqueue({
-          'op': 'toggle',
-          'item_id': item.itemId,
-          'space_id': item.spaceId,
-          'stock_status': item.nextStatus.stockStatus.value,
-          'at': DateTime.now().toIso8601String(),
-        });
-        messenger.showSnackBar(
-          const SnackBar(
-            content: Text('Offline — will sync when back online'),
-          ),
+          );
+        }
+        return Column(
+          children: [
+            DismissibleHint(
+              flagKey: 'hint_inv_toggle',
+              message: 'Tap a row to flip its status (IN \u2194 LOW \u2194 '
+                  'OUT). Anything not IN lands on Shopping automatically.',
+            ),
+            SectionHeading('All items',
+                trailing: Text(
+                  '${items.length}',
+                  style: theme.textTheme.labelLarge
+                      ?.copyWith(color: theme.colorScheme.primary),
+                )),
+            Expanded(
+              child: ListView.separated(
+                itemCount: items.length,
+                separatorBuilder: (_, _) =>
+                    Divider(indent: 20, endIndent: 20, height: 1),
+                itemBuilder: (context, index) {
+                  final item = items[index];
+                  return _ItemRow(item: item, onTap: () => toggleItem(context, ref, item));
+                },
+              ),
+            ),
+          ],
         );
-      } else {
-        messenger.showSnackBar(SnackBar(content: Text('$e')));
-      }
-    }
+      },
+    );
   }
 }
 
-class _StatusChip extends StatelessWidget {
-  const _StatusChip({required this.item});
+class _ItemRow extends StatelessWidget {
+  const _ItemRow({required this.item, required this.onTap});
 
   final InventoryItem item;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    final (label, color) = switch (item.stockStatus) {
-      StockStatus.inStock => (
-          'IN STOCK',
-          Theme.of(context).colorScheme.primary,
-        ),
-      StockStatus.lowStock => (
-          'LOW',
-          Theme.of(context).colorScheme.tertiary,
-        ),
-      StockStatus.outOfStock => (
-          'OUT',
-          Theme.of(context).colorScheme.error,
-        ),
+    final theme = Theme.of(context);
+    final (label, color, filled) = switch (item.stockStatus) {
+      StockStatus.inStock => ('IN', AppTheme.inStock, false),
+      StockStatus.lowStock => ('LOW', AppTheme.lowStock, false),
+      StockStatus.outOfStock => ('OUT', theme.colorScheme.primary, true),
     };
-    return Chip(
-      label: Text(label),
-      side: BorderSide(color: color),
-      labelStyle: TextStyle(color: color, fontSize: 12),
+    return InkWell(
+      onTap: onTap,
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 13),
+        child: Row(
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(item.name, style: theme.textTheme.bodyLarge),
+                  const SizedBox(height: 2),
+                  Text(
+                    '${item.priority.value}'
+                    '${item.remainingQuantity != null ? ' · ${item.remainingQuantity} ${item.remainingUnit ?? ''}' : ''}',
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: theme.colorScheme.onSurfaceVariant,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            StatusStamp(label, color: color, filled: filled),
+          ],
+        ),
+      ),
     );
+  }
+}
+
+/// 1-tap status toggle (FR-INV-03); queues the mutation when offline.
+Future<void> toggleItem(
+  BuildContext context,
+  WidgetRef ref,
+  InventoryItem item,
+) async {
+  final messenger = ScaffoldMessenger.of(context);
+  try {
+    await ref.read(inventoryRepositoryProvider).toggleStatus(item);
+  } catch (e) {
+    if (isNetworkError(e)) {
+      await ref.read(offlineQueueProvider).enqueue({
+        'op': 'toggle',
+        'item_id': item.itemId,
+        'space_id': item.spaceId,
+        'stock_status': item.nextStatus.stockStatus.value,
+        'at': DateTime.now().toIso8601String(),
+      });
+      messenger.showSnackBar(
+        const SnackBar(
+          content: Text('Offline — will sync when back online'),
+        ),
+      );
+    } else {
+      messenger.showSnackBar(SnackBar(content: Text('$e')));
+    }
   }
 }

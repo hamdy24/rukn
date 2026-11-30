@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/utils/currency.dart';
+import '../../core/widgets/ledger_art.dart';
+import '../../core/widgets/mistara.dart';
 import '../auth/auth_providers.dart';
 import 'space_model.dart';
 import 'spaces_providers.dart';
@@ -20,7 +22,7 @@ class SpacesScreen extends ConsumerWidget {
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (e, _) => Center(child: Text('Could not load spaces: $e')),
         data: (spaces) => spaces.isEmpty
-            ? const _EmptyState()
+            ? _EmptyState(onCreate: () => _showSpaceActions(context, ref))
             : _SpaceList(spaces: spaces),
       ),
       floatingActionButton: FloatingActionButton(
@@ -195,28 +197,22 @@ class _CreateSpaceDialogState extends State<_CreateSpaceDialog> {
 }
 
 class _EmptyState extends StatelessWidget {
-  const _EmptyState();
+  const _EmptyState({required this.onCreate});
+
+  final VoidCallback onCreate;
 
   @override
   Widget build(BuildContext context) {
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(24),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(
-              Icons.home_outlined,
-              size: 48,
-              color: Theme.of(context).colorScheme.outline,
-            ),
-            const SizedBox(height: 16),
-            const Text(
-              'No spaces yet.\nCreate one or join with an invite code.',
-              textAlign: TextAlign.center,
-            ),
-          ],
-        ),
+    return EmptyLedger(
+      art: const CornerArt(),
+      title: 'No spaces yet',
+      body: 'A space is one shared home: its inventory, its list, its '
+          'ledger. Create yours, or join your partner\u2019s with a '
+          '6-character invite code.',
+      action: FilledButton.icon(
+        onPressed: onCreate,
+        icon: const Icon(Icons.add),
+        label: const Text('Create or join'),
       ),
     );
   }

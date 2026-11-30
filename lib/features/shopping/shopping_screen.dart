@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../core/offline/offline_queue.dart';
 import '../../core/utils/currency.dart';
+import '../../core/widgets/ledger_art.dart';
+import '../../core/widgets/mistara.dart';
 import '../categories/categories_providers.dart';
 import '../inventory/inventory_item.dart';
 import '../inventory/inventory_providers.dart';
@@ -44,7 +47,18 @@ class _ShoppingScreenState extends ConsumerState<ShoppingScreen> {
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (e, _) => Center(child: Text('Could not load: $e')),
         data: (spaces) {
-          if (spaces.isEmpty) return const Center(child: Text('No spaces yet.'));
+          if (spaces.isEmpty) {
+            return EmptyLedger(
+              art: const CornerArt(),
+              title: 'No space yet',
+              body: 'Shopping lists live inside a space — create your '
+                  'corner or join your partner\u2019s.',
+              action: FilledButton(
+                onPressed: () => context.push('/spaces'),
+                child: const Text('Open spaces'),
+              ),
+            );
+          }
           final spaceId =
               resolveActiveSpaceId(spaces, storedSpaceId);
           final space = spaces.firstWhere(
@@ -86,8 +100,15 @@ class _ShoppingList extends ConsumerWidget {
         final total = estimatedBasketTotal(needed);
 
         if (needed.isEmpty) {
-          return const Center(
-            child: Text('Nothing needed — you are fully stocked.'),
+          return EmptyLedger(
+            art: const BasketArt(),
+            title: 'Nothing needed',
+            body: 'You are fully stocked. Anything that runs low in '
+                'Inventory appears here by itself — no list to maintain.',
+            action: FilledButton(
+              onPressed: () => context.go('/inventory'),
+              child: const Text('View inventory'),
+            ),
           );
         }
 
@@ -95,39 +116,28 @@ class _ShoppingList extends ConsumerWidget {
 
         return Column(
           children: [
-            Padding(
-              padding: const EdgeInsets.all(16),
-              child: Row(
-                children: [
-                  Text(
-                    'Estimated total',
-                    style: Theme.of(context).textTheme.titleMedium,
-                  ),
-                  const Spacer(),
-                  Text(
-                    formatMoney(total, currency, Localizations.localeOf(context)),
-                    style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                          fontWeight: FontWeight.bold,
-                        ),
-                  ),
-                ],
+            DismissibleHint(
+              flagKey: 'hint_shp_checkout',
+              message: 'Tap an item to record what you paid at the till — '
+                  'one tap updates stock and writes it to the ledger.',
+            ),
+            SectionHeading(
+              'Estimated total',
+              trailing: Text(
+                formatMoney(total, currency, Localizations.localeOf(context)),
+                style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                      color: Theme.of(context).colorScheme.primary,
+                      fontWeight: FontWeight.w700,
+                    ),
               ),
             ),
             Expanded(
               child: ListView(
                 children: [
                   for (final entry in groups) ...[
-                    Padding(
-                      padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
-                      child: Text(
-                        categoryLabel(categories, entry.key),
-                        style: Theme.of(context)
-                            .textTheme
-                            .labelLarge
-                            ?.copyWith(
-                              color: Theme.of(context).colorScheme.primary,
-                            ),
-                      ),
+                    SectionHeading(
+                      categoryLabel(categories, entry.key),
+                      first: true,
                     ),
                     for (final item in entry.value)
                       _ShoppingTile(item: item),
@@ -165,18 +175,42 @@ class _ShoppingTile extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    return ListTile(
-      title: Text(item.name),
-      subtitle: Text(
-        '${item.priority.value}'
-        '${item.lastPurchasedPrice != null ? ' · last ${item.lastPurchasedPrice}' : ''}',
-      ),
-      trailing: item.priority == Priority.urgent
-          ? Icon(Icons.priority_high,
-              color: Theme.of(context).colorScheme.error)
-          : const Icon(Icons.check),
+    final theme = Theme.of(context);
+    final urgent = item.priority == Priority.urgent;
+    return InkWell(
       // FR-SHP-04: checkout bottom sheet, then confirm.
       onTap: () => _openCheckout(context, ref),
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 13),
+        decoration: BoxDecoration(
+          border: Border(bottom: BorderSide(color: theme.colorScheme.outline)),
+        ),
+        child: Row(
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(item.name, style: theme.textTheme.bodyLarge),
+                  const SizedBox(height: 2),
+                  Text(
+                    '${item.priority.value}'
+                    '${item.lastPurchasedPrice != null ? ' · last ${item.lastPurchasedPrice}' : ''}',
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: theme.colorScheme.onSurfaceVariant,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            if (urgent)
+              StatusStamp('URGENT', color: theme.colorScheme.primary, filled: true)
+            else
+              Icon(Icons.shopping_basket_outlined,
+                  size: 20, color: theme.colorScheme.onSurfaceVariant),
+          ],
+        ),
+      ),
     );
   }
 
