@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/offline/offline_queue.dart';
 import '../spaces/spaces_providers.dart';
 import 'inventory_item.dart';
 import 'inventory_providers.dart';
@@ -112,13 +113,40 @@ class _ItemList extends ConsumerWidget {
                     '${item.remainingQuantity != null ? ' · ${item.remainingQuantity} ${item.remainingUnit ?? ''}' : ''}',
                   ),
                   trailing: _StatusChip(item: item),
-                  onTap: () => ref
-                      .read(inventoryRepositoryProvider)
-                      .toggleStatus(item),
+                  onTap: () => _toggle(context, ref, item),
                 );
               },
             ),
     );
+  }
+
+  /// 1-tap status toggle (FR-INV-03); queues the mutation when offline.
+  Future<void> _toggle(
+    BuildContext context,
+    WidgetRef ref,
+    InventoryItem item,
+  ) async {
+    final messenger = ScaffoldMessenger.of(context);
+    try {
+      await ref.read(inventoryRepositoryProvider).toggleStatus(item);
+    } catch (e) {
+      if (isNetworkError(e)) {
+        await ref.read(offlineQueueProvider).enqueue({
+          'op': 'toggle',
+          'item_id': item.itemId,
+          'space_id': item.spaceId,
+          'stock_status': item.nextStatus.stockStatus.value,
+          'at': DateTime.now().toIso8601String(),
+        });
+        messenger.showSnackBar(
+          const SnackBar(
+            content: Text('Offline — will sync when back online'),
+          ),
+        );
+      } else {
+        messenger.showSnackBar(SnackBar(content: Text('$e')));
+      }
+    }
   }
 }
 

@@ -6,6 +6,7 @@ class Space {
     required this.ownerId,
     required this.role,
     this.inviteCode,
+    this.currency = 'EGP',
   });
 
   final String id;
@@ -18,6 +19,9 @@ class Space {
   /// 6-character invite code; only meaningful for owners (FR-SPC-03).
   final String? inviteCode;
 
+  /// Per-space currency: EGP | SAR | USD (NFR-02).
+  final String currency;
+
   bool get isOwner => role == 'owner';
 
   factory Space.fromMap(Map<String, dynamic> map) => Space(
@@ -26,6 +30,7 @@ class Space {
         ownerId: map['owner_id'] as String,
         role: map['role'] as String,
         inviteCode: map['invite_code'] as String?,
+        currency: map['currency'] as String? ?? 'EGP',
       );
 
   Map<String, dynamic> toMap() => {
@@ -34,5 +39,6 @@ class Space {
         'owner_id': ownerId,
         'role': role,
         'invite_code': inviteCode,
+        'currency': currency,
       };
 }

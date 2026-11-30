@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../inventory/inventory_providers.dart';
 import '../spaces/spaces_providers.dart';
 import '../shopping/shopping_providers.dart';
+import '../../core/utils/currency.dart';
 import 'history_repository.dart';
 
 /// Spending + price history views (FR-HIS-01/02).
@@ -62,9 +63,14 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
           if (spaces.isEmpty) return const Center(child: Text('No spaces yet.'));
           final spaceId =
               activeSpaceId.isEmpty ? spaces.first.id : activeSpaceId;
+          final space = spaces.firstWhere(
+            (s) => s.id == spaceId,
+            orElse: () => spaces.first,
+          );
           return _HistoryBody(
             spaceId: spaceId,
             range: _range,
+            currency: space.currency,
           );
         },
       ),
@@ -73,10 +79,15 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
 }
 
 class _HistoryBody extends ConsumerWidget {
-  const _HistoryBody({required this.spaceId, required this.range});
+  const _HistoryBody({
+    required this.spaceId,
+    required this.range,
+    required this.currency,
+  });
 
   final String spaceId;
   final DateTimeRange range;
+  final String currency;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -113,7 +124,7 @@ class _HistoryBody extends ConsumerWidget {
                     style: Theme.of(context).textTheme.titleMedium),
                 const Spacer(),
                 Text(
-                  total.toStringAsFixed(2),
+                  formatMoney(total, currency, Localizations.localeOf(context)),
                   style: Theme.of(context)
                       .textTheme
                       .titleLarge
@@ -131,7 +142,7 @@ class _HistoryBody extends ConsumerWidget {
                   '${r.purchasedAt.toLocal().toString().substring(0, 16)}',
                 ),
                 trailing: Text(
-                  r.price.toStringAsFixed(2),
+                  formatMoney(r.price, currency, Localizations.localeOf(context)),
                   style: Theme.of(context).textTheme.titleMedium,
                 ),
               ),

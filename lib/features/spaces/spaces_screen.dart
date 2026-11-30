@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/utils/currency.dart';
 import 'space_model.dart';
 import 'spaces_providers.dart';
 
@@ -58,14 +59,16 @@ class SpacesScreen extends ConsumerWidget {
   }
 
   Future<void> _promptCreate(BuildContext context, WidgetRef ref) async {
-    final name = await _promptText(context, title: 'New space', label: 'Name');
-    if (!context.mounted) return;
-    if (name == null || name.isEmpty) return;
+    final created = await showDialog<(String, String)>(
+      context: context,
+      builder: (dialogContext) => const _CreateSpaceDialog(),
+    );
+    if (!context.mounted || created == null) return;
     final messenger = ScaffoldMessenger.of(context);
     try {
       await ref
           .read(spacesRepositoryProvider)
-          .createSpace(name: name.trim());
+          .createSpace(name: created.$1, currency: created.$2);
       ref.invalidate(spacesProvider);
     } catch (e) {
       messenger.showSnackBar(SnackBar(content: Text('$e')));
@@ -119,6 +122,73 @@ class SpacesScreen extends ConsumerWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+/// Name + currency picker for a new space (NFR-02: EGP/SAR/USD per space).
+/// Returns `(name, currency)` or null on cancel.
+class _CreateSpaceDialog extends StatefulWidget {
+  const _CreateSpaceDialog();
+
+  @override
+  State<_CreateSpaceDialog> createState() => _CreateSpaceDialogState();
+}
+
+class _CreateSpaceDialogState extends State<_CreateSpaceDialog> {
+  final _nameController = TextEditingController();
+  String _currency = kSpaceCurrencies.first;
+
+  @override
+  void dispose() {
+    _nameController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      title: const Text('New space'),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          TextField(
+            controller: _nameController,
+            autofocus: true,
+            decoration: const InputDecoration(labelText: 'Name'),
+          ),
+          const SizedBox(height: 16),
+          DropdownButtonFormField<String>(
+            initialValue: _currency,
+            decoration: const InputDecoration(labelText: 'Currency'),
+            items: [
+              for (final code in kSpaceCurrencies)
+                DropdownMenuItem(
+                  value: code,
+                  child: Text('$code (${currencySymbol(code)})'),
+                ),
+            ],
+            onChanged: (value) {
+              if (value != null) setState(() => _currency = value);
+            },
+          ),
+        ],
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(context),
+          child: const Text('Cancel'),
+        ),
+        FilledButton(
+          onPressed: () {
+            final name = _nameController.text.trim();
+            if (name.isEmpty) return;
+            Navigator.pop(context, (name, _currency));
+          },
+          child: const Text('Create'),
+        ),
+      ],
     );
   }
 }

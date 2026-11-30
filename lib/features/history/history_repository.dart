@@ -41,42 +41,22 @@ class HistoryRepository {
 
   final SupabaseClient _client;
 
-  /// Checkout (FR-SHP-04): one batched client write —
-  /// updates the item and appends the immutable history row (NFR-03).
+  /// Checkout (FR-SHP-04): a single batched RPC — updates the item and
+  /// appends the immutable history row in one round trip (NFR-03 quota).
+  /// Defined in migration 0007 (membership-checked, security definer).
   Future<void> checkout({
     required InventoryItem item,
     required num pricePaid,
     required num quantityBought,
     num? updatedHomeStock,
   }) async {
-    final userId = _client.auth.currentUser?.id;
-    final itemPatch = <String, dynamic>{
-      'stock_status': StockStatus.inStock.value,
-      'last_purchased_price': pricePaid,
-      'last_purchased_quantity': quantityBought,
-      'last_purchased_date': DateTime.now().toUtc().toIso8601String(),
-    };
-    if (item.lastPurchasedUnit != null) {
-      itemPatch['last_purchased_unit'] = item.lastPurchasedUnit;
-    }
-    if (updatedHomeStock != null) {
-      itemPatch['remaining_quantity'] = updatedHomeStock;
-    }
-    if (userId != null) itemPatch['updated_by'] = userId;
-    await _client
-        .from('items')
-        .update(itemPatch)
-        .eq('item_id', item.itemId);
-
-    final historyRow = <String, dynamic>{
-      'item_id': item.itemId,
-      'space_id': item.spaceId,
-      'price': pricePaid,
-      'quantity': quantityBought,
-      'unit': item.lastPurchasedUnit,
-    };
-    if (userId != null) historyRow['purchased_by'] = userId;
-    await _client.from('purchase_history').insert(historyRow);
+    await _client.rpc('checkout_item', params: {
+      'p_item_id': item.itemId,
+      'p_price': pricePaid,
+      'p_quantity': quantityBought,
+      'p_unit': item.lastPurchasedUnit,
+      'p_updated_stock': updatedHomeStock,
+    });
   }
 
   Future<List<PurchaseRecord>> historyForSpace(

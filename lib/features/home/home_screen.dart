@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../auth/auth_providers.dart';
+import '../../core/l10n/locale_provider.dart';
+import '../../l10n/generated/app_localizations.dart';
 import '../spaces/spaces_providers.dart';
 
 /// Dashboard: entry point to all feature screens.
@@ -16,8 +18,13 @@ class HomeScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Rukn'),
+        title: Text(AppLocalizations.of(context).appTitle),
         actions: [
+          TextButton(
+            onPressed: () =>
+                ref.read(localeProvider.notifier).toggle(),
+            child: Text(AppLocalizations.of(context).languageToggle),
+          ),
           IconButton(
             tooltip: 'Sign out',
             icon: const Icon(Icons.logout),

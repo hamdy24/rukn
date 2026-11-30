@@ -12,7 +12,7 @@ class SpacesRepository {
   Future<List<Space>> listMySpaces() async {
     final rows = await _client
         .from('spaces')
-        .select('id, name, owner_id, invite_code, role:space_members(role)')
+        .select('id, name, owner_id, invite_code, currency, role:space_members(role)')
         .order('created_at');
     return _rowsToSpaces(rows);
   }
@@ -23,13 +23,16 @@ class SpacesRepository {
           .order('created_at')
           .map(_rowsToSpaces);
 
-  Future<Space> createSpace({required String name}) async {
+  Future<Space> createSpace({
+    required String name,
+    String currency = 'EGP',
+  }) async {
     final userId = _client.auth.currentUser?.id ??
         (throw StateError('Cannot create a space while signed out'));
     final row = await _client
         .from('spaces')
-        .insert({'name': name, 'owner_id': userId})
-        .select('id, name, owner_id, invite_code, role:space_members(role)')
+        .insert({'name': name, 'owner_id': userId, 'currency': currency})
+        .select('id, name, owner_id, invite_code, currency, role:space_members(role)')
         .single();
     return _rowsToSpaces([row]).first;
   }

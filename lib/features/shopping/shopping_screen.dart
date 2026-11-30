@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/offline/offline_queue.dart';
+import '../../core/utils/currency.dart';
 import '../inventory/inventory_item.dart';
 import '../inventory/inventory_providers.dart';
 import '../spaces/spaces_providers.dart';
@@ -43,9 +45,14 @@ class _ShoppingScreenState extends ConsumerState<ShoppingScreen> {
         data: (spaces) {
           if (spaces.isEmpty) return const Center(child: Text('No spaces yet.'));
           final spaceId = activeSpaceId.isEmpty ? spaces.first.id : activeSpaceId;
+          final space = spaces.firstWhere(
+            (s) => s.id == spaceId,
+            orElse: () => spaces.first,
+          );
           return _ShoppingList(
             spaceId: spaceId,
             groupByCategory: _groupByCategory,
+            currency: space.currency,
           );
         },
       ),
@@ -54,10 +61,15 @@ class _ShoppingScreenState extends ConsumerState<ShoppingScreen> {
 }
 
 class _ShoppingList extends ConsumerWidget {
-  const _ShoppingList({required this.spaceId, required this.groupByCategory});
+  const _ShoppingList({
+    required this.spaceId,
+    required this.groupByCategory,
+    required this.currency,
+  });
 
   final String spaceId;
   final bool groupByCategory;
+  final String currency;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -90,7 +102,7 @@ class _ShoppingList extends ConsumerWidget {
                   ),
                   const Spacer(),
                   Text(
-                    total.toStringAsFixed(2),
+                    formatMoney(total, currency, Localizations.localeOf(context)),
                     style: Theme.of(context).textTheme.titleLarge?.copyWith(
                           fontWeight: FontWeight.bold,
                         ),
@@ -236,7 +248,28 @@ class _ShoppingTile extends ConsumerWidget {
         SnackBar(content: Text('${item.name} purchased')),
       );
     } catch (e) {
-      messenger.showSnackBar(SnackBar(content: Text('$e')));
+      if (isNetworkError(e)) {
+        // Offline mode (NFR-01): queue for replay when connectivity returns.
+        await ref.read(offlineQueueProvider).enqueue({
+          'op': 'checkout',
+          'item_id': item.itemId,
+          'space_id': item.spaceId,
+          'name': item.name,
+          'unit': item.lastPurchasedUnit,
+          'price': price,
+          'quantity': qty,
+          'at': DateTime.now().toIso8601String(),
+        });
+        messenger.showSnackBar(
+          SnackBar(
+            content: Text(
+              'Offline — ${item.name} saved, will sync when back online',
+            ),
+          ),
+        );
+      } else {
+        messenger.showSnackBar(SnackBar(content: Text('$e')));
+      }
     }
   }
 }
