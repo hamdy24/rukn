@@ -13,8 +13,11 @@ class InventoryScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final spacesAsync = ref.watch(spacesProvider);
-    final activeSpaceId =
-        ref.watch(lastActiveSpaceIdProvider).value ?? '';
+    final storedSpaceId = ref.watch(lastActiveSpaceIdProvider).value ?? '';
+    // Falls back to the first space when the stored id went stale
+    // (space left/deleted) — also feeds the add-item FAB.
+    final spaceId =
+        resolveActiveSpaceId(spacesAsync.value ?? const [], storedSpaceId);
 
     return Scaffold(
       appBar: AppBar(title: const Text('Inventory')),
@@ -23,12 +26,13 @@ class InventoryScreen extends ConsumerWidget {
         error: (e, _) => Center(child: Text('Could not load: $e')),
         data: (spaces) {
           if (spaces.isEmpty) return const _NoSpaces();
-          final spaceId = activeSpaceId.isEmpty ? spaces.first.id : activeSpaceId;
           return _ItemList(spaceId: spaceId);
         },
       ),
       floatingActionButton: FloatingActionButton(
-        onPressed: () => _promptAdd(context, ref, activeSpaceId),
+        onPressed: spaceId.isEmpty
+            ? null
+            : () => _promptAdd(context, ref, spaceId),
         child: const Icon(Icons.add),
       ),
     );

@@ -26,6 +26,14 @@ final lastActiveSpaceIdProvider =
     AsyncNotifierProvider<LastActiveSpaceNotifier, String?>(
     LastActiveSpaceNotifier.new);
 
+/// The space id that is safe to query with: the stored selection when it
+/// still exists, otherwise the first available space (handles stale ids left
+/// behind by leaving/deleting a space), or '' when there are none.
+String resolveActiveSpaceId(List<Space> spaces, String storedId) {
+  if (spaces.isEmpty) return '';
+  return spaces.any((s) => s.id == storedId) ? storedId : spaces.first.id;
+}
+
 class LastActiveSpaceNotifier extends AsyncNotifier<String?> {
   @override
   Future<String?> build() async {

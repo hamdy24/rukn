@@ -42,3 +42,34 @@ class Space {
         'currency': currency,
       };
 }
+
+/// One membership row + the member's basic profile (member management UI).
+class SpaceMember {
+  const SpaceMember({
+    required this.userId,
+    required this.role,
+    this.email,
+    this.displayName,
+    this.joinedAt,
+  });
+
+  final String userId;
+
+  /// 'owner' | 'editor' (same check as the DB column).
+  final String role;
+  final String? email;
+  final String? displayName;
+  final DateTime? joinedAt;
+
+  bool get isOwner => role == 'owner';
+
+  factory SpaceMember.fromMap(Map<String, dynamic> m) => SpaceMember(
+        userId: m['user_id'] as String,
+        role: m['role'] as String,
+        email: m['email'] as String?,
+        displayName: m['display_name'] as String?,
+        joinedAt: m['joined_at'] == null
+            ? null
+            : DateTime.parse(m['joined_at'] as String),
+      );
+}

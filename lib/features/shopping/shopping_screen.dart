@@ -23,7 +23,7 @@ class _ShoppingScreenState extends ConsumerState<ShoppingScreen> {
   @override
   Widget build(BuildContext context) {
     final spacesAsync = ref.watch(spacesProvider);
-    final activeSpaceId = ref.watch(lastActiveSpaceIdProvider).value ?? '';
+    final storedSpaceId = ref.watch(lastActiveSpaceIdProvider).value ?? '';
 
     return Scaffold(
       appBar: AppBar(
@@ -44,7 +44,8 @@ class _ShoppingScreenState extends ConsumerState<ShoppingScreen> {
         error: (e, _) => Center(child: Text('Could not load: $e')),
         data: (spaces) {
           if (spaces.isEmpty) return const Center(child: Text('No spaces yet.'));
-          final spaceId = activeSpaceId.isEmpty ? spaces.first.id : activeSpaceId;
+          final spaceId =
+              resolveActiveSpaceId(spaces, storedSpaceId);
           final space = spaces.firstWhere(
             (s) => s.id == spaceId,
             orElse: () => spaces.first,

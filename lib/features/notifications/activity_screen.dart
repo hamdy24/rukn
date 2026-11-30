@@ -11,7 +11,7 @@ class ActivityScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final spacesAsync = ref.watch(spacesProvider);
-    final activeSpaceId = ref.watch(lastActiveSpaceIdProvider).value ?? '';
+    final storedSpaceId = ref.watch(lastActiveSpaceIdProvider).value ?? '';
     final prefsAsync = ref.watch(notificationPrefsProvider);
 
     return Scaffold(
@@ -22,7 +22,7 @@ class ActivityScreen extends ConsumerWidget {
         data: (spaces) {
           if (spaces.isEmpty) return const Center(child: Text('No spaces yet.'));
           final spaceId =
-              activeSpaceId.isEmpty ? spaces.first.id : activeSpaceId;
+              resolveActiveSpaceId(spaces, storedSpaceId);
           final muted =
               prefsAsync.value?.isMuted(spaceId) ?? false;
 
