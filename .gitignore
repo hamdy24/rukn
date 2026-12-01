@@ -44,11 +44,12 @@ app.*.map.json
 /android/app/profile
 /android/app/release
 
-# Agent session/continuity docs — local working memory, never committed
+# Agent session/continuity docs - local working memory, never committed
 AGENTS.md
 DECISIONS.md
 extras/
 TODO.md
+.impeccable/
 
 # Secrets & environment — repo will be public; never commit
 .env
