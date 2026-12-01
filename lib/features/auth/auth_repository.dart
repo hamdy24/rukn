@@ -22,5 +22,9 @@ class AuthRepository {
   Future<void> signUp({required String email, required String password}) =>
       _auth.signUp(email: email, password: password);
 
+  /// Sends a password-reset link to [email] (U5a).
+  Future<void> resetPassword({required String email}) =>
+      _auth.resetPasswordForEmail(email);
+
   Future<void> signOut() => _auth.signOut();
 }

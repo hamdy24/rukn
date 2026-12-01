@@ -433,7 +433,7 @@ class InkWordRevealState extends State<InkWordReveal>
                 final clipWidth = wordWidth * t;
                 return SizedBox(
                   width: wordWidth,
-                  height: widget.fontSize * 1.35,
+                  height: widget.fontSize * 1.15,
                   child: Stack(
                     clipBehavior: Clip.hardEdge,
                     children: [
@@ -442,7 +442,7 @@ class InkWordRevealState extends State<InkWordReveal>
                         right: 0,
                         top: 0,
                         width: clipWidth,
-                        height: widget.fontSize * 1.35,
+                        height: widget.fontSize * 1.15,
                         child: Align(
                           alignment: Alignment.centerRight,
                           child: Text(
@@ -450,6 +450,7 @@ class InkWordRevealState extends State<InkWordReveal>
                             textDirection: TextDirection.rtl,
                             style: theme.textTheme.displayMedium?.copyWith(
                               fontSize: widget.fontSize,
+                              height: 1.0,
                               color: theme.colorScheme.onSurface,
                             ),
                           ),

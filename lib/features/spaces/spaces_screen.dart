@@ -14,16 +14,35 @@ class SpacesScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final theme = Theme.of(context);
     final spacesAsync = ref.watch(spacesProvider);
+    final email = ref.watch(currentUserProvider)?.email;
 
     return Scaffold(
       appBar: AppBar(title: const Text('Spaces')),
-      body: spacesAsync.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
-        error: (e, _) => Center(child: Text('Could not load spaces: $e')),
-        data: (spaces) => spaces.isEmpty
-            ? _EmptyState(onCreate: () => _showSpaceActions(context, ref))
-            : _SpaceList(spaces: spaces),
+      body: Column(
+        children: [
+          // U9: the signed-in identity lives with space membership, not on
+          // the home masthead.
+          if (email != null)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
+              child: Text(
+                'Signed in as $email',
+                style: theme.textTheme.bodySmall
+                    ?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+              ),
+            ),
+          Expanded(
+            child: spacesAsync.when(
+              loading: () => const Center(child: CircularProgressIndicator()),
+              error: (e, _) => Center(child: Text('Could not load spaces: $e')),
+              data: (spaces) => spaces.isEmpty
+                  ? _EmptyState(onCreate: () => _showSpaceActions(context, ref))
+                  : _SpaceList(spaces: spaces),
+            ),
+          ),
+        ],
       ),
       floatingActionButton: FloatingActionButton(
         onPressed: () => _showSpaceActions(context, ref),

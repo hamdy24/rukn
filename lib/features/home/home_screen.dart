@@ -24,8 +24,8 @@ class HomeScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
-    final user = ref.watch(currentUserProvider);
-    final spaces = ref.watch(spacesProvider).value ?? const [];
+    final spacesSnap = ref.watch(spacesProvider);
+    final spaces = spacesSnap.value ?? const [];
     final storedId = ref.watch(lastActiveSpaceIdProvider).value ?? '';
     final spaceId = resolveActiveSpaceId(spaces, storedId);
     Space? space;
@@ -35,61 +35,210 @@ class HomeScreen extends ConsumerWidget {
         break;
       }
     }
-    final items = ref.watch(itemsProvider(spaceId)).value ?? const [];
+    final itemsSnap = ref.watch(itemsProvider(spaceId));
+    final items = itemsSnap.value ?? const [];
     final needed = filterNeeded(items)..sort(compareByPriority);
+    // A "basket total" is only factual once at least one checkout price
+    // exists; before that it is an estimate (FR-SHP-03).
+    final hasPrice = needed.any((i) => i.lastPurchasedPrice != null);
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(AppLocalizations.of(context).appTitle),
+        // U9: the app bar is the masthead — one ruled line with the active
+        // space name and its currency stamp.
+        title: Row(
+          children: [
+            Expanded(
+              child: Text(
+                space?.name ?? AppLocalizations.of(context).appTitle,
+                overflow: TextOverflow.ellipsis,
+                style: theme.textTheme.titleLarge,
+              ),
+            ),
+            if (space != null) ...[
+              const SizedBox(width: 10),
+              StatusStamp(space.currency, color: theme.colorScheme.primary),
+            ],
+          ],
+        ),
         actions: [
-          TextButton(
-            onPressed: () => ref.read(localeProvider.notifier).toggle(),
-            child: Text(AppLocalizations.of(context).languageToggle),
-          ),
-          IconButton(
-            tooltip: 'Sign out',
-            icon: const Icon(Icons.logout),
-            onPressed: () => ref.read(authRepositoryProvider).signOut(),
+          PopupMenuButton<String>(
+            tooltip: 'More options',
+            onSelected: (value) {
+              if (value == 'language') {
+                ref.read(localeProvider.notifier).toggle();
+              } else {
+                ref.read(authRepositoryProvider).signOut();
+              }
+            },
+            itemBuilder: (_) => [
+              PopupMenuItem(
+                value: 'language',
+                child: Text(AppLocalizations.of(context).languageToggle),
+              ),
+              const PopupMenuItem(value: 'signout', child: Text('Sign out')),
+            ],
           ),
         ],
       ),
       body: ListView(
         padding: const EdgeInsets.only(bottom: 24),
         children: [
-          if (user?.email != null)
-            Padding(
-              padding: const EdgeInsets.fromLTRB(20, 4, 20, 0),
-              child: Text(
-                'Signed in as ${user!.email}',
-                style: theme.textTheme.bodySmall
-                    ?.copyWith(color: theme.colorScheme.onSurfaceVariant),
-              ),
-            ),
-
-          // Masthead: active space + currency, one tap to switch corners.
-          if (space != null)
-            InkWell(
-              onTap: () => context.push('/spaces'),
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(20, 14, 12, 6),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: Text(
-                        space.name,
-                        style: theme.textTheme.headlineSmall?.copyWith(
-                          fontWeight: FontWeight.w700,
-                        ),
+          if (space != null) ...[
+            SectionHeading(
+              'Needed now',
+              trailing: needed.isEmpty
+                  ? null
+                  : Text(
+                      '${needed.length}',
+                      style: theme.textTheme.labelLarge?.copyWith(
+                        color: theme.colorScheme.onSurfaceVariant,
                       ),
                     ),
-                    StatusStamp(space.currency, color: theme.colorScheme.primary),
-                    const SizedBox(width: 6),
-                    Icon(Icons.chevron_right,
-                        size: 20, color: theme.colorScheme.onSurfaceVariant),
-                  ],
+            ),
+            DismissibleHint(
+              flagKey: 'hint_home_needed',
+              message: 'Mark something OUT or LOW in Inventory and it '
+                  'appears here — and on Shopping — automatically.',
+            ),
+            // U2: never render empty-state copy before the first value.
+            if (itemsSnap.hasError)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(20, 10, 20, 6),
+                child: Text(
+                  'Could not load items: ${itemsSnap.error}',
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
+                ),
+              )
+            else if (!itemsSnap.hasValue)
+              const _SkeletonRows()
+            else ...[
+              if (needed.isEmpty)
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 10, 20, 6),
+                  child: Row(
+                    children: [
+                      StatusStamp('ALL IN', color: AppTheme.inStock),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: Text(
+                          'Fully stocked — nothing needed right now.',
+                          style: theme.textTheme.bodyMedium?.copyWith(
+                            color: theme.colorScheme.onSurfaceVariant,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                )
+              else ...[
+                for (final item in needed.take(5)) _NeededRow(item: item),
+                // U3: make the take(5) truncation visible and actionable.
+                if (needed.length > 5)
+                  InkWell(
+                    onTap: () => context.go('/shopping'),
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 20, vertical: 14),
+                      decoration: BoxDecoration(
+                        border: Border(
+                          bottom: BorderSide(color: theme.colorScheme.outline),
+                        ),
+                      ),
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              'See all ${needed.length} in Shopping',
+                              style: theme.textTheme.titleMedium,
+                            ),
+                          ),
+                          Icon(Icons.chevron_right,
+                              size: 20,
+                              color: theme.colorScheme.onSurfaceVariant),
+                        ],
+                      ),
+                    ),
+                  ),
+              ],
+              // U4: the add affordance, as a ruled row (not a FAB).
+              InkWell(
+                onTap: () => context.go('/inventory'),
+                child: Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
+                  decoration: BoxDecoration(
+                    border: Border(
+                      bottom: BorderSide(color: theme.colorScheme.outline),
+                    ),
+                  ),
+                  child: Row(
+                    children: [
+                      Icon(Icons.add,
+                          size: 22, color: theme.colorScheme.primary),
+                      const SizedBox(width: 14),
+                      Expanded(
+                        child: Text(
+                          'Add an item',
+                          style: theme.textTheme.titleMedium,
+                        ),
+                      ),
+                      Icon(Icons.chevron_right,
+                          size: 20, color: theme.colorScheme.onSurfaceVariant),
+                    ],
+                  ),
+                ),
+              ),
+              if (needed.isNotEmpty)
+                InkWell(
+                  onTap: () => context.go('/shopping'),
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(20, 14, 20, 10),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            // U8a: factual once a checkout price exists.
+                            hasPrice
+                                ? 'Basket total'
+                                : 'Estimated basket total',
+                            style: theme.textTheme.titleMedium,
+                          ),
+                        ),
+                        Text(
+                          formatMoney(
+                            estimatedBasketTotal(needed),
+                            space.currency,
+                            Localizations.localeOf(context),
+                          ),
+                          style: theme.textTheme.titleLarge?.copyWith(
+                            color: theme.colorScheme.primary,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                        const SizedBox(width: 4),
+                        Icon(Icons.chevron_right,
+                            size: 18,
+                            color: theme.colorScheme.onSurfaceVariant),
+                      ],
+                    ),
+                  ),
+                ),
+            ],
+          ] else if (spacesSnap.hasError)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 16, 20, 6),
+              child: Text(
+                'Could not load spaces: ${spacesSnap.error}',
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  color: theme.colorScheme.onSurfaceVariant,
                 ),
               ),
             )
+          else if (!spacesSnap.hasValue)
+            const _SkeletonRows()
           else
             EmptyLedger(
               art: const CornerArt(),
@@ -103,76 +252,6 @@ class HomeScreen extends ConsumerWidget {
               ),
             ),
 
-          if (space != null) ...[
-            SectionHeading(
-              'Needed now',
-              trailing: needed.isEmpty
-                  ? null
-                  : Text(
-                      '${needed.length}',
-                      style: theme.textTheme.labelLarge?.copyWith(
-                        color: theme.colorScheme.primary,
-                      ),
-                    ),
-            ),
-            DismissibleHint(
-              flagKey: 'hint_home_needed',
-              message: 'This list writes itself: anything OUT or low in '
-                  'Inventory shows up here — and on Shopping.',
-            ),
-            if (needed.isEmpty)
-              Padding(
-                padding: const EdgeInsets.fromLTRB(20, 10, 20, 6),
-                child: Row(
-                  children: [
-                    StatusStamp('ALL IN', color: AppTheme.inStock),
-                    const SizedBox(width: 10),
-                    Expanded(
-                      child: Text(
-                        'Fully stocked — nothing needed right now.',
-                        style: theme.textTheme.bodyMedium?.copyWith(
-                          color: theme.colorScheme.onSurfaceVariant,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              )
-            else ...[
-              for (final item in needed.take(5)) _NeededRow(item: item),
-              InkWell(
-                onTap: () => context.go('/shopping'),
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(20, 14, 20, 10),
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child: Text(
-                          'Estimated basket total',
-                          style: theme.textTheme.titleMedium,
-                        ),
-                      ),
-                      Text(
-                        formatMoney(
-                          estimatedBasketTotal(needed),
-                          space.currency,
-                          Localizations.localeOf(context),
-                        ),
-                        style: theme.textTheme.titleLarge?.copyWith(
-                          color: theme.colorScheme.primary,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                      const SizedBox(width: 4),
-                      Icon(Icons.chevron_right,
-                          size: 18, color: theme.colorScheme.onSurfaceVariant),
-                    ],
-                  ),
-                ),
-              ),
-            ],
-          ],
-
           SectionHeading('Around the home'),
           _LinkRow(
             icon: Icons.home_outlined,
@@ -183,7 +262,7 @@ class HomeScreen extends ConsumerWidget {
           _LinkRow(
             icon: Icons.notifications_outlined,
             title: 'Activity',
-            subtitle: 'What everyone did, and notification settings',
+            subtitle: 'Everyone\u2019s changes and alerts',
             onTap: () => context.push('/activity'),
           ),
           _LinkRow(
@@ -274,7 +353,7 @@ class _LinkRow extends StatelessWidget {
         ),
         child: Row(
           children: [
-            Icon(icon, size: 22, color: theme.colorScheme.primary),
+            Icon(icon, size: 22, color: theme.colorScheme.onSurfaceVariant),
             const SizedBox(width: 14),
             Expanded(
               child: Column(
@@ -295,6 +374,43 @@ class _LinkRow extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+/// Loading stand-in: three ruled rows under the heading, so a stream that
+/// hasn't produced a value yet reads as "board being written", never as
+/// "your corner is empty" (U2).
+class _SkeletonRows extends StatelessWidget {
+  const _SkeletonRows();
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Column(
+      children: [
+        for (var i = 0; i < 3; i++)
+          Container(
+            height: 56,
+            padding: const EdgeInsets.symmetric(horizontal: 20),
+            decoration: BoxDecoration(
+              border: Border(
+                bottom: BorderSide(color: theme.colorScheme.outline),
+              ),
+            ),
+            child: Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: Container(
+                width: i == 1 ? 140 : 110,
+                height: 12,
+                decoration: BoxDecoration(
+                  color: theme.colorScheme.outline.withValues(alpha: 0.5),
+                  borderRadius: BorderRadius.circular(3),
+                ),
+              ),
+            ),
+          ),
+      ],
     );
   }
 }

@@ -32,8 +32,8 @@ class _WalkthroughScreenState extends ConsumerState<WalkthroughScreen> {
         'ledger both of you trust.',
     'Anything out of stock or running low lands on the shopping list by '
         'itself. No negotiating over chat.',
-    'Every checkout records the real price you paid \u2014 totals and price '
-        'timelines come from facts, not estimates.',
+    'Every checkout records the real price you paid \u2014 totals build from '
+        'what you actually paid.',
     'Send your invite code. Your partner joins and both of you shop from '
         'the same list. Free, forever.',
   ];
@@ -70,7 +70,7 @@ class _WalkthroughScreenState extends ConsumerState<WalkthroughScreen> {
         child: Column(
           children: [
             Align(
-              alignment: Alignment.centerRight,
+              alignment: AlignmentDirectional.centerEnd,
               child: TextButton(
                 onPressed: _finish,
                 child: const Text('Skip'),
@@ -107,17 +107,21 @@ class _WalkthroughScreenState extends ConsumerState<WalkthroughScreen> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   for (var i = 0; i < _titles.length; i++)
-                    AnimatedContainer(
-                      duration: const Duration(milliseconds: 240),
-                      curve: Curves.easeOutCubic,
-                      margin: const EdgeInsets.symmetric(horizontal: 5),
-                      width: i == _index ? 26 : 16,
-                      height: 3,
-                      decoration: BoxDecoration(
-                        color: i == _index
-                            ? theme.colorScheme.primary
-                            : theme.colorScheme.outline,
-                        borderRadius: BorderRadius.circular(2),
+                    GestureDetector(
+                      // Progress rules double as direct page targets.
+                      onTap: () => _pageController.jumpToPage(i),
+                      child: AnimatedContainer(
+                        duration: const Duration(milliseconds: 240),
+                        curve: Curves.easeOutCubic,
+                        margin: const EdgeInsets.symmetric(horizontal: 5),
+                        width: i == _index ? 26 : 16,
+                        height: 3,
+                        decoration: BoxDecoration(
+                          color: i == _index
+                              ? theme.colorScheme.primary
+                              : theme.colorScheme.outline,
+                          borderRadius: BorderRadius.circular(2),
+                        ),
                       ),
                     ),
                 ],
@@ -246,7 +250,7 @@ class _DeriveDemoState extends State<_DeriveDemo>
     super.initState();
     _c = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 1700),
+      duration: const Duration(milliseconds: 2000),
     );
   }
 
@@ -306,13 +310,17 @@ class _DeriveDemoState extends State<_DeriveDemo>
 
     return Column(
       mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         FadeTransition(
           opacity: _at(0.0, 0.2),
           child: Text(
             'Inventory',
-            style: theme.textTheme.labelLarge?.copyWith(
-              color: theme.colorScheme.onSurfaceVariant,
+            style: theme.textTheme.titleMedium?.copyWith(
+              fontFamily: AppTheme.display,
+              fontSize: 16,
+              fontWeight: FontWeight.w700,
+              color: theme.colorScheme.primary,
             ),
           ),
         ),
@@ -326,7 +334,10 @@ class _DeriveDemoState extends State<_DeriveDemo>
           opacity: _at(0.55, 0.7),
           child: Text(
             'Shopping \u2014 derived',
-            style: theme.textTheme.labelLarge?.copyWith(
+            style: theme.textTheme.titleMedium?.copyWith(
+              fontFamily: AppTheme.display,
+              fontSize: 16,
+              fontWeight: FontWeight.w700,
               color: theme.colorScheme.primary,
             ),
           ),
@@ -349,6 +360,27 @@ class _DeriveDemoState extends State<_DeriveDemo>
                 children: [
                   Expanded(
                       child: Text('Milk', style: theme.textTheme.bodyLarge)),
+                  Icon(Icons.shopping_basket_outlined,
+                      size: 18, color: theme.colorScheme.primary),
+                ],
+              ),
+            ),
+          ),
+        ),
+        FadeTransition(
+          opacity: _at(0.85, 1.0),
+          child: SlideTransition(
+            position: Tween(
+              begin: const Offset(0, 0.4),
+              end: Offset.zero,
+            ).animate(_at(0.85, 1.0)),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 7),
+              child: Row(
+                children: [
+                  Expanded(
+                      child:
+                          Text('Detergent', style: theme.textTheme.bodyLarge)),
                   Icon(Icons.shopping_basket_outlined,
                       size: 18, color: theme.colorScheme.primary),
                 ],
@@ -415,18 +447,62 @@ class _PriceLineDemoState extends State<_PriceLineDemo>
         return Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            SizedBox(
-              width: 200,
-              height: 96,
-              child: CustomPaint(
-                painter: _MiniPricePainter(
-                  progress: lineT,
-                  rule: theme.colorScheme.outline,
-                  accent: theme.colorScheme.primary,
-                ),
+            Text(
+              'Milk \u2014 last 5 checkouts',
+              style: theme.textTheme.labelSmall?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
               ),
             ),
+            const SizedBox(height: 8),
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                // Y-endpoints at the left rule, vertically centred on them
+                // (rules sit at 25% / 75% of the 96px chart).
+                SizedBox(
+                  width: 18,
+                  height: 96,
+                  child: Stack(
+                    children: [
+                      Positioned(
+                        top: 18,
+                        child: Text(
+                          '45',
+                          style: theme.textTheme.labelSmall?.copyWith(
+                            color: theme.colorScheme.onSurfaceVariant,
+                          ),
+                        ),
+                      ),
+                      Positioned(
+                        top: 66,
+                        child: Text(
+                          '30',
+                          style: theme.textTheme.labelSmall?.copyWith(
+                            color: theme.colorScheme.onSurfaceVariant,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(width: 4),
+                SizedBox(
+                  width: 200,
+                  height: 96,
+                  child: CustomPaint(
+                    painter: _MiniPricePainter(
+                      progress: lineT,
+                      rule: theme.colorScheme.outline,
+                      accent: theme.colorScheme.primary,
+                    ),
+                  ),
+                ),
+              ],
+            ),
             const SizedBox(height: 14),
+            Container(height: 1, color: theme.colorScheme.outline),
+            const SizedBox(height: 10),
             Opacity(
               opacity: totalT,
               child: Row(
@@ -532,8 +608,8 @@ class _InviteStamp extends StatelessWidget {
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 26, vertical: 18),
           decoration: BoxDecoration(
-            border: Border.all(color: theme.colorScheme.onSurface, width: 2),
-            borderRadius: BorderRadius.circular(10),
+            border: Border.all(color: AppTheme.gold, width: 1),
+            borderRadius: BorderRadius.circular(6),
             color: theme.colorScheme.surfaceContainerLow,
           ),
           child: Column(

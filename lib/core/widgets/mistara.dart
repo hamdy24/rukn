@@ -116,13 +116,16 @@ class _DismissibleHintState extends State<DismissibleHint> {
   Widget build(BuildContext context) {
     if (!_visible) return const SizedBox.shrink();
     final theme = Theme.of(context);
+    // Full-bleed ruled band, not a card: top/bottom hairlines only (FORM:
+    // ruled rows, never cards).
     return Container(
-      margin: const EdgeInsets.fromLTRB(20, 12, 20, 4),
-      padding: const EdgeInsets.fromLTRB(14, 10, 6, 10),
+      margin: const EdgeInsets.fromLTRB(0, 12, 0, 4),
+      padding: const EdgeInsets.fromLTRB(20, 10, 20, 10),
       decoration: BoxDecoration(
-        color: theme.colorScheme.surfaceContainerLow,
-        border: Border.all(color: theme.colorScheme.outline),
-        borderRadius: BorderRadius.circular(8),
+        border: Border(
+          top: BorderSide(color: theme.colorScheme.outline),
+          bottom: BorderSide(color: theme.colorScheme.outline),
+        ),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -140,7 +143,7 @@ class _DismissibleHintState extends State<DismissibleHint> {
           IconButton(
             tooltip: 'Dismiss',
             icon: const Icon(Icons.close, size: 18),
-            visualDensity: VisualDensity.compact,
+            constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
             onPressed: _dismiss,
           ),
         ],

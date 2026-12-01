@@ -48,7 +48,39 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
       }
       // Navigation happens via the auth-state route guard.
     } catch (e) {
-      setState(() => _error = e.toString());
+      setState(() => _error = _humanize(e));
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  /// Maps raw auth errors to copy a person can act on (U5c).
+  static String _humanize(Object e) {
+    final raw = e.toString();
+    if (raw.contains('Invalid login')) {
+      return 'Email or password is incorrect.';
+    }
+    return 'Something went wrong — check your connection and try again.';
+  }
+
+  Future<void> _forgotPassword() async {
+    final email = _emailController.text.trim();
+    if (!email.contains('@')) {
+      setState(() => _error = 'Enter your email first, then tap Forgot password.');
+      return;
+    }
+    setState(() {
+      _busy = true;
+      _error = null;
+    });
+    try {
+      await ref.read(authRepositoryProvider).resetPassword(email: email);
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Reset link sent to $email')),
+      );
+    } catch (e) {
+      if (mounted) setState(() => _error = _humanize(e));
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -107,8 +139,16 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
                         ? null
                         : 'At least 6 characters',
                   ),
+                  // U5a: a way out when the password is forgotten.
+                  Align(
+                    alignment: AlignmentDirectional.centerEnd,
+                    child: TextButton(
+                      onPressed: _busy ? null : _forgotPassword,
+                      child: const Text('Forgot password?'),
+                    ),
+                  ),
                   if (_error != null) ...[
-                    const SizedBox(height: 16),
+                    const SizedBox(height: 8),
                     Text(
                       _error!,
                       style: TextStyle(
@@ -119,7 +159,14 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
                   const SizedBox(height: 24),
                   FilledButton(
                     onPressed: _busy ? null : _submit,
-                    child: Text(_isSignUp ? 'Sign up' : 'Sign in'),
+                    // U5b: busy state is visible, not just a greyed button.
+                    child: _busy
+                        ? const SizedBox(
+                            width: 20,
+                            height: 20,
+                            child: CircularProgressIndicator(strokeWidth: 2),
+                          )
+                        : Text(_isSignUp ? 'Sign up' : 'Sign in'),
                   ),
                   TextButton(
                     onPressed: _busy
