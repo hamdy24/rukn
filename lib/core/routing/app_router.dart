@@ -99,7 +99,13 @@ final routerProvider = Provider<GoRouter>((ref) {
   );
 
   // Re-run redirects whenever the session appears/disappears/refreshes.
-  ref.listen(authStateChangesProvider, (_, _) => router.refresh());
+  ref.listen(authStateChangesProvider, (_, _) {
+    // Invalidate explicitly: the auth listener can run before the changed
+    // provider marks its dependents dirty, and the guard would otherwise
+    // read the previous (stale) user.
+    ref.invalidate(currentUserProvider);
+    router.refresh();
+  });
   // Re-run when the walkthrough flag resolves (first frame) or on replay.
   ref.listen(walkthroughSeenProvider, (_, _) => router.refresh());
   ref.onDispose(router.dispose);

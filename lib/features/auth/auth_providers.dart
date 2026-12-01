@@ -12,8 +12,11 @@ final authRepositoryProvider = Provider<AuthRepository>((ref) {
 });
 
 /// Current session user; null when signed out or Supabase unconfigured.
+/// Watches the auth event stream so this recomputes on sign-in/out/refresh —
+/// a plain Provider would cache its first (pre-sign-in) evaluation forever.
 final currentUserProvider = Provider<User?>((ref) {
   if (!AppConfig.hasSupabaseConfig) return null;
+  ref.watch(authStateChangesProvider); // re-read live state per auth event
   return ref.watch(authRepositoryProvider).currentUser;
 });
 
