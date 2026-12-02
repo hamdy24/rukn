@@ -115,6 +115,318 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'العربية'**
   String get languageToggle;
+
+  /// No description provided for @walkSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get walkSkip;
+
+  /// No description provided for @walkNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get walkNext;
+
+  /// No description provided for @walkOpenHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Open my home'**
+  String get walkOpenHome;
+
+  /// No description provided for @walk1Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Your home’s corner'**
+  String get walk1Title;
+
+  /// No description provided for @walk1Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Rukn keeps what you have, what you need, and what it cost — one ledger both of you trust.'**
+  String get walk1Body;
+
+  /// No description provided for @walk2Title.
+  ///
+  /// In en, this message translates to:
+  /// **'The list writes itself'**
+  String get walk2Title;
+
+  /// No description provided for @walk2Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Anything out of stock or running low lands on the shopping list by itself. No negotiating over chat.'**
+  String get walk2Body;
+
+  /// No description provided for @walk3Title.
+  ///
+  /// In en, this message translates to:
+  /// **'The ledger never forgets'**
+  String get walk3Title;
+
+  /// No description provided for @walk3Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Every checkout records the real price you paid — totals build from what you actually paid.'**
+  String get walk3Body;
+
+  /// No description provided for @walk4Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Share the corner'**
+  String get walk4Title;
+
+  /// No description provided for @walk4Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Send your invite code. Your partner joins and both of you shop from the same list. Free, forever.'**
+  String get walk4Body;
+
+  /// No description provided for @demoInventory.
+  ///
+  /// In en, this message translates to:
+  /// **'Inventory'**
+  String get demoInventory;
+
+  /// No description provided for @demoShoppingDerived.
+  ///
+  /// In en, this message translates to:
+  /// **'Shopping — derived'**
+  String get demoShoppingDerived;
+
+  /// No description provided for @demoBread.
+  ///
+  /// In en, this message translates to:
+  /// **'Bread'**
+  String get demoBread;
+
+  /// No description provided for @demoMilk.
+  ///
+  /// In en, this message translates to:
+  /// **'Milk'**
+  String get demoMilk;
+
+  /// No description provided for @demoDetergent.
+  ///
+  /// In en, this message translates to:
+  /// **'Detergent'**
+  String get demoDetergent;
+
+  /// No description provided for @demoChartCaption.
+  ///
+  /// In en, this message translates to:
+  /// **'Milk — last 5 checkouts'**
+  String get demoChartCaption;
+
+  /// No description provided for @demoThisMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'This month'**
+  String get demoThisMonth;
+
+  /// No description provided for @demoInviteCode.
+  ///
+  /// In en, this message translates to:
+  /// **'INVITE CODE'**
+  String get demoInviteCode;
+
+  /// No description provided for @demoPartnerJoins.
+  ///
+  /// In en, this message translates to:
+  /// **'Your partner joins with this code'**
+  String get demoPartnerJoins;
+
+  /// No description provided for @stampIn.
+  ///
+  /// In en, this message translates to:
+  /// **'IN'**
+  String get stampIn;
+
+  /// No description provided for @stampLow.
+  ///
+  /// In en, this message translates to:
+  /// **'LOW'**
+  String get stampLow;
+
+  /// No description provided for @stampOut.
+  ///
+  /// In en, this message translates to:
+  /// **'OUT'**
+  String get stampOut;
+
+  /// No description provided for @stampAllIn.
+  ///
+  /// In en, this message translates to:
+  /// **'ALL IN'**
+  String get stampAllIn;
+
+  /// No description provided for @priorityUrgent.
+  ///
+  /// In en, this message translates to:
+  /// **'URGENT'**
+  String get priorityUrgent;
+
+  /// No description provided for @priorityEssential.
+  ///
+  /// In en, this message translates to:
+  /// **'ESSENTIAL'**
+  String get priorityEssential;
+
+  /// No description provided for @priorityOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'OPTIONAL'**
+  String get priorityOptional;
+
+  /// No description provided for @neededNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Needed now'**
+  String get neededNow;
+
+  /// No description provided for @hintNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark something OUT or LOW in Inventory and it appears here — and on Shopping — automatically.'**
+  String get hintNeeded;
+
+  /// No description provided for @hintDismiss.
+  ///
+  /// In en, this message translates to:
+  /// **'Dismiss'**
+  String get hintDismiss;
+
+  /// No description provided for @fullyStocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Fully stocked — nothing needed right now.'**
+  String get fullyStocked;
+
+  /// Truncation row when more than 5 items are needed
+  ///
+  /// In en, this message translates to:
+  /// **'See all {count} in Shopping'**
+  String seeAllInShopping(int count);
+
+  /// No description provided for @addAnItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Add an item'**
+  String get addAnItem;
+
+  /// No description provided for @basketTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Basket total'**
+  String get basketTotal;
+
+  /// No description provided for @estimatedBasketTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated basket total'**
+  String get estimatedBasketTotal;
+
+  /// No description provided for @emptyCornerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your corner is empty'**
+  String get emptyCornerTitle;
+
+  /// No description provided for @emptyCornerBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Create your home’s space or join your partner’s with an invite code — the list and the ledger start from there.'**
+  String get emptyCornerBody;
+
+  /// No description provided for @createOrJoinSpace.
+  ///
+  /// In en, this message translates to:
+  /// **'Create or join a space'**
+  String get createOrJoinSpace;
+
+  /// No description provided for @aroundTheHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Around the home'**
+  String get aroundTheHome;
+
+  /// No description provided for @spacesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Spaces'**
+  String get spacesTitle;
+
+  /// No description provided for @spacesSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch, create, or join a shared space'**
+  String get spacesSubtitle;
+
+  /// No description provided for @activityTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity'**
+  String get activityTitle;
+
+  /// No description provided for @activitySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone’s changes and alerts'**
+  String get activitySubtitle;
+
+  /// No description provided for @replayTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Replay intro'**
+  String get replayTitle;
+
+  /// No description provided for @replaySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'See how Rukn works again'**
+  String get replaySubtitle;
+
+  /// No description provided for @moreOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'More options'**
+  String get moreOptions;
+
+  /// No description provided for @signOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out'**
+  String get signOut;
+
+  /// No description provided for @navHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get navHome;
+
+  /// No description provided for @navInventory.
+  ///
+  /// In en, this message translates to:
+  /// **'Inventory'**
+  String get navInventory;
+
+  /// No description provided for @navShopping.
+  ///
+  /// In en, this message translates to:
+  /// **'Shopping'**
+  String get navShopping;
+
+  /// No description provided for @navHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get navHistory;
+
+  /// Shopping row: last paid price
+  ///
+  /// In en, this message translates to:
+  /// **'last {price}'**
+  String shoppingLastPrice(String price);
 }
 
 class _AppLocalizationsDelegate

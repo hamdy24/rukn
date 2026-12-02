@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../l10n/generated/app_localizations.dart';
+
 /// Rubricated section heading — Amiri display in rubric carmine over a
 /// mistara hairline. No kicker/eyebrow: hierarchy comes from weight, color
 /// and rule, per the committed direction contract.
@@ -79,6 +81,24 @@ class StatusStamp extends StatelessWidget {
   }
 }
 
+/// Row-end chevron that points the way reading goes. Icons.chevron_right
+/// carries matchTextDirection: true, so the framework mirrors it to point
+/// left in RTL on its own — never flip it manually (that double-flips).
+class FlowChevron extends StatelessWidget {
+  const FlowChevron({super.key, this.size = 20});
+
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    return Icon(
+      Icons.chevron_right,
+      size: size,
+      color: Theme.of(context).colorScheme.onSurfaceVariant,
+    );
+  }
+}
+
 /// Contextual hint at the point of use. Dismissals persist per [flagKey]
 /// so a hint never shows twice (respect dismissals — onboarding contract).
 class DismissibleHint extends StatefulWidget {
@@ -141,7 +161,7 @@ class _DismissibleHintState extends State<DismissibleHint> {
             ),
           ),
           IconButton(
-            tooltip: 'Dismiss',
+            tooltip: AppLocalizations.of(context).hintDismiss,
             icon: const Icon(Icons.close, size: 18),
             constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
             onPressed: _dismiss,

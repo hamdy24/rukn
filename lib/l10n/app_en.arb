@@ -2,5 +2,73 @@
   "@@locale": "en",
   "appTitle": "Rukn",
   "homePlaceholder": "App shell is ready — feature screens arrive in the next milestones.",
-  "languageToggle": "العربية"
+  "languageToggle": "العربية",
+
+  "walkSkip": "Skip",
+  "walkNext": "Next",
+  "walkOpenHome": "Open my home",
+  "walk1Title": "Your home’s corner",
+  "walk1Body": "Rukn keeps what you have, what you need, and what it cost — one ledger both of you trust.",
+  "walk2Title": "The list writes itself",
+  "walk2Body": "Anything out of stock or running low lands on the shopping list by itself. No negotiating over chat.",
+  "walk3Title": "The ledger never forgets",
+  "walk3Body": "Every checkout records the real price you paid — totals build from what you actually paid.",
+  "walk4Title": "Share the corner",
+  "walk4Body": "Send your invite code. Your partner joins and both of you shop from the same list. Free, forever.",
+
+  "demoInventory": "Inventory",
+  "demoShoppingDerived": "Shopping — derived",
+  "demoBread": "Bread",
+  "demoMilk": "Milk",
+  "demoDetergent": "Detergent",
+  "demoChartCaption": "Milk — last 5 checkouts",
+  "demoThisMonth": "This month",
+  "demoInviteCode": "INVITE CODE",
+  "demoPartnerJoins": "Your partner joins with this code",
+
+  "stampIn": "IN",
+  "stampLow": "LOW",
+  "stampOut": "OUT",
+  "stampAllIn": "ALL IN",
+  "priorityUrgent": "URGENT",
+  "priorityEssential": "ESSENTIAL",
+  "priorityOptional": "OPTIONAL",
+
+  "neededNow": "Needed now",
+  "hintNeeded": "Mark something OUT or LOW in Inventory and it appears here — and on Shopping — automatically.",
+  "hintDismiss": "Dismiss",
+  "fullyStocked": "Fully stocked — nothing needed right now.",
+  "seeAllInShopping": "See all {count} in Shopping",
+  "@seeAllInShopping": {
+    "description": "Truncation row when more than 5 items are needed",
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "addAnItem": "Add an item",
+  "basketTotal": "Basket total",
+  "estimatedBasketTotal": "Estimated basket total",
+  "emptyCornerTitle": "Your corner is empty",
+  "emptyCornerBody": "Create your home’s space or join your partner’s with an invite code — the list and the ledger start from there.",
+  "createOrJoinSpace": "Create or join a space",
+  "aroundTheHome": "Around the home",
+  "spacesTitle": "Spaces",
+  "spacesSubtitle": "Switch, create, or join a shared space",
+  "activityTitle": "Activity",
+  "activitySubtitle": "Everyone’s changes and alerts",
+  "replayTitle": "Replay intro",
+  "replaySubtitle": "See how Rukn works again",
+  "moreOptions": "More options",
+  "signOut": "Sign out",
+  "navHome": "Home",
+  "navInventory": "Inventory",
+  "navShopping": "Shopping",
+  "navHistory": "History",
+  "shoppingLastPrice": "last {price}",
+  "@shoppingLastPrice": {
+    "description": "Shopping row: last paid price",
+    "placeholders": {
+      "price": { "type": "String" }
+    }
+  }
 }

@@ -6,6 +6,7 @@ import '../../core/offline/offline_queue.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/ledger_art.dart';
 import '../../core/widgets/mistara.dart';
+import '../../l10n/generated/app_localizations.dart';
 import '../categories/manage_categories_dialog.dart';
 import '../spaces/spaces_providers.dart';
 import 'inventory_item.dart';
@@ -186,10 +187,12 @@ class _ItemRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context);
     final (label, color, filled) = switch (item.stockStatus) {
-      StockStatus.inStock => ('IN', AppTheme.inStock, false),
-      StockStatus.lowStock => ('LOW', AppTheme.lowStock, false),
-      StockStatus.outOfStock => ('OUT', theme.colorScheme.primary, true),
+      StockStatus.inStock => (l10n.stampIn, AppTheme.inStock, false),
+      StockStatus.lowStock => (l10n.stampLow, AppTheme.lowStock, false),
+      StockStatus.outOfStock =>
+        (l10n.stampOut, theme.colorScheme.primary, true),
     };
     return InkWell(
       onTap: onTap,
@@ -204,7 +207,11 @@ class _ItemRow extends StatelessWidget {
                   Text(item.name, style: theme.textTheme.bodyLarge),
                   const SizedBox(height: 2),
                   Text(
-                    '${item.priority.value}'
+                    '${switch (item.priority) {
+                      Priority.urgent => l10n.priorityUrgent,
+                      Priority.essential => l10n.priorityEssential,
+                      Priority.optional => l10n.priorityOptional,
+                    }}'
                     '${item.remainingQuantity != null ? ' · ${item.remainingQuantity} ${item.remainingUnit ?? ''}' : ''}',
                     style: theme.textTheme.bodySmall?.copyWith(
                       color: theme.colorScheme.onSurfaceVariant,

@@ -3,8 +3,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/theme/app_theme.dart';
+import '../../core/utils/currency.dart';
 import '../../core/widgets/ledger_art.dart';
 import '../../core/widgets/mistara.dart';
+import '../../l10n/generated/app_localizations.dart';
 import 'walkthrough_providers.dart';
 
 /// First-run walkthrough: tells the story of the app in four ruled pages,
@@ -21,23 +23,6 @@ class _WalkthroughScreenState extends ConsumerState<WalkthroughScreen> {
   final PageController _pageController = PageController();
   int _index = 0;
 
-  static const _titles = [
-    'Your home\u2019s corner',
-    'The list writes itself',
-    'The ledger never forgets',
-    'Share the corner',
-  ];
-  static const _bodies = [
-    'Rukn keeps what you have, what you need, and what it cost \u2014 one '
-        'ledger both of you trust.',
-    'Anything out of stock or running low lands on the shopping list by '
-        'itself. No negotiating over chat.',
-    'Every checkout records the real price you paid \u2014 totals build from '
-        'what you actually paid.',
-    'Send your invite code. Your partner joins and both of you shop from '
-        'the same list. Free, forever.',
-  ];
-
   @override
   void dispose() {
     _pageController.dispose();
@@ -50,7 +35,7 @@ class _WalkthroughScreenState extends ConsumerState<WalkthroughScreen> {
   }
 
   void _next() {
-    if (_index >= _titles.length - 1) {
+    if (_index >= 3) {
       _finish();
       return;
     }
@@ -63,7 +48,20 @@ class _WalkthroughScreenState extends ConsumerState<WalkthroughScreen> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final last = _index == _titles.length - 1;
+    final l10n = AppLocalizations.of(context);
+    final titles = [
+      l10n.walk1Title,
+      l10n.walk2Title,
+      l10n.walk3Title,
+      l10n.walk4Title,
+    ];
+    final bodies = [
+      l10n.walk1Body,
+      l10n.walk2Body,
+      l10n.walk3Body,
+      l10n.walk4Body,
+    ];
+    final last = _index == 3;
 
     return Scaffold(
       body: SafeArea(
@@ -73,7 +71,7 @@ class _WalkthroughScreenState extends ConsumerState<WalkthroughScreen> {
               alignment: AlignmentDirectional.centerEnd,
               child: TextButton(
                 onPressed: _finish,
-                child: const Text('Skip'),
+                child: Text(l10n.walkSkip),
               ),
             ),
             Expanded(
@@ -81,21 +79,21 @@ class _WalkthroughScreenState extends ConsumerState<WalkthroughScreen> {
                 controller: _pageController,
                 onPageChanged: (i) => setState(() => _index = i),
                 children: [
-                  _BrandPage(word: 'ركن', title: _titles[0], body: _bodies[0]),
+                  _BrandPage(word: 'ركن', title: titles[0], body: bodies[0]),
                   _DemoPage(
                     art: const _DeriveDemo(),
-                    title: _titles[1],
-                    body: _bodies[1],
+                    title: titles[1],
+                    body: bodies[1],
                   ),
                   _DemoPage(
                     art: const _PriceLineDemo(),
-                    title: _titles[2],
-                    body: _bodies[2],
+                    title: titles[2],
+                    body: bodies[2],
                   ),
                   _DemoPage(
                     art: const _InviteStamp(),
-                    title: _titles[3],
-                    body: _bodies[3],
+                    title: titles[3],
+                    body: bodies[3],
                   ),
                 ],
               ),
@@ -106,7 +104,7 @@ class _WalkthroughScreenState extends ConsumerState<WalkthroughScreen> {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  for (var i = 0; i < _titles.length; i++)
+                  for (var i = 0; i < titles.length; i++)
                     GestureDetector(
                       // Progress rules double as direct page targets.
                       onTap: () => _pageController.jumpToPage(i),
@@ -133,7 +131,7 @@ class _WalkthroughScreenState extends ConsumerState<WalkthroughScreen> {
                 width: double.infinity,
                 child: FilledButton(
                   onPressed: _next,
-                  child: Text(last ? 'Open my home' : 'Next'),
+                  child: Text(last ? l10n.walkOpenHome : l10n.walkNext),
                 ),
               ),
             ),
@@ -236,11 +234,6 @@ class _DeriveDemoState extends State<_DeriveDemo>
   late final AnimationController _c;
   bool _started = false;
 
-  static const _rows = [
-    ('Bread', 'IN', _stampIn),
-    ('Milk', 'OUT', _stampOut),
-    ('Detergent', 'LOW', _stampLow),
-  ];
   static const _stampIn = 0;
   static const _stampOut = 1;
   static const _stampLow = 2;
@@ -280,6 +273,12 @@ class _DeriveDemoState extends State<_DeriveDemo>
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context);
+    final rows = [
+      (l10n.demoBread, l10n.stampIn, _stampIn),
+      (l10n.demoMilk, l10n.stampOut, _stampOut),
+      (l10n.demoDetergent, l10n.stampLow, _stampLow),
+    ];
     Widget row(String name, String stamp, int kind, Animation<double> anim) {
       final color = switch (kind) {
         _stampIn => AppTheme.inStock,
@@ -315,7 +314,7 @@ class _DeriveDemoState extends State<_DeriveDemo>
         FadeTransition(
           opacity: _at(0.0, 0.2),
           child: Text(
-            'Inventory',
+            l10n.demoInventory,
             style: theme.textTheme.titleMedium?.copyWith(
               fontFamily: AppTheme.display,
               fontSize: 16,
@@ -326,14 +325,14 @@ class _DeriveDemoState extends State<_DeriveDemo>
         ),
         const SizedBox(height: 6),
         Container(height: 1, color: theme.colorScheme.outline),
-        for (var i = 0; i < _rows.length; i++)
-          row(_rows[i].$1, _rows[i].$2, _rows[i].$3,
+        for (var i = 0; i < rows.length; i++)
+          row(rows[i].$1, rows[i].$2, rows[i].$3,
               _at(0.1 + i * 0.12, 0.4 + i * 0.12)),
         const SizedBox(height: 14),
         FadeTransition(
           opacity: _at(0.55, 0.7),
           child: Text(
-            'Shopping \u2014 derived',
+            l10n.demoShoppingDerived,
             style: theme.textTheme.titleMedium?.copyWith(
               fontFamily: AppTheme.display,
               fontSize: 16,
@@ -359,7 +358,7 @@ class _DeriveDemoState extends State<_DeriveDemo>
               child: Row(
                 children: [
                   Expanded(
-                      child: Text('Milk', style: theme.textTheme.bodyLarge)),
+                      child: Text(l10n.demoMilk, style: theme.textTheme.bodyLarge)),
                   Icon(Icons.shopping_basket_outlined,
                       size: 18, color: theme.colorScheme.primary),
                 ],
@@ -380,7 +379,7 @@ class _DeriveDemoState extends State<_DeriveDemo>
                 children: [
                   Expanded(
                       child:
-                          Text('Detergent', style: theme.textTheme.bodyLarge)),
+                          Text(l10n.demoDetergent, style: theme.textTheme.bodyLarge)),
                   Icon(Icons.shopping_basket_outlined,
                       size: 18, color: theme.colorScheme.primary),
                 ],
@@ -437,6 +436,7 @@ class _PriceLineDemoState extends State<_PriceLineDemo>
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context);
     return AnimatedBuilder(
       animation: _c,
       builder: (context, _) {
@@ -448,57 +448,62 @@ class _PriceLineDemoState extends State<_PriceLineDemo>
           mainAxisSize: MainAxisSize.min,
           children: [
             Text(
-              'Milk \u2014 last 5 checkouts',
+              l10n.demoChartCaption,
               style: theme.textTheme.labelSmall?.copyWith(
                 color: theme.colorScheme.onSurfaceVariant,
               ),
             ),
             const SizedBox(height: 8),
-            Row(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                // Y-endpoints at the left rule, vertically centred on them
-                // (rules sit at 25% / 75% of the 96px chart).
-                SizedBox(
-                  width: 18,
-                  height: 96,
-                  child: Stack(
-                    children: [
-                      Positioned(
-                        top: 18,
-                        child: Text(
-                          '45',
-                          style: theme.textTheme.labelSmall?.copyWith(
-                            color: theme.colorScheme.onSurfaceVariant,
+            // Charts keep their geometry in both directions: y-axis stays
+            // left of the plot regardless of locale.
+            Directionality(
+              textDirection: TextDirection.ltr,
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  // Y-endpoints at the left rule, vertically centred on them
+                  // (rules sit at 25% / 75% of the 96px chart).
+                  SizedBox(
+                    width: 18,
+                    height: 96,
+                    child: Stack(
+                      children: [
+                        Positioned(
+                          top: 18,
+                          child: Text(
+                            '45',
+                            style: theme.textTheme.labelSmall?.copyWith(
+                              color: theme.colorScheme.onSurfaceVariant,
+                            ),
                           ),
                         ),
-                      ),
-                      Positioned(
-                        top: 66,
-                        child: Text(
-                          '30',
-                          style: theme.textTheme.labelSmall?.copyWith(
-                            color: theme.colorScheme.onSurfaceVariant,
+                        Positioned(
+                          top: 66,
+                          child: Text(
+                            '30',
+                            style: theme.textTheme.labelSmall?.copyWith(
+                              color: theme.colorScheme.onSurfaceVariant,
+                            ),
                           ),
                         ),
-                      ),
-                    ],
-                  ),
-                ),
-                const SizedBox(width: 4),
-                SizedBox(
-                  width: 200,
-                  height: 96,
-                  child: CustomPaint(
-                    painter: _MiniPricePainter(
-                      progress: lineT,
-                      rule: theme.colorScheme.outline,
-                      accent: theme.colorScheme.primary,
+                      ],
                     ),
                   ),
-                ),
-              ],
+                  const SizedBox(width: 4),
+                  SizedBox(
+                    width: 200,
+                    height: 96,
+                    child: CustomPaint(
+                      painter: _MiniPricePainter(
+                        progress: lineT,
+                        rule: theme.colorScheme.outline,
+                        accent: theme.colorScheme.primary,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
             ),
             const SizedBox(height: 14),
             Container(height: 1, color: theme.colorScheme.outline),
@@ -509,12 +514,12 @@ class _PriceLineDemoState extends State<_PriceLineDemo>
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
-                  Text('This month',
+                  Text(l10n.demoThisMonth,
                       style: theme.textTheme.bodySmall
                           ?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
                   const SizedBox(width: 10),
                   Text(
-                    'EGP 1,240',
+                    formatMoney(1240, 'EGP', Localizations.localeOf(context)),
                     style: theme.textTheme.titleLarge?.copyWith(
                       color: theme.colorScheme.primary,
                       fontWeight: FontWeight.w700,
@@ -602,6 +607,7 @@ class _InviteStamp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context);
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -615,7 +621,7 @@ class _InviteStamp extends StatelessWidget {
           child: Column(
             children: [
               Text(
-                'INVITE CODE',
+                l10n.demoInviteCode,
                 style: theme.textTheme.labelSmall?.copyWith(
                   color: theme.colorScheme.onSurfaceVariant,
                   letterSpacing: 2,
@@ -641,7 +647,7 @@ class _InviteStamp extends StatelessWidget {
                 size: 18, color: theme.colorScheme.onSurfaceVariant),
             const SizedBox(width: 6),
             Text(
-              'Your partner joins with this code',
+              l10n.demoPartnerJoins,
               style: theme.textTheme.bodySmall
                   ?.copyWith(color: theme.colorScheme.onSurfaceVariant),
             ),

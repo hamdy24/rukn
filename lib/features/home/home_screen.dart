@@ -24,6 +24,7 @@ class HomeScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context);
     final spacesSnap = ref.watch(spacesProvider);
     final spaces = spacesSnap.value ?? const [];
     final storedId = ref.watch(lastActiveSpaceIdProvider).value ?? '';
@@ -63,7 +64,7 @@ class HomeScreen extends ConsumerWidget {
         ),
         actions: [
           PopupMenuButton<String>(
-            tooltip: 'More options',
+            tooltip: l10n.moreOptions,
             onSelected: (value) {
               if (value == 'language') {
                 ref.read(localeProvider.notifier).toggle();
@@ -76,7 +77,7 @@ class HomeScreen extends ConsumerWidget {
                 value: 'language',
                 child: Text(AppLocalizations.of(context).languageToggle),
               ),
-              const PopupMenuItem(value: 'signout', child: Text('Sign out')),
+              PopupMenuItem(value: 'signout', child: Text(l10n.signOut)),
             ],
           ),
         ],
@@ -86,7 +87,7 @@ class HomeScreen extends ConsumerWidget {
         children: [
           if (space != null) ...[
             SectionHeading(
-              'Needed now',
+              l10n.neededNow,
               trailing: needed.isEmpty
                   ? null
                   : Text(
@@ -98,8 +99,7 @@ class HomeScreen extends ConsumerWidget {
             ),
             DismissibleHint(
               flagKey: 'hint_home_needed',
-              message: 'Mark something OUT or LOW in Inventory and it '
-                  'appears here — and on Shopping — automatically.',
+              message: l10n.hintNeeded,
             ),
             // U2: never render empty-state copy before the first value.
             if (itemsSnap.hasError)
@@ -120,11 +120,11 @@ class HomeScreen extends ConsumerWidget {
                   padding: const EdgeInsets.fromLTRB(20, 10, 20, 6),
                   child: Row(
                     children: [
-                      StatusStamp('ALL IN', color: AppTheme.inStock),
+                      StatusStamp(l10n.stampAllIn, color: AppTheme.inStock),
                       const SizedBox(width: 10),
                       Expanded(
                         child: Text(
-                          'Fully stocked — nothing needed right now.',
+                          l10n.fullyStocked,
                           style: theme.textTheme.bodyMedium?.copyWith(
                             color: theme.colorScheme.onSurfaceVariant,
                           ),
@@ -151,13 +151,11 @@ class HomeScreen extends ConsumerWidget {
                         children: [
                           Expanded(
                             child: Text(
-                              'See all ${needed.length} in Shopping',
+                              l10n.seeAllInShopping(needed.length),
                               style: theme.textTheme.titleMedium,
                             ),
                           ),
-                          Icon(Icons.chevron_right,
-                              size: 20,
-                              color: theme.colorScheme.onSurfaceVariant),
+                          const FlowChevron(),
                         ],
                       ),
                     ),
@@ -181,12 +179,11 @@ class HomeScreen extends ConsumerWidget {
                       const SizedBox(width: 14),
                       Expanded(
                         child: Text(
-                          'Add an item',
+                          l10n.addAnItem,
                           style: theme.textTheme.titleMedium,
                         ),
                       ),
-                      Icon(Icons.chevron_right,
-                          size: 20, color: theme.colorScheme.onSurfaceVariant),
+                      const FlowChevron(),
                     ],
                   ),
                 ),
@@ -202,8 +199,8 @@ class HomeScreen extends ConsumerWidget {
                           child: Text(
                             // U8a: factual once a checkout price exists.
                             hasPrice
-                                ? 'Basket total'
-                                : 'Estimated basket total',
+                                ? l10n.basketTotal
+                                : l10n.estimatedBasketTotal,
                             style: theme.textTheme.titleMedium,
                           ),
                         ),
@@ -219,9 +216,7 @@ class HomeScreen extends ConsumerWidget {
                           ),
                         ),
                         const SizedBox(width: 4),
-                        Icon(Icons.chevron_right,
-                            size: 18,
-                            color: theme.colorScheme.onSurfaceVariant),
+                        const FlowChevron(size: 18),
                       ],
                     ),
                   ),
@@ -242,33 +237,31 @@ class HomeScreen extends ConsumerWidget {
           else
             EmptyLedger(
               art: const CornerArt(),
-              title: 'Your corner is empty',
-              body: 'Create your home\u2019s space or join your partner\u2019s '
-                  'with an invite code — the list and the ledger start '
-                  'from there.',
+              title: l10n.emptyCornerTitle,
+              body: l10n.emptyCornerBody,
               action: FilledButton(
                 onPressed: () => context.push('/spaces'),
-                child: const Text('Create or join a space'),
+                child: Text(l10n.createOrJoinSpace),
               ),
             ),
 
-          SectionHeading('Around the home'),
+          SectionHeading(l10n.aroundTheHome),
           _LinkRow(
             icon: Icons.home_outlined,
-            title: 'Spaces',
-            subtitle: 'Switch, create, or join a shared space',
+            title: l10n.spacesTitle,
+            subtitle: l10n.spacesSubtitle,
             onTap: () => context.push('/spaces'),
           ),
           _LinkRow(
             icon: Icons.notifications_outlined,
-            title: 'Activity',
-            subtitle: 'Everyone\u2019s changes and alerts',
+            title: l10n.activityTitle,
+            subtitle: l10n.activitySubtitle,
             onTap: () => context.push('/activity'),
           ),
           _LinkRow(
             icon: Icons.info_outline,
-            title: 'Replay intro',
-            subtitle: 'See how Rukn works again',
+            title: l10n.replayTitle,
+            subtitle: l10n.replaySubtitle,
             onTap: () => context.go('/welcome'),
           ),
         ],
@@ -287,10 +280,12 @@ class _NeededRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context);
     final (label, color, filled) = switch (item.stockStatus) {
-      StockStatus.inStock => ('IN', AppTheme.inStock, false),
-      StockStatus.lowStock => ('LOW', AppTheme.lowStock, false),
-      StockStatus.outOfStock => ('OUT', theme.colorScheme.primary, true),
+      StockStatus.inStock => (l10n.stampIn, AppTheme.inStock, false),
+      StockStatus.lowStock => (l10n.stampLow, AppTheme.lowStock, false),
+      StockStatus.outOfStock =>
+        (l10n.stampOut, theme.colorScheme.primary, true),
     };
     return InkWell(
       onTap: () => context.go('/shopping'),
@@ -309,7 +304,11 @@ class _NeededRow extends StatelessWidget {
                 children: [
                   Text(item.name, style: theme.textTheme.bodyLarge),
                   Text(
-                    item.priority.value,
+                    switch (item.priority) {
+                      Priority.urgent => l10n.priorityUrgent,
+                      Priority.essential => l10n.priorityEssential,
+                      Priority.optional => l10n.priorityOptional,
+                    },
                     style: theme.textTheme.bodySmall?.copyWith(
                       color: theme.colorScheme.onSurfaceVariant,
                     ),
@@ -369,8 +368,7 @@ class _LinkRow extends StatelessWidget {
                 ],
               ),
             ),
-            Icon(Icons.chevron_right,
-                size: 20, color: theme.colorScheme.onSurfaceVariant),
+            const FlowChevron(),
           ],
         ),
       ),

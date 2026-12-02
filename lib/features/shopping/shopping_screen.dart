@@ -6,6 +6,7 @@ import '../../core/offline/offline_queue.dart';
 import '../../core/utils/currency.dart';
 import '../../core/widgets/ledger_art.dart';
 import '../../core/widgets/mistara.dart';
+import '../../l10n/generated/app_localizations.dart';
 import '../categories/categories_providers.dart';
 import '../inventory/inventory_item.dart';
 import '../inventory/inventory_providers.dart';
@@ -176,6 +177,7 @@ class _ShoppingTile extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context);
     final urgent = item.priority == Priority.urgent;
     return InkWell(
       // FR-SHP-04: checkout bottom sheet, then confirm.
@@ -194,8 +196,12 @@ class _ShoppingTile extends ConsumerWidget {
                   Text(item.name, style: theme.textTheme.bodyLarge),
                   const SizedBox(height: 2),
                   Text(
-                    '${item.priority.value}'
-                    '${item.lastPurchasedPrice != null ? ' · last ${item.lastPurchasedPrice}' : ''}',
+                    '${switch (item.priority) {
+                      Priority.urgent => l10n.priorityUrgent,
+                      Priority.essential => l10n.priorityEssential,
+                      Priority.optional => l10n.priorityOptional,
+                    }}'
+                    '${item.lastPurchasedPrice != null ? ' · ${l10n.shoppingLastPrice('${item.lastPurchasedPrice}')}' : ''}',
                     style: theme.textTheme.bodySmall?.copyWith(
                       color: theme.colorScheme.onSurfaceVariant,
                     ),

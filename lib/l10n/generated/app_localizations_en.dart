@@ -17,4 +17,170 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get languageToggle => 'العربية';
+
+  @override
+  String get walkSkip => 'Skip';
+
+  @override
+  String get walkNext => 'Next';
+
+  @override
+  String get walkOpenHome => 'Open my home';
+
+  @override
+  String get walk1Title => 'Your home’s corner';
+
+  @override
+  String get walk1Body =>
+      'Rukn keeps what you have, what you need, and what it cost — one ledger both of you trust.';
+
+  @override
+  String get walk2Title => 'The list writes itself';
+
+  @override
+  String get walk2Body =>
+      'Anything out of stock or running low lands on the shopping list by itself. No negotiating over chat.';
+
+  @override
+  String get walk3Title => 'The ledger never forgets';
+
+  @override
+  String get walk3Body =>
+      'Every checkout records the real price you paid — totals build from what you actually paid.';
+
+  @override
+  String get walk4Title => 'Share the corner';
+
+  @override
+  String get walk4Body =>
+      'Send your invite code. Your partner joins and both of you shop from the same list. Free, forever.';
+
+  @override
+  String get demoInventory => 'Inventory';
+
+  @override
+  String get demoShoppingDerived => 'Shopping — derived';
+
+  @override
+  String get demoBread => 'Bread';
+
+  @override
+  String get demoMilk => 'Milk';
+
+  @override
+  String get demoDetergent => 'Detergent';
+
+  @override
+  String get demoChartCaption => 'Milk — last 5 checkouts';
+
+  @override
+  String get demoThisMonth => 'This month';
+
+  @override
+  String get demoInviteCode => 'INVITE CODE';
+
+  @override
+  String get demoPartnerJoins => 'Your partner joins with this code';
+
+  @override
+  String get stampIn => 'IN';
+
+  @override
+  String get stampLow => 'LOW';
+
+  @override
+  String get stampOut => 'OUT';
+
+  @override
+  String get stampAllIn => 'ALL IN';
+
+  @override
+  String get priorityUrgent => 'URGENT';
+
+  @override
+  String get priorityEssential => 'ESSENTIAL';
+
+  @override
+  String get priorityOptional => 'OPTIONAL';
+
+  @override
+  String get neededNow => 'Needed now';
+
+  @override
+  String get hintNeeded =>
+      'Mark something OUT or LOW in Inventory and it appears here — and on Shopping — automatically.';
+
+  @override
+  String get hintDismiss => 'Dismiss';
+
+  @override
+  String get fullyStocked => 'Fully stocked — nothing needed right now.';
+
+  @override
+  String seeAllInShopping(int count) {
+    return 'See all $count in Shopping';
+  }
+
+  @override
+  String get addAnItem => 'Add an item';
+
+  @override
+  String get basketTotal => 'Basket total';
+
+  @override
+  String get estimatedBasketTotal => 'Estimated basket total';
+
+  @override
+  String get emptyCornerTitle => 'Your corner is empty';
+
+  @override
+  String get emptyCornerBody =>
+      'Create your home’s space or join your partner’s with an invite code — the list and the ledger start from there.';
+
+  @override
+  String get createOrJoinSpace => 'Create or join a space';
+
+  @override
+  String get aroundTheHome => 'Around the home';
+
+  @override
+  String get spacesTitle => 'Spaces';
+
+  @override
+  String get spacesSubtitle => 'Switch, create, or join a shared space';
+
+  @override
+  String get activityTitle => 'Activity';
+
+  @override
+  String get activitySubtitle => 'Everyone’s changes and alerts';
+
+  @override
+  String get replayTitle => 'Replay intro';
+
+  @override
+  String get replaySubtitle => 'See how Rukn works again';
+
+  @override
+  String get moreOptions => 'More options';
+
+  @override
+  String get signOut => 'Sign out';
+
+  @override
+  String get navHome => 'Home';
+
+  @override
+  String get navInventory => 'Inventory';
+
+  @override
+  String get navShopping => 'Shopping';
+
+  @override
+  String get navHistory => 'History';
+
+  @override
+  String shoppingLastPrice(String price) {
+    return 'last $price';
+  }
 }
