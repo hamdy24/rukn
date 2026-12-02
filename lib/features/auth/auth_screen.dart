@@ -115,8 +115,8 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
                         ),
                   ),
                   const SizedBox(height: 6),
+                  // Full-width hairline (stretch) under the masthead.
                   Container(
-                    width: 96,
                     height: 1,
                     color: Theme.of(context).colorScheme.outline,
                   ),

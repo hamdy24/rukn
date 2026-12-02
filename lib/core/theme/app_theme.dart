@@ -211,23 +211,17 @@ abstract final class AppTheme {
         actionTextColor: scheme.primaryContainer,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
       ),
+      // Ruled rows, not boxes: inputs are hairlines on paper (mistara world).
       inputDecorationTheme: InputDecorationTheme(
-        filled: true,
-        fillColor: scheme.surfaceContainerLow,
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(10),
-          borderSide: BorderSide(color: scheme.outline),
-        ),
-        enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(10),
-          borderSide: ruled,
-        ),
-        focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(10),
+        filled: false,
+        border: UnderlineInputBorder(borderSide: ruled),
+        enabledBorder: UnderlineInputBorder(borderSide: ruled),
+        focusedBorder: UnderlineInputBorder(
           borderSide: BorderSide(color: scheme.primary, width: 1.5),
         ),
         labelStyle: TextStyle(fontFamily: ui, color: scheme.onSurfaceVariant),
         hintStyle: TextStyle(fontFamily: ui, color: scheme.onSurfaceVariant),
+        contentPadding: const EdgeInsets.symmetric(vertical: 14),
       ),
       switchTheme: SwitchThemeData(
         thumbColor: WidgetStateProperty.resolveWith(
