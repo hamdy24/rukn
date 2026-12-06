@@ -74,15 +74,45 @@ abstract final class AppTheme {
   static const Duration surfaceEnter = Duration(milliseconds: 260);
   static const Cubic easeStandard = Cubic(0.22, 1, 0.36, 1);
 
+  // ---- Elevation: Tailwind default shadows (designMd: shadow-sm on cards,
+  // shadow-md on floating nav + confirmation bars; the Tailwind config has
+  // no custom boxShadow, so the stock values apply) ----
+  static const List<BoxShadow> shadowSm = [
+    BoxShadow(color: Color(0x0D000000), offset: Offset(0, 1), blurRadius: 2),
+    BoxShadow(color: Color(0x1A000000), offset: Offset(0, 1), blurRadius: 3),
+  ];
+  static const List<BoxShadow> shadowMd = [
+    BoxShadow(
+      color: Color(0x1A000000),
+      offset: Offset(0, 4),
+      blurRadius: 6,
+      spreadRadius: -1,
+    ),
+    BoxShadow(
+      color: Color(0x1A000000),
+      offset: Offset(0, 2),
+      blurRadius: 4,
+      spreadRadius: -2,
+    ),
+  ];
+
   // ---- Accent (both modes) ----
   static const Color accent = Color(0xFFC8703C);
 
   // ---- Stock semantics (FR-INV status marks) ----
-  // Design success/warning/error light values; call sites render on light
-  // surfaces today — brightness-aware accessors land with Stage 2 badges.
+  // Light-only constants, kept until Stage 3 call sites migrate to the
+  // brightness-aware accessors below (both resolve to the same light values).
   static const Color inStock = Color(0xFF1F6E4A); // light-success
   static const Color lowStock = Color(0xFF945408); // light-warning
   static const Color outStock = Color(0xFFBA1A1A); // light-error
+
+  /// Brightness-aware stock semantics (Stage 2) — prefer these at call sites.
+  static Color inStockOf(BuildContext context) =>
+      RuknSemanticColors.of(context).success;
+  static Color lowStockOf(BuildContext context) =>
+      RuknSemanticColors.of(context).warning;
+  static Color outStockOf(BuildContext context) =>
+      Theme.of(context).colorScheme.error;
 
   // ---- Raw color tokens: (light, dark) straight from the Tailwind config ----
   static const _t = (
@@ -251,6 +281,7 @@ abstract final class AppTheme {
         minTileHeight: 56,
       ),
       // Pill buttons, 44px minimum touch target, label-lg text (sticker sheet).
+      // shrinkWrap: Material's padded tap-target would inflate 44px to 48px.
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
           minimumSize: const Size(0, 44),
@@ -260,6 +291,7 @@ abstract final class AppTheme {
           ),
           textStyle: textTheme.labelLarge,
           elevation: 1,
+          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
         ),
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
@@ -271,6 +303,7 @@ abstract final class AppTheme {
             borderRadius: BorderRadius.circular(radiusFull),
           ),
           textStyle: textTheme.labelLarge,
+          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
         ),
       ),
       textButtonTheme: TextButtonThemeData(
@@ -282,6 +315,7 @@ abstract final class AppTheme {
             borderRadius: BorderRadius.circular(radiusFull),
           ),
           textStyle: textTheme.labelLarge,
+          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
         ),
       ),
       // Filter chips: pill, 36px min height, label-sm text.
