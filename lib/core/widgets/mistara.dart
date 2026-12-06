@@ -3,9 +3,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../l10n/generated/app_localizations.dart';
 
-/// Rubricated section heading — Amiri display in rubric carmine over a
-/// mistara hairline. No kicker/eyebrow: hierarchy comes from weight, color
-/// and rule, per the committed direction contract.
+/// Section heading — title-voice text in primary over a hairline rule.
+/// No kicker/eyebrow: hierarchy comes from weight, color and rule.
 class SectionHeading extends StatelessWidget {
   const SectionHeading(this.text, {super.key, this.trailing, this.first = false});
 
