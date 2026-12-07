@@ -8,6 +8,7 @@ import '../shopping/shopping_providers.dart';
 import '../../core/utils/currency.dart';
 import '../../core/widgets/ledger_art.dart';
 import '../../core/widgets/mistara.dart';
+import '../../core/widgets/nav_dock.dart';
 import 'history_repository.dart';
 
 /// Spending + price history views (FR-HIS-01/02).
@@ -144,7 +145,9 @@ class _HistoryBody extends ConsumerWidget {
         final itemName = {for (final i in items) i.itemId: i.name};
 
         return ListView(
-          padding: const EdgeInsets.only(bottom: 24),
+          // Dock clearance (design page `pb-24`): last row ends above the
+          // floating pill, scaling with the system inset.
+          padding: EdgeInsets.only(bottom: NavDock.clearanceOf(context)),
           children: [
             SectionHeading(
               'Total spent',

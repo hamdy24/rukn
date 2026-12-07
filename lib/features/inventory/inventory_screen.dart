@@ -6,6 +6,7 @@ import '../../core/offline/offline_queue.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/ledger_art.dart';
 import '../../core/widgets/mistara.dart';
+import '../../core/widgets/nav_dock.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../categories/manage_categories_dialog.dart';
 import '../spaces/spaces_providers.dart';
@@ -27,6 +28,14 @@ class InventoryScreen extends ConsumerWidget {
         resolveActiveSpaceId(spacesAsync.value ?? const [], storedSpaceId);
 
     return Scaffold(
+      // The floating shell dock anchors this screen's FAB via contentBottom,
+      // so reserve the dock slot height (0 while the keyboard is up) — the
+      // FAB then rests 16px above the pill instead of behind it. extendBody
+      // keeps the list scrolling under the dock.
+      extendBody: true,
+      bottomNavigationBar: SizedBox(
+        height: MediaQuery.of(context).padding.bottom,
+      ),
       appBar: AppBar(
         title: const Text('Inventory'),
         actions: [
@@ -162,6 +171,10 @@ class _ItemList extends ConsumerWidget {
                 )),
             Expanded(
               child: ListView.separated(
+                // Dock clearance (design page `pb-24`): last row ends above
+                // the floating pill, scaling with the system inset.
+                padding:
+                    EdgeInsets.only(bottom: NavDock.clearanceOf(context)),
                 itemCount: items.length,
                 separatorBuilder: (_, _) =>
                     Divider(indent: 20, endIndent: 20, height: 1),

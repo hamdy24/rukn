@@ -6,6 +6,7 @@ import '../../core/offline/offline_queue.dart';
 import '../../core/utils/currency.dart';
 import '../../core/widgets/ledger_art.dart';
 import '../../core/widgets/mistara.dart';
+import '../../core/widgets/nav_dock.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../categories/categories_providers.dart';
 import '../inventory/inventory_item.dart';
@@ -134,6 +135,10 @@ class _ShoppingList extends ConsumerWidget {
             ),
             Expanded(
               child: ListView(
+                // Dock clearance (design page `pb-24`): last tile ends above
+                // the floating pill, scaling with the system inset.
+                padding:
+                    EdgeInsets.only(bottom: NavDock.clearanceOf(context)),
                 children: [
                   for (final entry in groups) ...[
                     SectionHeading(

@@ -138,4 +138,59 @@ void main() {
     final historyLeft = tester.getRect(find.byTooltip('History')).left;
     expect(activeLeft, greaterThan(historyLeft));
   });
+
+  testWidgets('activeIcon: filled on the pill, outlined at rest',
+      (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.light(),
+        home: Scaffold(
+          body: Align(
+            alignment: Alignment.topCenter,
+            child: NavDock(
+              items: const [
+                NavDockItem(
+                  icon: Icons.home_outlined,
+                  activeIcon: Icons.home,
+                  label: 'Home',
+                ),
+                NavDockItem(
+                  icon: Icons.inventory_2_outlined,
+                  activeIcon: Icons.inventory_2,
+                  label: 'Inventory',
+                ),
+              ],
+              selectedIndex: 0,
+              onSelected: (_) {},
+            ),
+          ),
+        ),
+      ),
+    );
+
+    expect(find.byIcon(Icons.home), findsOneWidget);
+    expect(find.byIcon(Icons.home_outlined), findsNothing);
+    expect(find.byIcon(Icons.inventory_2_outlined), findsOneWidget);
+    expect(find.byIcon(Icons.inventory_2), findsNothing);
+  });
+
+  testWidgets('caps at the 358px design width and centers on wide screens',
+      (tester) async {
+    tester.view.physicalSize = const Size(800, 600);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
+
+    await pumpDock(tester);
+
+    final pillRect = tester.getRect(
+      find
+          .descendant(
+            of: find.byType(NavDock),
+            matching: find.byType(DecoratedBox),
+          )
+          .first,
+    );
+    expect(pillRect.width, 358, reason: 'design max-w-[358px]');
+    expect(pillRect.center.dx, 400, reason: 'centered on wide viewports');
+  });
 }

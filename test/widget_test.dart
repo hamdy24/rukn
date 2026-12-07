@@ -11,9 +11,13 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Rukn'), findsOneWidget);
-    expect(find.text('Inventory'), findsOneWidget);
-    expect(find.text('Shopping'), findsOneWidget);
-    expect(find.text('History'), findsOneWidget);
+    // The floating dock labels only the active pill; inactive destinations
+    // are icon-only with their label as tooltip (replaces NavigationBar,
+    // which rendered all four labels as text).
+    expect(find.text('Home'), findsOneWidget);
+    expect(find.byTooltip('Inventory'), findsOneWidget);
+    expect(find.byTooltip('Shopping'), findsOneWidget);
+    expect(find.byTooltip('History'), findsOneWidget);
     expect(find.text('Spaces'), findsOneWidget);
   });
 
