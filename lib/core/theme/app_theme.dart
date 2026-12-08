@@ -54,6 +54,13 @@ abstract final class AppTheme {
   static TextStyle? monoMdOf(BuildContext context) =>
       Theme.of(context).textTheme.titleSmall;
 
+  /// `tabular-nums` (designMd): fixed-width digits for money, quantities,
+  /// dates and chart scales — apply to any style rendering figures.
+  static TextStyle tabular(TextStyle? style) =>
+      (style ?? const TextStyle()).copyWith(
+        fontFeatures: const [FontFeature.tabularFigures()],
+      );
+
   // ---- Radius tokens (rounded-sm / DEFAULT / rounded-md / rounded-lg / full)
   static const double radiusSm = 8;
   static const double radiusMd = 16;

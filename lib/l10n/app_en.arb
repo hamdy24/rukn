@@ -70,5 +70,74 @@
     "placeholders": {
       "price": { "type": "String" }
     }
+  },
+
+  "synced": "Synced",
+  "syncQueued": "{count} Queued",
+  "@syncQueued": {
+    "description": "Sync pill when offline writes are waiting to replay",
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "derivedFromLowOut": "Derived from Low & Out of Stock",
+  "itemsReadyForShopping": "{count,plural, =1{{count} item ready for Shopping} other{{count} items ready for Shopping}}",
+  "@itemsReadyForShopping": {
+    "description": "Market-run card line: needed items feeding the shopping list",
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "openList": "Open List",
+  "recentlyUpdated": "Recently Updated",
+  "viewAllCount": "View all ({count})",
+  "@viewAllCount": {
+    "description": "Recently-updated section trailing link",
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "householdUpdates": "Household Updates",
+  "statInStock": "In Stock",
+  "statLowStock": "Low Stock",
+  "statOutOfStock": "Out of Stock",
+  "badgeInStock": "IN STOCK",
+  "badgeLowStock": "LOW STOCK",
+  "badgeOutOfStock": "OUT OF STOCK",
+  "membersCount": "{count,plural, =1{{count} member} other{{count} members}}",
+  "@membersCount": {
+    "description": "Space header subtitle: member count",
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "timeAgoJustNow": "Just now",
+  "timeAgoMinutes": "{count,plural, =1{{count} minute ago} other{{count} minutes ago}}",
+  "@timeAgoMinutes": {
+    "description": "Household Updates relative time",
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "timeAgoHours": "{count,plural, =1{{count} hour ago} other{{count} hours ago}}",
+  "@timeAgoHours": {
+    "description": "Household Updates relative time",
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "timeAgoDays": "{count,plural, =1{Yesterday} other{{count} days ago}}",
+  "@timeAgoDays": {
+    "description": "Household Updates relative time",
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "remainingLeft": "{qty} left",
+  "@remainingLeft": {
+    "description": "Recently-updated card subtitle: remaining quantity",
+    "placeholders": {
+      "qty": { "type": "String" }
+    }
   }
 }

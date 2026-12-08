@@ -183,4 +183,130 @@ class AppLocalizationsAr extends AppLocalizations {
   String shoppingLastPrice(String price) {
     return 'آخر $price';
   }
+
+  @override
+  String get synced => 'متزامن';
+
+  @override
+  String syncQueued(int count) {
+    return '$count في الانتظار';
+  }
+
+  @override
+  String get derivedFromLowOut => 'مشتق من الأصناف المنخفضة والنافدة';
+
+  @override
+  String itemsReadyForShopping(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count صنف جاهز للتسوق',
+      many: '$count صنفًا جاهزًا للتسوق',
+      few: '$count أصناف جاهزة للتسوق',
+      two: '$count صنفان جاهزان للتسوق',
+      one: '$count صنف جاهز للتسوق',
+      zero: '$count أصناف جاهزة للتسوق',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get openList => 'عرض القائمة';
+
+  @override
+  String get recentlyUpdated => 'المحدثة مؤخراً';
+
+  @override
+  String viewAllCount(int count) {
+    return 'عرض الكل ($count)';
+  }
+
+  @override
+  String get householdUpdates => 'تحديثات المنزل';
+
+  @override
+  String get statInStock => 'متوفر';
+
+  @override
+  String get statLowStock => 'منخفض';
+
+  @override
+  String get statOutOfStock => 'نفد';
+
+  @override
+  String get badgeInStock => 'متوفر';
+
+  @override
+  String get badgeLowStock => 'منخفض';
+
+  @override
+  String get badgeOutOfStock => 'نفد';
+
+  @override
+  String membersCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count فرد',
+      many: '$count فردًا',
+      few: '$count أفراد',
+      two: 'عضوان',
+      one: 'عضو واحد',
+      zero: '$count أفراد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get timeAgoJustNow => 'الآن';
+
+  @override
+  String timeAgoMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'منذ $count دقيقة',
+      many: 'منذ $count دقيقة',
+      few: 'منذ $count دقائق',
+      two: 'منذ دقيقتين',
+      one: 'منذ دقيقة',
+      zero: 'منذ $count دقيقة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String timeAgoHours(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'منذ $count ساعة',
+      many: 'منذ $count ساعة',
+      few: 'منذ $count ساعات',
+      two: 'منذ ساعتين',
+      one: 'منذ ساعة',
+      zero: 'منذ $count ساعة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String timeAgoDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'منذ $count يومًا',
+      many: 'منذ $count يوم',
+      few: 'منذ $count أيام',
+      two: 'منذ يومين',
+      one: 'أمس',
+      zero: 'منذ $count يوم',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String remainingLeft(String qty) {
+    return 'متبقي $qty';
+  }
 }

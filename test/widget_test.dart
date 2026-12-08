@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rukn/app.dart';
@@ -18,7 +19,13 @@ void main() {
     expect(find.byTooltip('Inventory'), findsOneWidget);
     expect(find.byTooltip('Shopping'), findsOneWidget);
     expect(find.byTooltip('History'), findsOneWidget);
-    expect(find.text('Spaces'), findsOneWidget);
+    // Spaces moved from the old "Around the home" link row to the masthead
+    // space switcher (J-20 IA) — same destination, one tap away.
+    await tester.tap(find.text('Rukn'));
+    // Bounded pumps: the Spaces screen shows an indeterminate loader.
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(find.widgetWithText(AppBar, 'Spaces'), findsOneWidget);
   });
 
   testWidgets('First launch shows the walkthrough with skip',

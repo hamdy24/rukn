@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../inventory/inventory_providers.dart';
 import '../spaces/spaces_providers.dart';
 import '../shopping/shopping_providers.dart';
+import '../../core/theme/app_theme.dart';
 import '../../core/utils/currency.dart';
 import '../../core/widgets/ledger_art.dart';
 import '../../core/widgets/mistara.dart';
@@ -154,7 +155,7 @@ class _HistoryBody extends ConsumerWidget {
               first: true,
               trailing: Text(
                 formatMoney(total, currency, Localizations.localeOf(context)),
-                style: theme.textTheme.titleLarge?.copyWith(
+                style: AppTheme.tabular(theme.textTheme.titleLarge).copyWith(
                   color: theme.colorScheme.primary,
                   fontWeight: FontWeight.w700,
                 ),
@@ -193,7 +194,8 @@ class _HistoryBody extends ConsumerWidget {
                     Text(
                       formatMoney(
                           r.price, currency, Localizations.localeOf(context)),
-                      style: theme.textTheme.titleMedium?.copyWith(
+                      style: AppTheme.tabular(theme.textTheme.titleMedium)
+                          .copyWith(
                         color: theme.colorScheme.onSurface,
                       ),
                     ),

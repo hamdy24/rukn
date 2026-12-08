@@ -12,11 +12,19 @@ enum BadgeTone { success, warning, error, urgent }
 
 /// Pill status badge: `px-3 py-1`, radius-full, `label-sm` text.
 /// Renders on any surface; brightness comes from the active theme.
+/// [icon] (design badge `error` / `warning` / `check_circle`, 14px) is
+/// optional so existing callers stay unchanged.
 class StatusBadge extends StatelessWidget {
-  const StatusBadge(this.label, {super.key, this.tone = BadgeTone.success});
+  const StatusBadge(
+    this.label, {
+    super.key,
+    this.tone = BadgeTone.success,
+    this.icon,
+  });
 
   final String label;
   final BadgeTone tone;
+  final IconData? icon;
 
   @override
   Widget build(BuildContext context) {
@@ -35,12 +43,21 @@ class StatusBadge extends StatelessWidget {
         color: background,
         borderRadius: BorderRadius.circular(AppTheme.radiusFull),
       ),
-      child: Text(
-        label,
-        style: Theme.of(context)
-            .textTheme
-            .labelSmall
-            ?.copyWith(color: foreground),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (icon != null) ...[
+            Icon(icon, size: 14, color: foreground),
+            const SizedBox(width: 4),
+          ],
+          Text(
+            label,
+            style: Theme.of(context)
+                .textTheme
+                .labelSmall
+                ?.copyWith(color: foreground),
+          ),
+        ],
       ),
     );
   }

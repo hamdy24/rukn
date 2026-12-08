@@ -183,4 +183,110 @@ class AppLocalizationsEn extends AppLocalizations {
   String shoppingLastPrice(String price) {
     return 'last $price';
   }
+
+  @override
+  String get synced => 'Synced';
+
+  @override
+  String syncQueued(int count) {
+    return '$count Queued';
+  }
+
+  @override
+  String get derivedFromLowOut => 'Derived from Low & Out of Stock';
+
+  @override
+  String itemsReadyForShopping(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items ready for Shopping',
+      one: '$count item ready for Shopping',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get openList => 'Open List';
+
+  @override
+  String get recentlyUpdated => 'Recently Updated';
+
+  @override
+  String viewAllCount(int count) {
+    return 'View all ($count)';
+  }
+
+  @override
+  String get householdUpdates => 'Household Updates';
+
+  @override
+  String get statInStock => 'In Stock';
+
+  @override
+  String get statLowStock => 'Low Stock';
+
+  @override
+  String get statOutOfStock => 'Out of Stock';
+
+  @override
+  String get badgeInStock => 'IN STOCK';
+
+  @override
+  String get badgeLowStock => 'LOW STOCK';
+
+  @override
+  String get badgeOutOfStock => 'OUT OF STOCK';
+
+  @override
+  String membersCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count members',
+      one: '$count member',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get timeAgoJustNow => 'Just now';
+
+  @override
+  String timeAgoMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count minutes ago',
+      one: '$count minute ago',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String timeAgoHours(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count hours ago',
+      one: '$count hour ago',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String timeAgoDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days ago',
+      one: 'Yesterday',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String remainingLeft(String qty) {
+    return '$qty left';
+  }
 }

@@ -427,6 +427,126 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'last {price}'**
   String shoppingLastPrice(String price);
+
+  /// No description provided for @synced.
+  ///
+  /// In en, this message translates to:
+  /// **'Synced'**
+  String get synced;
+
+  /// Sync pill when offline writes are waiting to replay
+  ///
+  /// In en, this message translates to:
+  /// **'{count} Queued'**
+  String syncQueued(int count);
+
+  /// No description provided for @derivedFromLowOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Derived from Low & Out of Stock'**
+  String get derivedFromLowOut;
+
+  /// Market-run card line: needed items feeding the shopping list
+  ///
+  /// In en, this message translates to:
+  /// **'{count,plural, =1{{count} item ready for Shopping} other{{count} items ready for Shopping}}'**
+  String itemsReadyForShopping(int count);
+
+  /// No description provided for @openList.
+  ///
+  /// In en, this message translates to:
+  /// **'Open List'**
+  String get openList;
+
+  /// No description provided for @recentlyUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Recently Updated'**
+  String get recentlyUpdated;
+
+  /// Recently-updated section trailing link
+  ///
+  /// In en, this message translates to:
+  /// **'View all ({count})'**
+  String viewAllCount(int count);
+
+  /// No description provided for @householdUpdates.
+  ///
+  /// In en, this message translates to:
+  /// **'Household Updates'**
+  String get householdUpdates;
+
+  /// No description provided for @statInStock.
+  ///
+  /// In en, this message translates to:
+  /// **'In Stock'**
+  String get statInStock;
+
+  /// No description provided for @statLowStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Low Stock'**
+  String get statLowStock;
+
+  /// No description provided for @statOutOfStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Out of Stock'**
+  String get statOutOfStock;
+
+  /// No description provided for @badgeInStock.
+  ///
+  /// In en, this message translates to:
+  /// **'IN STOCK'**
+  String get badgeInStock;
+
+  /// No description provided for @badgeLowStock.
+  ///
+  /// In en, this message translates to:
+  /// **'LOW STOCK'**
+  String get badgeLowStock;
+
+  /// No description provided for @badgeOutOfStock.
+  ///
+  /// In en, this message translates to:
+  /// **'OUT OF STOCK'**
+  String get badgeOutOfStock;
+
+  /// Space header subtitle: member count
+  ///
+  /// In en, this message translates to:
+  /// **'{count,plural, =1{{count} member} other{{count} members}}'**
+  String membersCount(int count);
+
+  /// No description provided for @timeAgoJustNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Just now'**
+  String get timeAgoJustNow;
+
+  /// Household Updates relative time
+  ///
+  /// In en, this message translates to:
+  /// **'{count,plural, =1{{count} minute ago} other{{count} minutes ago}}'**
+  String timeAgoMinutes(int count);
+
+  /// Household Updates relative time
+  ///
+  /// In en, this message translates to:
+  /// **'{count,plural, =1{{count} hour ago} other{{count} hours ago}}'**
+  String timeAgoHours(int count);
+
+  /// Household Updates relative time
+  ///
+  /// In en, this message translates to:
+  /// **'{count,plural, =1{Yesterday} other{{count} days ago}}'**
+  String timeAgoDays(int count);
+
+  /// Recently-updated card subtitle: remaining quantity
+  ///
+  /// In en, this message translates to:
+  /// **'{qty} left'**
+  String remainingLeft(String qty);
 }
 
 class _AppLocalizationsDelegate

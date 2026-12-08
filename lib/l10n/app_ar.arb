@@ -58,5 +58,26 @@
   "navInventory": "المخزون",
   "navShopping": "التسوق",
   "navHistory": "السجل",
-  "shoppingLastPrice": "آخر {price}"
+  "shoppingLastPrice": "آخر {price}",
+
+  "synced": "متزامن",
+  "syncQueued": "{count} في الانتظار",
+  "derivedFromLowOut": "مشتق من الأصناف المنخفضة والنافدة",
+  "itemsReadyForShopping": "{count,plural, zero{{count} أصناف جاهزة للتسوق} one{{count} صنف جاهز للتسوق} two{{count} صنفان جاهزان للتسوق} few{{count} أصناف جاهزة للتسوق} many{{count} صنفًا جاهزًا للتسوق} other{{count} صنف جاهز للتسوق}}",
+  "openList": "عرض القائمة",
+  "recentlyUpdated": "المحدثة مؤخراً",
+  "viewAllCount": "عرض الكل ({count})",
+  "householdUpdates": "تحديثات المنزل",
+  "statInStock": "متوفر",
+  "statLowStock": "منخفض",
+  "statOutOfStock": "نفد",
+  "badgeInStock": "متوفر",
+  "badgeLowStock": "منخفض",
+  "badgeOutOfStock": "نفد",
+  "membersCount": "{count,plural, zero{{count} أفراد} one{عضو واحد} two{عضوان} few{{count} أفراد} many{{count} فردًا} other{{count} فرد}}",
+  "timeAgoJustNow": "الآن",
+  "timeAgoMinutes": "{count,plural, zero{منذ {count} دقيقة} one{منذ دقيقة} two{منذ دقيقتين} few{منذ {count} دقائق} many{منذ {count} دقيقة} other{منذ {count} دقيقة}}",
+  "timeAgoHours": "{count,plural, zero{منذ {count} ساعة} one{منذ ساعة} two{منذ ساعتين} few{منذ {count} ساعات} many{منذ {count} ساعة} other{منذ {count} ساعة}}",
+  "timeAgoDays": "{count,plural, zero{منذ {count} يوم} one{أمس} two{منذ يومين} few{منذ {count} أيام} many{منذ {count} يوم} other{منذ {count} يومًا}}",
+  "remainingLeft": "متبقي {qty}"
 }

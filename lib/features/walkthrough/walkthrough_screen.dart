@@ -520,7 +520,8 @@ class _PriceLineDemoState extends State<_PriceLineDemo>
                   const SizedBox(width: 10),
                   Text(
                     formatMoney(1240, 'EGP', Localizations.localeOf(context)),
-                    style: theme.textTheme.titleLarge?.copyWith(
+                    style: AppTheme.tabular(theme.textTheme.titleLarge)
+                        .copyWith(
                       color: theme.colorScheme.primary,
                       fontWeight: FontWeight.w700,
                     ),

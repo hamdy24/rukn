@@ -188,7 +188,13 @@ class _CreateSpaceDialogState extends State<_CreateSpaceDialog> {
               for (final code in kSpaceCurrencies)
                 DropdownMenuItem(
                   value: code,
-                  child: Text('$code (${currencySymbol(code)})'),
+                  // Show the symbol legend only when it differs from the
+                  // code itself (money strings carry the explicit code).
+                  child: Text(
+                    currencySymbol(code) == code
+                        ? code
+                        : '$code (${currencySymbol(code)})',
+                  ),
                 ),
             ],
             onChanged: (value) {
