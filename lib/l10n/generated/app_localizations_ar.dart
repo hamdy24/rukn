@@ -710,6 +710,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get deleteSpaceAction => 'حذف المساحة';
 
   @override
+  String get leaveSpaceDisabledCaption =>
+      'يقوم المالك بحذف المساحة بدلًا من مغادرتها.';
+
+  @override
+  String get deleteSpaceDisabledCaption => 'حذف هذه المساحة متاح للمالك فقط.';
+
+  @override
   String leaveConfirmTitle(String name) {
     return 'مغادرة $name؟';
   }

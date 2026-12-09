@@ -194,6 +194,8 @@
   "deleteSpaceCard": "حذف المساحة نهائياً",
   "deleteSpaceCardBody": "يزيل المخزون وقائمة التسوق وسجل المشتريات لجميع الأعضاء.",
   "deleteSpaceAction": "حذف المساحة",
+  "leaveSpaceDisabledCaption": "يقوم المالك بحذف المساحة بدلًا من مغادرتها.",
+  "deleteSpaceDisabledCaption": "حذف هذه المساحة متاح للمالك فقط.",
   "leaveConfirmTitle": "مغادرة {name}؟",
   "leaveConfirmBody": "لن تعود لرؤية مخزون وسجل هذه المساحة. يمكنك الانضمام مجدداً لاحقاً برمز دعوة.",
   "deleteConfirmTitle": "حذف {name}؟",

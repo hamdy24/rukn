@@ -684,6 +684,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get deleteSpaceAction => 'Delete Space';
 
   @override
+  String get leaveSpaceDisabledCaption =>
+      'Owners delete the Space instead of leaving it.';
+
+  @override
+  String get deleteSpaceDisabledCaption =>
+      'Only the owner can delete this Space.';
+
+  @override
   String leaveConfirmTitle(String name) {
     return 'Leave $name?';
   }

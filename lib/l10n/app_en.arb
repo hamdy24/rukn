@@ -361,6 +361,8 @@
   "deleteSpaceCard": "Delete Space Permanently",
   "deleteSpaceCardBody": "Removes inventory, shopping list, and purchase history for everyone.",
   "deleteSpaceAction": "Delete Space",
+  "leaveSpaceDisabledCaption": "Owners delete the Space instead of leaving it.",
+  "deleteSpaceDisabledCaption": "Only the owner can delete this Space.",
   "leaveConfirmTitle": "Leave {name}?",
   "@leaveConfirmTitle": {
     "description": "Leave confirmation dialog title",

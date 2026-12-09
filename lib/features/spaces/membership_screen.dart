@@ -11,12 +11,13 @@ import 'space_model.dart';
 import 'spaces_providers.dart';
 import 'spaces_screen.dart';
 
-/// B3 "Membership & Removal" (FR-SPC-02, 04, 05): the Leave card (editors)
-/// and the Delete card (owners), each behind a styled confirmation dialog.
+/// B3 "Membership & Removal" (FR-SPC-02, 04, 05): both cards for every
+/// member — Leave behind a confirmation dialog, Delete behind its own.
 ///
-/// Role mapping: the design lists both cards for every member, but the
-/// current business logic lets owners delete and everyone else leave
-/// (preserved — the design's dual-card view is flagged in the register).
+/// Role mapping (D-018): the card a role can't use stays visible but
+/// disabled with a caption, matching the design's dual-card layout
+/// without dead buttons (RLS only lets owners delete) or the owner-leave
+/// orphan the backend has no guard against.
 class MembershipScreen extends ConsumerWidget {
   const MembershipScreen({super.key, required this.spaceId});
 
@@ -77,34 +78,51 @@ class MembershipScreen extends ConsumerWidget {
                       child: Column(
                         spacing: AppTheme.gutterMd,
                         children: [
-                          // Role-gated (business logic, flagged vs the
-                          // design's dual-card view): owners delete the
-                          // Space, everyone else only leaves it — RLS
-                          // would reject the other action anyway.
-                          if (!resolved.isOwner)
-                            _MembershipCard(
-                              icon: Icons.logout,
-                              iconBackground: scheme.secondaryContainer,
-                              iconForeground: scheme.onSecondaryContainer,
-                              title: l10n.leaveSpaceCard(resolved.name),
-                              body: l10n.leaveSpaceCardBody,
-                              actionLabel: l10n.leaveSpaceAction,
-                              borderColor: scheme.outlineVariant,
-                              onAction: () =>
-                                  _confirmLeave(context, ref, l10n, resolved),
-                            )
-                          else
-                            _MembershipCard(
-                              icon: Icons.delete_forever,
-                              iconBackground: scheme.errorContainer,
-                              iconForeground: scheme.onErrorContainer,
-                              title: l10n.deleteSpaceCard,
-                              body: l10n.deleteSpaceCardBody,
-                              actionLabel: l10n.deleteSpaceAction,
-                              borderColor: scheme.error,
-                              onAction: () =>
-                                  _confirmDelete(context, ref, l10n, resolved),
-                            ),
+                          // Both cards for every member (B3 design +
+                          // D-018): the card the role can't use renders
+                          // disabled with a caption — no dead buttons and
+                          // no owner-leave orphan, while RLS semantics
+                          // stay as built (owners delete, others leave).
+                          _MembershipCard(
+                            icon: Icons.logout,
+                            iconBackground: scheme.secondaryContainer,
+                            iconForeground: scheme.onSecondaryContainer,
+                            title: l10n.leaveSpaceCard(resolved.name),
+                            body: l10n.leaveSpaceCardBody,
+                            actionLabel: l10n.leaveSpaceAction,
+                            borderColor: scheme.outlineVariant,
+                            caption: resolved.isOwner
+                                ? l10n.leaveSpaceDisabledCaption
+                                : null,
+                            onAction: resolved.isOwner
+                                ? null
+                                : () => _confirmLeave(
+                                    context,
+                                    ref,
+                                    l10n,
+                                    resolved,
+                                  ),
+                          ),
+                          _MembershipCard(
+                            icon: Icons.delete_forever,
+                            iconBackground: scheme.errorContainer,
+                            iconForeground: scheme.onErrorContainer,
+                            title: l10n.deleteSpaceCard,
+                            body: l10n.deleteSpaceCardBody,
+                            actionLabel: l10n.deleteSpaceAction,
+                            borderColor: scheme.error,
+                            caption: resolved.isOwner
+                                ? null
+                                : l10n.deleteSpaceDisabledCaption,
+                            onAction: resolved.isOwner
+                                ? () => _confirmDelete(
+                                    context,
+                                    ref,
+                                    l10n,
+                                    resolved,
+                                  )
+                                : null,
+                          ),
                         ],
                       ),
                     ),
@@ -235,7 +253,9 @@ class MembershipScreen extends ConsumerWidget {
   }
 }
 
-/// One membership option: icon disc + title/body + the action pill.
+/// One membership option: icon disc + title/body + the action pill, with
+/// an optional [caption] shown when the pill is disabled for the member's
+/// role ([onAction] null → [PillButton]'s disabled treatment).
 class _MembershipCard extends StatelessWidget {
   const _MembershipCard({
     required this.icon,
@@ -246,6 +266,7 @@ class _MembershipCard extends StatelessWidget {
     required this.actionLabel,
     required this.borderColor,
     required this.onAction,
+    this.caption,
   });
 
   final IconData icon;
@@ -255,7 +276,8 @@ class _MembershipCard extends StatelessWidget {
   final String body;
   final String actionLabel;
   final Color borderColor;
-  final VoidCallback onAction;
+  final VoidCallback? onAction;
+  final String? caption;
 
   @override
   Widget build(BuildContext context) {
@@ -308,6 +330,22 @@ class _MembershipCard extends StatelessWidget {
             width: double.infinity,
             child: PillButton(actionLabel, onPressed: onAction),
           ),
+          if (caption != null)
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Icon(Icons.info_outline, size: 14, color: scheme.outline),
+                const SizedBox(width: 6),
+                Expanded(
+                  child: Text(
+                    caption!,
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: scheme.onSurfaceVariant,
+                    ),
+                  ),
+                ),
+              ],
+            ),
         ],
       ),
     );

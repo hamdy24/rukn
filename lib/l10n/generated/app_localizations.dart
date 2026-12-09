@@ -1208,6 +1208,18 @@ abstract class AppLocalizations {
   /// **'Delete Space'**
   String get deleteSpaceAction;
 
+  /// No description provided for @leaveSpaceDisabledCaption.
+  ///
+  /// In en, this message translates to:
+  /// **'Owners delete the Space instead of leaving it.'**
+  String get leaveSpaceDisabledCaption;
+
+  /// No description provided for @deleteSpaceDisabledCaption.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the owner can delete this Space.'**
+  String get deleteSpaceDisabledCaption;
+
   /// Leave confirmation dialog title
   ///
   /// In en, this message translates to:

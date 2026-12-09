@@ -10,7 +10,8 @@ import 'package:rukn/features/walkthrough/walkthrough_providers.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// Stage 6 — B3 Spaces routes: overview, create, join, details (found +
-/// not-found), invite, and membership (owner vs editor role gating).
+/// not-found), invite, and membership (dual cards with role-disabled
+/// action + caption).
 void main() {
   const ownerSpace = Space(
     id: 'abc',
@@ -178,23 +179,54 @@ void main() {
     expect(find.widgetWithText(PillButton, 'Copy Code'), findsOneWidget);
   });
 
-  testWidgets('membership: owner sees only the Delete card', (tester) async {
+  testWidgets('membership: owner sees both cards, Leave disabled + caption', (
+    tester,
+  ) async {
     final container = await pumpApp(tester, const [ownerSpace]);
     container.read(routerProvider).go('/spaces/details/abc/membership');
     await tester.pumpAndSettle();
 
     expect(find.text('Membership & Removal'), findsOneWidget);
+    // Both cards visible (B3 design parity — D-018).
+    expect(find.text('Leave Al-Mansour'), findsOneWidget);
     expect(find.text('Delete Space Permanently'), findsOneWidget);
-    expect(find.text('Leave Al-Mansour'), findsNothing);
+    // Leave is ineligible for owners: disabled pill + explanatory caption.
+    final leave = tester.widget<PillButton>(
+      find.widgetWithText(PillButton, 'Leave Space'),
+    );
+    expect(leave.onPressed, isNull);
+    expect(
+      find.text('Owners delete the Space instead of leaving it.'),
+      findsOneWidget,
+    );
+    // Delete stays actionable for the owner.
+    final del = tester.widget<PillButton>(
+      find.widgetWithText(PillButton, 'Delete Space'),
+    );
+    expect(del.onPressed, isNotNull);
   });
 
-  testWidgets('membership: editor sees only the Leave card', (tester) async {
+  testWidgets('membership: editor sees both cards, Delete disabled + caption', (
+    tester,
+  ) async {
     final container = await pumpApp(tester, const [editorSpace]);
     container.read(routerProvider).go('/spaces/details/def/membership');
     await tester.pumpAndSettle();
 
     expect(find.text('Membership & Removal'), findsOneWidget);
+    // Both cards visible (B3 design parity — D-018).
     expect(find.text('Leave Parents Home'), findsOneWidget);
-    expect(find.text('Delete Space Permanently'), findsNothing);
+    expect(find.text('Delete Space Permanently'), findsOneWidget);
+    // Delete is ineligible for editors: disabled pill + explanatory caption.
+    final del = tester.widget<PillButton>(
+      find.widgetWithText(PillButton, 'Delete Space'),
+    );
+    expect(del.onPressed, isNull);
+    expect(find.text('Only the owner can delete this Space.'), findsOneWidget);
+    // Leave stays actionable for the editor.
+    final leave = tester.widget<PillButton>(
+      find.widgetWithText(PillButton, 'Leave Space'),
+    );
+    expect(leave.onPressed, isNotNull);
   });
 }
