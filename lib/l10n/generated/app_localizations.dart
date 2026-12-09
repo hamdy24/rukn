@@ -547,6 +547,348 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{qty} left'**
   String remainingLeft(String qty);
+
+  /// No description provided for @historyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase History & Spending'**
+  String get historyTitle;
+
+  /// No description provided for @appendOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Append-only'**
+  String get appendOnly;
+
+  /// No description provided for @trends.
+  ///
+  /// In en, this message translates to:
+  /// **'Trends'**
+  String get trends;
+
+  /// No description provided for @totalSpending.
+  ///
+  /// In en, this message translates to:
+  /// **'Total spending'**
+  String get totalSpending;
+
+  /// No description provided for @periodAllTime.
+  ///
+  /// In en, this message translates to:
+  /// **'All time'**
+  String get periodAllTime;
+
+  /// No description provided for @periodThisMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'This month'**
+  String get periodThisMonth;
+
+  /// No description provided for @periodLastMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Last month'**
+  String get periodLastMonth;
+
+  /// Spending card subtitle: purchase count · source
+  ///
+  /// In en, this message translates to:
+  /// **'{count,plural, =1{{count} purchase · From Checkout} other{{count} purchases · From Checkout}}'**
+  String purchasesFromCheckout(int count);
+
+  /// No description provided for @immutableBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Immutable'**
+  String get immutableBadge;
+
+  /// No description provided for @spendingEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No spending in this view'**
+  String get spendingEmptyTitle;
+
+  /// No description provided for @spendingEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Category totals and spending summaries appear once matching purchases exist.'**
+  String get spendingEmptyBody;
+
+  /// No description provided for @filterCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom'**
+  String get filterCustom;
+
+  /// No description provided for @filterFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'From'**
+  String get filterFrom;
+
+  /// No description provided for @filterTo.
+  ///
+  /// In en, this message translates to:
+  /// **'To'**
+  String get filterTo;
+
+  /// No description provided for @applyRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply Range'**
+  String get applyRange;
+
+  /// No description provided for @dateRangeError.
+  ///
+  /// In en, this message translates to:
+  /// **'Start date must be on or before end date, and both dates are required.'**
+  String get dateRangeError;
+
+  /// No description provided for @allCategories.
+  ///
+  /// In en, this message translates to:
+  /// **'All categories'**
+  String get allCategories;
+
+  /// No description provided for @recordedPurchases.
+  ///
+  /// In en, this message translates to:
+  /// **'Recorded Purchases'**
+  String get recordedPurchases;
+
+  /// Record list header: visible record count
+  ///
+  /// In en, this message translates to:
+  /// **'{count,plural, =1{{count} record} other{{count} records}}'**
+  String recordsCount(int count);
+
+  /// History row meta with unit
+  ///
+  /// In en, this message translates to:
+  /// **'Qty {qty} {unit}'**
+  String qtyUnit(String qty, String unit);
+
+  /// History row meta without unit
+  ///
+  /// In en, this message translates to:
+  /// **'Qty {qty}'**
+  String qtyBare(String qty);
+
+  /// No description provided for @noResultsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No purchases match filters'**
+  String get noResultsTitle;
+
+  /// No description provided for @noResultsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Try clearing your date range or category filter to view all recorded purchases.'**
+  String get noResultsBody;
+
+  /// No description provided for @resetFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset Filters'**
+  String get resetFilters;
+
+  /// No description provided for @emptyHistoryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No purchases recorded yet'**
+  String get emptyHistoryTitle;
+
+  /// No description provided for @emptyHistoryBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchases are added here automatically when you complete items in Shopping Checkout.'**
+  String get emptyHistoryBody;
+
+  /// No description provided for @goToShoppingList.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to Shopping List'**
+  String get goToShoppingList;
+
+  /// No description provided for @purchaseDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase Details'**
+  String get purchaseDetails;
+
+  /// No description provided for @checkoutPill.
+  ///
+  /// In en, this message translates to:
+  /// **'Checkout'**
+  String get checkoutPill;
+
+  /// No description provided for @actualRecordedPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Actual recorded price'**
+  String get actualRecordedPrice;
+
+  /// No description provided for @unitPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Unit price'**
+  String get unitPrice;
+
+  /// No description provided for @purchaseDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase date'**
+  String get purchaseDate;
+
+  /// No description provided for @quantityBought.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity bought'**
+  String get quantityBought;
+
+  /// No description provided for @currencyAtCheckout.
+  ///
+  /// In en, this message translates to:
+  /// **'Currency at checkout'**
+  String get currencyAtCheckout;
+
+  /// No description provided for @recordedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Recorded by'**
+  String get recordedBy;
+
+  /// No description provided for @recordImmutableNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'This purchase record is append-only and cannot be edited or deleted, keeping household spending and price history accurate.'**
+  String get recordImmutableNotice;
+
+  /// No description provided for @viewPriceHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'View Item Price History'**
+  String get viewPriceHistory;
+
+  /// Record details footer link to the item
+  ///
+  /// In en, this message translates to:
+  /// **'Open {name} in Inventory'**
+  String openInInventory(String name);
+
+  /// No description provided for @recordNotFoundTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Record not found'**
+  String get recordNotFoundTitle;
+
+  /// No description provided for @recordNotFoundBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This purchase record is no longer available.'**
+  String get recordNotFoundBody;
+
+  /// No description provided for @goBackHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to Purchase History'**
+  String get goBackHistory;
+
+  /// No description provided for @priceHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Price History'**
+  String get priceHistory;
+
+  /// Price banner label with the newest purchase date
+  ///
+  /// In en, this message translates to:
+  /// **'Latest unit price · {date}'**
+  String latestUnitPrice(String date);
+
+  /// No description provided for @lowest.
+  ///
+  /// In en, this message translates to:
+  /// **'Lowest'**
+  String get lowest;
+
+  /// No description provided for @highest.
+  ///
+  /// In en, this message translates to:
+  /// **'Highest'**
+  String get highest;
+
+  /// No description provided for @recordsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Records'**
+  String get recordsLabel;
+
+  /// Chart card title with unit
+  ///
+  /// In en, this message translates to:
+  /// **'Price Trend ({currency} / {unit})'**
+  String priceTrend(String currency, String unit);
+
+  /// Chart card title when the item has no unit
+  ///
+  /// In en, this message translates to:
+  /// **'Price Trend ({currency})'**
+  String priceTrendBare(String currency);
+
+  /// Chart footnote: no currency conversion
+  ///
+  /// In en, this message translates to:
+  /// **'All points shown in original purchase currency ({currency}) without currency conversion.'**
+  String chartCurrencyNote(String currency);
+
+  /// No description provided for @recordedPrices.
+  ///
+  /// In en, this message translates to:
+  /// **'Recorded Prices'**
+  String get recordedPrices;
+
+  /// Price history row meta
+  ///
+  /// In en, this message translates to:
+  /// **'Qty: {qty} · Total {total}'**
+  String qtyTotal(String qty, String total);
+
+  /// No description provided for @singlePurchase.
+  ///
+  /// In en, this message translates to:
+  /// **'Single recorded purchase'**
+  String get singlePurchase;
+
+  /// Single-purchase state line
+  ///
+  /// In en, this message translates to:
+  /// **'Recorded on {date} (Qty {qty} · Total {total}).'**
+  String recordedOn(String date, String qty, String total);
+
+  /// No description provided for @trendNote.
+  ///
+  /// In en, this message translates to:
+  /// **'A price trend line appears automatically once 2 or more purchases are recorded in the same currency.'**
+  String get trendNote;
+
+  /// No description provided for @noPriceHistoryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No price history yet'**
+  String get noPriceHistoryTitle;
+
+  /// No description provided for @noPriceHistoryBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Actual prices are recorded automatically when you check out this item from the Shopping List.'**
+  String get noPriceHistoryBody;
+
+  /// No description provided for @openShoppingList.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Shopping List'**
+  String get openShoppingList;
 }
 
 class _AppLocalizationsDelegate

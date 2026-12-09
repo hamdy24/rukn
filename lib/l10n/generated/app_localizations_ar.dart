@@ -309,4 +309,224 @@ class AppLocalizationsAr extends AppLocalizations {
   String remainingLeft(String qty) {
     return 'متبقي $qty';
   }
+
+  @override
+  String get historyTitle => 'سجل المشتريات';
+
+  @override
+  String get appendOnly => 'سجل غير قابل للتعديل';
+
+  @override
+  String get trends => 'المؤشرات';
+
+  @override
+  String get totalSpending => 'إجمالي الإنفاق';
+
+  @override
+  String get periodAllTime => 'كل الأوقات';
+
+  @override
+  String get periodThisMonth => 'هذا الشهر';
+
+  @override
+  String get periodLastMonth => 'الشهر الماضي';
+
+  @override
+  String purchasesFromCheckout(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count عملية شراء · مسجلة عند الدفع',
+      many: '$count عملية شراء · مسجلة عند الدفع',
+      few: '$count عمليات شراء · مسجلة عند الدفع',
+      two: 'عمليتا شراء · مسجلة عند الدفع',
+      one: 'عملية شراء واحدة · مسجلة عند الدفع',
+      zero: '$count عمليات شراء · مسجلة عند الدفع',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get immutableBadge => 'ثابت';
+
+  @override
+  String get spendingEmptyTitle => 'لا يوجد إنفاق في هذا العرض';
+
+  @override
+  String get spendingEmptyBody =>
+      'تظهر مجاميع التصنيفات وملخصات الإنفاق بمجرد وجود مشتريات مطابقة.';
+
+  @override
+  String get filterCustom => 'مخصص';
+
+  @override
+  String get filterFrom => 'من';
+
+  @override
+  String get filterTo => 'إلى';
+
+  @override
+  String get applyRange => 'تطبيق النطاق';
+
+  @override
+  String get dateRangeError =>
+      'يجب أن يكون تاريخ البداية قبل تاريخ النهاية أو مساويًا له، وكلا التاريخين مطلوب.';
+
+  @override
+  String get allCategories => 'كل التصنيفات';
+
+  @override
+  String get recordedPurchases => 'المشتريات المسجلة';
+
+  @override
+  String recordsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count سجل',
+      many: '$count سجلًا',
+      few: '$count سجلات',
+      two: '$count سجلان',
+      one: '$count سجل',
+      zero: '$count سجلات',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String qtyUnit(String qty, String unit) {
+    return 'الكمية $qty $unit';
+  }
+
+  @override
+  String qtyBare(String qty) {
+    return 'الكمية $qty';
+  }
+
+  @override
+  String get noResultsTitle => 'لا توجد مشتريات مطابقة للمرشحات';
+
+  @override
+  String get noResultsBody =>
+      'جرّب مسح نطاق التاريخ أو مرشح التصنيف لعرض جميع المشتريات المسجلة.';
+
+  @override
+  String get resetFilters => 'إعادة تعيين المرشحات';
+
+  @override
+  String get emptyHistoryTitle => 'لا توجد مشتريات مسجلة بعد';
+
+  @override
+  String get emptyHistoryBody =>
+      'تُسجَّل المشتريات تلقائياً عند إتمام الشراء من قائمة التسوق.';
+
+  @override
+  String get goToShoppingList => 'الذهاب لقائمة التسوق';
+
+  @override
+  String get purchaseDetails => 'تفاصيل الشراء';
+
+  @override
+  String get checkoutPill => 'الدفع';
+
+  @override
+  String get actualRecordedPrice => 'السعر الفعلي المسجَّل';
+
+  @override
+  String get unitPrice => 'سعر الوحدة';
+
+  @override
+  String get purchaseDate => 'تاريخ الشراء';
+
+  @override
+  String get quantityBought => 'الكمية المشتراة';
+
+  @override
+  String get currencyAtCheckout => 'العملة عند الشراء';
+
+  @override
+  String get recordedBy => 'سُجّل بواسطة';
+
+  @override
+  String get recordImmutableNotice =>
+      'سجل الشراء هذا غير قابل للتعديل أو الحذف، مما يحافظ على دقة إنفاق المنزل وتاريخ الأسعار.';
+
+  @override
+  String get viewPriceHistory => 'عرض تاريخ أسعار العنصر';
+
+  @override
+  String openInInventory(String name) {
+    return 'فتح $name في المخزون';
+  }
+
+  @override
+  String get recordNotFoundTitle => 'السجل غير موجود';
+
+  @override
+  String get recordNotFoundBody => 'سجل الشراء هذا لم يعد متاحًا.';
+
+  @override
+  String get goBackHistory => 'العودة إلى سجل المشتريات';
+
+  @override
+  String get priceHistory => 'تاريخ الأسعار';
+
+  @override
+  String latestUnitPrice(String date) {
+    return 'آخر سعر للوحدة · $date';
+  }
+
+  @override
+  String get lowest => 'الأدنى';
+
+  @override
+  String get highest => 'الأعلى';
+
+  @override
+  String get recordsLabel => 'السجلات';
+
+  @override
+  String priceTrend(String currency, String unit) {
+    return 'مؤشر تغير السعر ($currency / $unit)';
+  }
+
+  @override
+  String priceTrendBare(String currency) {
+    return 'مؤشر تغير السعر ($currency)';
+  }
+
+  @override
+  String chartCurrencyNote(String currency) {
+    return 'تُعرض جميع الأسعار بعملتها الأصلية المسجلة وقت الشراء ($currency) دون تحويل.';
+  }
+
+  @override
+  String get recordedPrices => 'سجل الأسعار';
+
+  @override
+  String qtyTotal(String qty, String total) {
+    return 'الكمية: $qty · الإجمالي $total';
+  }
+
+  @override
+  String get singlePurchase => 'عملية شراء واحدة مسجلة';
+
+  @override
+  String recordedOn(String date, String qty, String total) {
+    return 'سُجّلت في $date (الكمية $qty · الإجمالي $total).';
+  }
+
+  @override
+  String get trendNote =>
+      'يظهر خط تغير السعر تلقائيًا بمجرد تسجيل عمليتي شراء أو أكثر بالعملة نفسها.';
+
+  @override
+  String get noPriceHistoryTitle => 'لا يوجد تاريخ أسعار بعد';
+
+  @override
+  String get noPriceHistoryBody =>
+      'تُسجَّل الأسعار الفعلية تلقائيًا عند إتمام شراء هذا العنصر من قائمة التسوق.';
+
+  @override
+  String get openShoppingList => 'فتح قائمة التسوق';
 }

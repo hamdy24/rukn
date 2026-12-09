@@ -139,5 +139,136 @@
     "placeholders": {
       "qty": { "type": "String" }
     }
-  }
+  },
+
+  "historyTitle": "Purchase History & Spending",
+  "appendOnly": "Append-only",
+  "trends": "Trends",
+  "totalSpending": "Total spending",
+  "periodAllTime": "All time",
+  "periodThisMonth": "This month",
+  "periodLastMonth": "Last month",
+  "purchasesFromCheckout": "{count,plural, =1{{count} purchase · From Checkout} other{{count} purchases · From Checkout}}",
+  "@purchasesFromCheckout": {
+    "description": "Spending card subtitle: purchase count · source",
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "immutableBadge": "Immutable",
+  "spendingEmptyTitle": "No spending in this view",
+  "spendingEmptyBody": "Category totals and spending summaries appear once matching purchases exist.",
+  "filterCustom": "Custom",
+  "filterFrom": "From",
+  "filterTo": "To",
+  "applyRange": "Apply Range",
+  "dateRangeError": "Start date must be on or before end date, and both dates are required.",
+  "allCategories": "All categories",
+  "recordedPurchases": "Recorded Purchases",
+  "recordsCount": "{count,plural, =1{{count} record} other{{count} records}}",
+  "@recordsCount": {
+    "description": "Record list header: visible record count",
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "qtyUnit": "Qty {qty} {unit}",
+  "@qtyUnit": {
+    "description": "History row meta with unit",
+    "placeholders": {
+      "qty": { "type": "String" },
+      "unit": { "type": "String" }
+    }
+  },
+  "qtyBare": "Qty {qty}",
+  "@qtyBare": {
+    "description": "History row meta without unit",
+    "placeholders": {
+      "qty": { "type": "String" }
+    }
+  },
+  "noResultsTitle": "No purchases match filters",
+  "noResultsBody": "Try clearing your date range or category filter to view all recorded purchases.",
+  "resetFilters": "Reset Filters",
+  "emptyHistoryTitle": "No purchases recorded yet",
+  "emptyHistoryBody": "Purchases are added here automatically when you complete items in Shopping Checkout.",
+  "goToShoppingList": "Go to Shopping List",
+
+  "purchaseDetails": "Purchase Details",
+  "checkoutPill": "Checkout",
+  "actualRecordedPrice": "Actual recorded price",
+  "unitPrice": "Unit price",
+  "purchaseDate": "Purchase date",
+  "quantityBought": "Quantity bought",
+  "currencyAtCheckout": "Currency at checkout",
+  "recordedBy": "Recorded by",
+  "recordImmutableNotice": "This purchase record is append-only and cannot be edited or deleted, keeping household spending and price history accurate.",
+  "viewPriceHistory": "View Item Price History",
+  "openInInventory": "Open {name} in Inventory",
+  "@openInInventory": {
+    "description": "Record details footer link to the item",
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "recordNotFoundTitle": "Record not found",
+  "recordNotFoundBody": "This purchase record is no longer available.",
+  "goBackHistory": "Back to Purchase History",
+
+  "priceHistory": "Price History",
+  "latestUnitPrice": "Latest unit price · {date}",
+  "@latestUnitPrice": {
+    "description": "Price banner label with the newest purchase date",
+    "placeholders": {
+      "date": { "type": "String" }
+    }
+  },
+  "lowest": "Lowest",
+  "highest": "Highest",
+  "recordsLabel": "Records",
+  "priceTrend": "Price Trend ({currency} / {unit})",
+  "@priceTrend": {
+    "description": "Chart card title with unit",
+    "placeholders": {
+      "currency": { "type": "String" },
+      "unit": { "type": "String" }
+    }
+  },
+  "priceTrendBare": "Price Trend ({currency})",
+  "@priceTrendBare": {
+    "description": "Chart card title when the item has no unit",
+    "placeholders": {
+      "currency": { "type": "String" }
+    }
+  },
+  "chartCurrencyNote": "All points shown in original purchase currency ({currency}) without currency conversion.",
+  "@chartCurrencyNote": {
+    "description": "Chart footnote: no currency conversion",
+    "placeholders": {
+      "currency": { "type": "String" }
+    }
+  },
+  "recordedPrices": "Recorded Prices",
+  "qtyTotal": "Qty: {qty} · Total {total}",
+  "@qtyTotal": {
+    "description": "Price history row meta",
+    "placeholders": {
+      "qty": { "type": "String" },
+      "total": { "type": "String" }
+    }
+  },
+  "singlePurchase": "Single recorded purchase",
+  "recordedOn": "Recorded on {date} (Qty {qty} · Total {total}).",
+  "@recordedOn": {
+    "description": "Single-purchase state line",
+    "placeholders": {
+      "date": { "type": "String" },
+      "qty": { "type": "String" },
+      "total": { "type": "String" }
+    }
+  },
+  "trendNote": "A price trend line appears automatically once 2 or more purchases are recorded in the same currency.",
+  "noPriceHistoryTitle": "No price history yet",
+  "noPriceHistoryBody": "Actual prices are recorded automatically when you check out this item from the Shopping List.",
+  "openShoppingList": "Open Shopping List"
 }

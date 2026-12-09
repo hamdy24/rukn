@@ -289,4 +289,217 @@ class AppLocalizationsEn extends AppLocalizations {
   String remainingLeft(String qty) {
     return '$qty left';
   }
+
+  @override
+  String get historyTitle => 'Purchase History & Spending';
+
+  @override
+  String get appendOnly => 'Append-only';
+
+  @override
+  String get trends => 'Trends';
+
+  @override
+  String get totalSpending => 'Total spending';
+
+  @override
+  String get periodAllTime => 'All time';
+
+  @override
+  String get periodThisMonth => 'This month';
+
+  @override
+  String get periodLastMonth => 'Last month';
+
+  @override
+  String purchasesFromCheckout(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count purchases · From Checkout',
+      one: '$count purchase · From Checkout',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get immutableBadge => 'Immutable';
+
+  @override
+  String get spendingEmptyTitle => 'No spending in this view';
+
+  @override
+  String get spendingEmptyBody =>
+      'Category totals and spending summaries appear once matching purchases exist.';
+
+  @override
+  String get filterCustom => 'Custom';
+
+  @override
+  String get filterFrom => 'From';
+
+  @override
+  String get filterTo => 'To';
+
+  @override
+  String get applyRange => 'Apply Range';
+
+  @override
+  String get dateRangeError =>
+      'Start date must be on or before end date, and both dates are required.';
+
+  @override
+  String get allCategories => 'All categories';
+
+  @override
+  String get recordedPurchases => 'Recorded Purchases';
+
+  @override
+  String recordsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count records',
+      one: '$count record',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String qtyUnit(String qty, String unit) {
+    return 'Qty $qty $unit';
+  }
+
+  @override
+  String qtyBare(String qty) {
+    return 'Qty $qty';
+  }
+
+  @override
+  String get noResultsTitle => 'No purchases match filters';
+
+  @override
+  String get noResultsBody =>
+      'Try clearing your date range or category filter to view all recorded purchases.';
+
+  @override
+  String get resetFilters => 'Reset Filters';
+
+  @override
+  String get emptyHistoryTitle => 'No purchases recorded yet';
+
+  @override
+  String get emptyHistoryBody =>
+      'Purchases are added here automatically when you complete items in Shopping Checkout.';
+
+  @override
+  String get goToShoppingList => 'Go to Shopping List';
+
+  @override
+  String get purchaseDetails => 'Purchase Details';
+
+  @override
+  String get checkoutPill => 'Checkout';
+
+  @override
+  String get actualRecordedPrice => 'Actual recorded price';
+
+  @override
+  String get unitPrice => 'Unit price';
+
+  @override
+  String get purchaseDate => 'Purchase date';
+
+  @override
+  String get quantityBought => 'Quantity bought';
+
+  @override
+  String get currencyAtCheckout => 'Currency at checkout';
+
+  @override
+  String get recordedBy => 'Recorded by';
+
+  @override
+  String get recordImmutableNotice =>
+      'This purchase record is append-only and cannot be edited or deleted, keeping household spending and price history accurate.';
+
+  @override
+  String get viewPriceHistory => 'View Item Price History';
+
+  @override
+  String openInInventory(String name) {
+    return 'Open $name in Inventory';
+  }
+
+  @override
+  String get recordNotFoundTitle => 'Record not found';
+
+  @override
+  String get recordNotFoundBody =>
+      'This purchase record is no longer available.';
+
+  @override
+  String get goBackHistory => 'Back to Purchase History';
+
+  @override
+  String get priceHistory => 'Price History';
+
+  @override
+  String latestUnitPrice(String date) {
+    return 'Latest unit price · $date';
+  }
+
+  @override
+  String get lowest => 'Lowest';
+
+  @override
+  String get highest => 'Highest';
+
+  @override
+  String get recordsLabel => 'Records';
+
+  @override
+  String priceTrend(String currency, String unit) {
+    return 'Price Trend ($currency / $unit)';
+  }
+
+  @override
+  String priceTrendBare(String currency) {
+    return 'Price Trend ($currency)';
+  }
+
+  @override
+  String chartCurrencyNote(String currency) {
+    return 'All points shown in original purchase currency ($currency) without currency conversion.';
+  }
+
+  @override
+  String get recordedPrices => 'Recorded Prices';
+
+  @override
+  String qtyTotal(String qty, String total) {
+    return 'Qty: $qty · Total $total';
+  }
+
+  @override
+  String get singlePurchase => 'Single recorded purchase';
+
+  @override
+  String recordedOn(String date, String qty, String total) {
+    return 'Recorded on $date (Qty $qty · Total $total).';
+  }
+
+  @override
+  String get trendNote =>
+      'A price trend line appears automatically once 2 or more purchases are recorded in the same currency.';
+
+  @override
+  String get noPriceHistoryTitle => 'No price history yet';
+
+  @override
+  String get noPriceHistoryBody =>
+      'Actual prices are recorded automatically when you check out this item from the Shopping List.';
+
+  @override
+  String get openShoppingList => 'Open Shopping List';
 }
