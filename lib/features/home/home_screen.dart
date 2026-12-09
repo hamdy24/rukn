@@ -22,6 +22,7 @@ import '../notifications/notifications_providers.dart';
 import '../shopping/shopping_providers.dart';
 import '../spaces/space_model.dart';
 import '../spaces/spaces_providers.dart';
+import '../spaces/spaces_screen.dart';
 
 /// One-shot count of replay-pending offline writes for the sync pill
 /// (the queue exposes no stream — read when Home mounts, per B1 pill).
@@ -36,10 +37,10 @@ final _queuedOpsProvider = FutureProvider.autoDispose<int>(
 ///
 /// Interim affordances kept alive until their stages land (Feature
 /// Impact Register): the gear carries the language/sign-out popup (moves
-/// to Settings in Stage 7 "home header cleanup"), the masthead opens
-/// Spaces (quick-switch sheet arrives in Stage 6), the Replay-intro row
-/// stays until Settings exists (J-10 "keep both"), and the B1 bell keeps
-/// Activity one tap away (J-20).
+/// to Settings in Stage 7 "home header cleanup"), the masthead opens the
+/// B3 quick-switch sheet (Stage 6; "Manage all" inside it opens Spaces),
+/// the Replay-intro row stays until Settings exists (J-10 "keep both"),
+/// and the B1 bell keeps Activity one tap away (J-20).
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
 
@@ -132,7 +133,7 @@ class HomeScreen extends ConsumerWidget {
                   : '${l10n.membersCount(members.length)} · '
                         '${activeSpace.currency}',
               queued: queued,
-              onSwitchSpace: () => context.push('/spaces'),
+              onSwitchSpace: () => showSpaceSwitchSheet(context),
               onActivity: () => context.push('/activity'),
               onLanguage: () => ref.read(localeProvider.notifier).toggle(),
               onSignOut: () => ref.read(authRepositoryProvider).signOut(),

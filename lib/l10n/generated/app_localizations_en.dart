@@ -147,7 +147,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get spacesTitle => 'Spaces';
 
   @override
-  String get spacesSubtitle => 'Switch, create, or join a shared space';
+  String get spacesSubtitle => 'Settings · Shared households';
 
   @override
   String get activityTitle => 'Activity';
@@ -502,4 +502,250 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get openShoppingList => 'Open Shopping List';
+
+  @override
+  String signedInAs(String email) {
+    return 'Signed in as $email';
+  }
+
+  @override
+  String get spacesEmptyTitle => 'No household Spaces yet';
+
+  @override
+  String get spacesEmptyBody =>
+      'Create a new Space for your home or enter a 6-character code to join an existing one.';
+
+  @override
+  String get spacesErrorTitle => 'Couldn’t load Spaces';
+
+  @override
+  String get spacesErrorBody => 'Check your internet connection and try again.';
+
+  @override
+  String get retry => 'Retry';
+
+  @override
+  String get activeBadge => 'Active';
+
+  @override
+  String get currencyPrefix => 'Currency:';
+
+  @override
+  String get codeLabel => 'Code:';
+
+  @override
+  String get inviteAction => 'Invite';
+
+  @override
+  String get switchAction => 'Switch';
+
+  @override
+  String get switchSpaceTitle => 'Switch Space';
+
+  @override
+  String get switchSpaceSubtitle => 'Tap a household to make it active';
+
+  @override
+  String get manageAll => 'Manage all';
+
+  @override
+  String get joinWithCode => 'Join with Code';
+
+  @override
+  String get createSpace => 'Create Space';
+
+  @override
+  String get joinSpace => 'Join Space';
+
+  @override
+  String get joinSpaceTitle => 'Join a Space';
+
+  @override
+  String get startHousehold => 'Start a household Space';
+
+  @override
+  String get startHouseholdBody =>
+      'Give your home a name and choose the currency for new purchases.';
+
+  @override
+  String get spaceNameLabel => 'Space name';
+
+  @override
+  String get spaceNameError => 'Enter a Space name (at least 2 characters).';
+
+  @override
+  String get currencyLabel => 'Currency';
+
+  @override
+  String get currencyEgpName => 'Egyptian £';
+
+  @override
+  String get currencySarName => 'Saudi ﷼';
+
+  @override
+  String get currencyUsdName => 'US Dollar';
+
+  @override
+  String spaceReady(String name) {
+    return '$name is ready';
+  }
+
+  @override
+  String get spaceReadyBody =>
+      'It is now your active Space. Invite household members anytime using its 6-character code.';
+
+  @override
+  String get openSpaceHome => 'Open Space Home';
+
+  @override
+  String get inviteMembers => 'Invite Members';
+
+  @override
+  String get enterJoinCode => 'Enter join code';
+
+  @override
+  String get enterJoinCodeBody =>
+      'Ask a household member for their 6-character Space code.';
+
+  @override
+  String get codeFieldLabel => '6-character code';
+
+  @override
+  String get joinCodeHint => 'MK8R4P';
+
+  @override
+  String get joinInvalid =>
+      'That code wasn’t recognized. Check all 6 characters.';
+
+  @override
+  String get joinOffline =>
+      'No internet connection. Joining a Space requires an active connection.';
+
+  @override
+  String joinedSpace(String name) {
+    return 'Joined $name';
+  }
+
+  @override
+  String get joinedSpaceGeneric => 'Joined Space';
+
+  @override
+  String get joinedSpaceBody =>
+      'You now share the same inventory, shopping list, and purchase ledger—with equal permissions.';
+
+  @override
+  String get spaceDetails => 'Space Details';
+
+  @override
+  String get activeSpace => 'Active Space';
+
+  @override
+  String householdMembers(int count) {
+    return 'Household Members ($count)';
+  }
+
+  @override
+  String get membersEqual => 'Everyone can view, update, and record purchases';
+
+  @override
+  String get memberEqualAccess => 'Member · Equal access';
+
+  @override
+  String memberYou(String name) {
+    return '$name (You)';
+  }
+
+  @override
+  String get leaveOrDelete => 'Leave or delete Space';
+
+  @override
+  String get membershipTitle => 'Membership & Removal';
+
+  @override
+  String leaveSpaceCard(String name) {
+    return 'Leave $name';
+  }
+
+  @override
+  String get leaveSpaceCardBody =>
+      'Only removes you. Other members keep all items and history.';
+
+  @override
+  String get leaveSpaceAction => 'Leave Space';
+
+  @override
+  String get deleteSpaceCard => 'Delete Space Permanently';
+
+  @override
+  String get deleteSpaceCardBody =>
+      'Removes inventory, shopping list, and purchase history for everyone.';
+
+  @override
+  String get deleteSpaceAction => 'Delete Space';
+
+  @override
+  String leaveConfirmTitle(String name) {
+    return 'Leave $name?';
+  }
+
+  @override
+  String get leaveConfirmBody =>
+      'You will no longer see this Space’s inventory or ledger. You can rejoin later with an invitation code.';
+
+  @override
+  String deleteConfirmTitle(String name) {
+    return 'Delete $name?';
+  }
+
+  @override
+  String get deleteConfirmBody =>
+      'This permanently deletes all items, price history, and member access. This cannot be undone.';
+
+  @override
+  String get deleteForever => 'Delete Forever';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get invitationCode => 'Invitation Code';
+
+  @override
+  String get inviteBodyBefore =>
+      'Share this 6-character code with anyone in your home. They can enter it under ';
+
+  @override
+  String get inviteBodyAfter => ' in Rukn.';
+
+  @override
+  String get copyCode => 'Copy Code';
+
+  @override
+  String get codeCopied => 'Invitation code copied';
+
+  @override
+  String get spaceNotFoundTitle => 'Space not found';
+
+  @override
+  String get spaceNotFoundBody =>
+      'This Space may have been deleted, or you may have left it.';
+
+  @override
+  String removeMemberTitle(String name) {
+    return 'Remove $name?';
+  }
+
+  @override
+  String get removeMemberBody =>
+      'They lose access to this Space’s inventory, shopping list, and ledger. You can invite them again later.';
+
+  @override
+  String get removeMemberAction => 'Remove';
+
+  @override
+  String get noInviteCodeTitle => 'No invite code';
+
+  @override
+  String get noInviteCodeBody =>
+      'This Space has no invite code to share right now.';
 }

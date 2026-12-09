@@ -10,6 +10,11 @@ import '../../features/home/home_screen.dart';
 import '../../features/inventory/inventory_screen.dart';
 import '../../features/notifications/activity_screen.dart';
 import '../../features/shopping/shopping_screen.dart';
+import '../../features/spaces/create_space_screen.dart';
+import '../../features/spaces/invite_members_screen.dart';
+import '../../features/spaces/join_space_screen.dart';
+import '../../features/spaces/membership_screen.dart';
+import '../../features/spaces/space_details_screen.dart';
 import '../../features/spaces/spaces_screen.dart';
 import '../../features/walkthrough/walkthrough_providers.dart';
 import '../../features/walkthrough/walkthrough_screen.dart';
@@ -99,6 +104,42 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/spaces',
         name: 'spaces',
         builder: (context, state) => const SpacesScreen(),
+        // B3 secondary surfaces: Create / Join pushed from the overview
+        // action row (and the quick-switch sheet), Details under a Space,
+        // with Invite + Membership nested under it.
+        routes: [
+          GoRoute(
+            path: 'create',
+            name: 'spaces-create',
+            builder: (context, state) => const CreateSpaceScreen(),
+          ),
+          GoRoute(
+            path: 'join',
+            name: 'spaces-join',
+            builder: (context, state) => const JoinSpaceScreen(),
+          ),
+          GoRoute(
+            path: 'details/:spaceId',
+            name: 'space-details',
+            builder: (context, state) =>
+                SpaceDetailsScreen(spaceId: state.pathParameters['spaceId']!),
+            routes: [
+              GoRoute(
+                path: 'invite',
+                name: 'space-invite',
+                builder: (context, state) => InviteMembersScreen(
+                  spaceId: state.pathParameters['spaceId']!,
+                ),
+              ),
+              GoRoute(
+                path: 'membership',
+                name: 'space-membership',
+                builder: (context, state) =>
+                    MembershipScreen(spaceId: state.pathParameters['spaceId']!),
+              ),
+            ],
+          ),
+        ],
       ),
       GoRoute(
         path: '/activity',

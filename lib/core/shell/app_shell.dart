@@ -27,28 +27,7 @@ class AppShell extends StatelessWidget {
       bottomNavigationBar: SafeArea(
         top: false,
         child: NavDock(
-          items: [
-            NavDockItem(
-              icon: Icons.home_outlined,
-              activeIcon: Icons.home,
-              label: l10n.navHome,
-            ),
-            NavDockItem(
-              icon: Icons.inventory_2_outlined,
-              activeIcon: Icons.inventory_2,
-              label: l10n.navInventory,
-            ),
-            NavDockItem(
-              icon: Icons.shopping_bag_outlined,
-              activeIcon: Icons.shopping_bag,
-              label: l10n.navShopping,
-            ),
-            NavDockItem(
-              icon: Icons.receipt_long_outlined,
-              activeIcon: Icons.receipt_long,
-              label: l10n.navHistory,
-            ),
-          ],
+          items: NavDock.ledgerItems(l10n),
           selectedIndex: navigationShell.currentIndex,
           onSelected: (index) => navigationShell.goBranch(
             index,

@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rukn/app.dart';
@@ -20,16 +19,18 @@ void main() {
     expect(find.byTooltip('Shopping'), findsOneWidget);
     expect(find.byTooltip('History'), findsOneWidget);
     // Spaces moved from the old "Around the home" link row to the masthead
-    // space switcher (J-20 IA) — same destination, one tap away.
+    // space switcher (J-20 IA) — Stage 6: the masthead opens the B3
+    // quick-switch sheet ("Manage all" inside it opens Spaces).
     await tester.tap(find.text('Rukn'));
-    // Bounded pumps: the Spaces screen shows an indeterminate loader.
+    // Bounded pumps: the sheet slides in with a non-spring animation and
+    // the spaces list behind it is a static skeleton (no spinners).
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 400));
-    expect(find.widgetWithText(AppBar, 'Spaces'), findsOneWidget);
+    expect(find.text('Switch Space'), findsOneWidget);
+    expect(find.text('Manage all'), findsOneWidget);
   });
 
-  testWidgets('First launch shows the walkthrough with skip',
-      (tester) async {
+  testWidgets('First launch shows the walkthrough with skip', (tester) async {
     SharedPreferences.setMockInitialValues({kWalkthroughSeenKey: false});
     await tester.pumpWidget(const ProviderScope(child: RuknApp()));
     await tester.pumpAndSettle();

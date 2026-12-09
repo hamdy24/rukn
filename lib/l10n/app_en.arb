@@ -53,7 +53,7 @@
   "createOrJoinSpace": "Create or join a space",
   "aroundTheHome": "Around the home",
   "spacesTitle": "Spaces",
-  "spacesSubtitle": "Switch, create, or join a shared space",
+  "spacesSubtitle": "Settings · Shared households",
   "activityTitle": "Activity",
   "activitySubtitle": "Everyone’s changes and alerts",
   "replayTitle": "Replay intro",
@@ -270,5 +270,131 @@
   "trendNote": "A price trend line appears automatically once 2 or more purchases are recorded in the same currency.",
   "noPriceHistoryTitle": "No price history yet",
   "noPriceHistoryBody": "Actual prices are recorded automatically when you check out this item from the Shopping List.",
-  "openShoppingList": "Open Shopping List"
+  "openShoppingList": "Open Shopping List",
+
+  "signedInAs": "Signed in as {email}",
+  "@signedInAs": {
+    "description": "Spaces overview footer: signed-in identity",
+    "placeholders": {
+      "email": { "type": "String" }
+    }
+  },
+  "spacesEmptyTitle": "No household Spaces yet",
+  "spacesEmptyBody": "Create a new Space for your home or enter a 6-character code to join an existing one.",
+  "spacesErrorTitle": "Couldn’t load Spaces",
+  "spacesErrorBody": "Check your internet connection and try again.",
+  "retry": "Retry",
+  "activeBadge": "Active",
+  "currencyPrefix": "Currency:",
+  "codeLabel": "Code:",
+  "inviteAction": "Invite",
+  "switchAction": "Switch",
+  "switchSpaceTitle": "Switch Space",
+  "switchSpaceSubtitle": "Tap a household to make it active",
+  "manageAll": "Manage all",
+  "joinWithCode": "Join with Code",
+  "createSpace": "Create Space",
+  "joinSpace": "Join Space",
+  "joinSpaceTitle": "Join a Space",
+  "startHousehold": "Start a household Space",
+  "startHouseholdBody": "Give your home a name and choose the currency for new purchases.",
+  "spaceNameLabel": "Space name",
+  "spaceNameError": "Enter a Space name (at least 2 characters).",
+  "currencyLabel": "Currency",
+  "currencyEgpName": "Egyptian £",
+  "currencySarName": "Saudi ﷼",
+  "currencyUsdName": "US Dollar",
+  "spaceReady": "{name} is ready",
+  "@spaceReady": {
+    "description": "Create Space success view headline",
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "spaceReadyBody": "It is now your active Space. Invite household members anytime using its 6-character code.",
+  "openSpaceHome": "Open Space Home",
+  "inviteMembers": "Invite Members",
+  "enterJoinCode": "Enter join code",
+  "enterJoinCodeBody": "Ask a household member for their 6-character Space code.",
+  "codeFieldLabel": "6-character code",
+  "joinCodeHint": "MK8R4P",
+  "joinInvalid": "That code wasn’t recognized. Check all 6 characters.",
+  "joinOffline": "No internet connection. Joining a Space requires an active connection.",
+  "joinedSpace": "Joined {name}",
+  "@joinedSpace": {
+    "description": "Join Space success view headline with the joined Space name",
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "joinedSpaceGeneric": "Joined Space",
+  "joinedSpaceBody": "You now share the same inventory, shopping list, and purchase ledger—with equal permissions.",
+  "spaceDetails": "Space Details",
+  "activeSpace": "Active Space",
+  "householdMembers": "Household Members ({count})",
+  "@householdMembers": {
+    "description": "Space Details members card title",
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "membersEqual": "Everyone can view, update, and record purchases",
+  "memberEqualAccess": "Member · Equal access",
+  "memberYou": "{name} (You)",
+  "@memberYou": {
+    "description": "Space Details member row: marks the signed-in member",
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "leaveOrDelete": "Leave or delete Space",
+  "membershipTitle": "Membership & Removal",
+  "leaveSpaceCard": "Leave {name}",
+  "@leaveSpaceCard": {
+    "description": "Membership screen leave card title",
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "leaveSpaceCardBody": "Only removes you. Other members keep all items and history.",
+  "leaveSpaceAction": "Leave Space",
+  "deleteSpaceCard": "Delete Space Permanently",
+  "deleteSpaceCardBody": "Removes inventory, shopping list, and purchase history for everyone.",
+  "deleteSpaceAction": "Delete Space",
+  "leaveConfirmTitle": "Leave {name}?",
+  "@leaveConfirmTitle": {
+    "description": "Leave confirmation dialog title",
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "leaveConfirmBody": "You will no longer see this Space’s inventory or ledger. You can rejoin later with an invitation code.",
+  "deleteConfirmTitle": "Delete {name}?",
+  "@deleteConfirmTitle": {
+    "description": "Delete confirmation dialog title",
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "deleteConfirmBody": "This permanently deletes all items, price history, and member access. This cannot be undone.",
+  "deleteForever": "Delete Forever",
+  "cancel": "Cancel",
+  "invitationCode": "Invitation Code",
+  "inviteBodyBefore": "Share this 6-character code with anyone in your home. They can enter it under ",
+  "inviteBodyAfter": " in Rukn.",
+  "copyCode": "Copy Code",
+  "codeCopied": "Invitation code copied",
+  "spaceNotFoundTitle": "Space not found",
+  "spaceNotFoundBody": "This Space may have been deleted, or you may have left it.",
+  "removeMemberTitle": "Remove {name}?",
+  "@removeMemberTitle": {
+    "description": "Owner remove-member confirmation dialog title",
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "removeMemberBody": "They lose access to this Space’s inventory, shopping list, and ledger. You can invite them again later.",
+  "removeMemberAction": "Remove",
+  "noInviteCodeTitle": "No invite code",
+  "noInviteCodeBody": "This Space has no invite code to share right now."
 }

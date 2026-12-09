@@ -359,7 +359,7 @@ abstract class AppLocalizations {
   /// No description provided for @spacesSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Switch, create, or join a shared space'**
+  /// **'Settings · Shared households'**
   String get spacesSubtitle;
 
   /// No description provided for @activityTitle.
@@ -889,6 +889,432 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open Shopping List'**
   String get openShoppingList;
+
+  /// Spaces overview footer: signed-in identity
+  ///
+  /// In en, this message translates to:
+  /// **'Signed in as {email}'**
+  String signedInAs(String email);
+
+  /// No description provided for @spacesEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No household Spaces yet'**
+  String get spacesEmptyTitle;
+
+  /// No description provided for @spacesEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a new Space for your home or enter a 6-character code to join an existing one.'**
+  String get spacesEmptyBody;
+
+  /// No description provided for @spacesErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load Spaces'**
+  String get spacesErrorTitle;
+
+  /// No description provided for @spacesErrorBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your internet connection and try again.'**
+  String get spacesErrorBody;
+
+  /// No description provided for @retry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get retry;
+
+  /// No description provided for @activeBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get activeBadge;
+
+  /// No description provided for @currencyPrefix.
+  ///
+  /// In en, this message translates to:
+  /// **'Currency:'**
+  String get currencyPrefix;
+
+  /// No description provided for @codeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Code:'**
+  String get codeLabel;
+
+  /// No description provided for @inviteAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite'**
+  String get inviteAction;
+
+  /// No description provided for @switchAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch'**
+  String get switchAction;
+
+  /// No description provided for @switchSpaceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch Space'**
+  String get switchSpaceTitle;
+
+  /// No description provided for @switchSpaceSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a household to make it active'**
+  String get switchSpaceSubtitle;
+
+  /// No description provided for @manageAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage all'**
+  String get manageAll;
+
+  /// No description provided for @joinWithCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Join with Code'**
+  String get joinWithCode;
+
+  /// No description provided for @createSpace.
+  ///
+  /// In en, this message translates to:
+  /// **'Create Space'**
+  String get createSpace;
+
+  /// No description provided for @joinSpace.
+  ///
+  /// In en, this message translates to:
+  /// **'Join Space'**
+  String get joinSpace;
+
+  /// No description provided for @joinSpaceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Join a Space'**
+  String get joinSpaceTitle;
+
+  /// No description provided for @startHousehold.
+  ///
+  /// In en, this message translates to:
+  /// **'Start a household Space'**
+  String get startHousehold;
+
+  /// No description provided for @startHouseholdBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Give your home a name and choose the currency for new purchases.'**
+  String get startHouseholdBody;
+
+  /// No description provided for @spaceNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Space name'**
+  String get spaceNameLabel;
+
+  /// No description provided for @spaceNameError.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a Space name (at least 2 characters).'**
+  String get spaceNameError;
+
+  /// No description provided for @currencyLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Currency'**
+  String get currencyLabel;
+
+  /// No description provided for @currencyEgpName.
+  ///
+  /// In en, this message translates to:
+  /// **'Egyptian £'**
+  String get currencyEgpName;
+
+  /// No description provided for @currencySarName.
+  ///
+  /// In en, this message translates to:
+  /// **'Saudi ﷼'**
+  String get currencySarName;
+
+  /// No description provided for @currencyUsdName.
+  ///
+  /// In en, this message translates to:
+  /// **'US Dollar'**
+  String get currencyUsdName;
+
+  /// Create Space success view headline
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is ready'**
+  String spaceReady(String name);
+
+  /// No description provided for @spaceReadyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'It is now your active Space. Invite household members anytime using its 6-character code.'**
+  String get spaceReadyBody;
+
+  /// No description provided for @openSpaceHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Space Home'**
+  String get openSpaceHome;
+
+  /// No description provided for @inviteMembers.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite Members'**
+  String get inviteMembers;
+
+  /// No description provided for @enterJoinCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter join code'**
+  String get enterJoinCode;
+
+  /// No description provided for @enterJoinCodeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask a household member for their 6-character Space code.'**
+  String get enterJoinCodeBody;
+
+  /// No description provided for @codeFieldLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'6-character code'**
+  String get codeFieldLabel;
+
+  /// No description provided for @joinCodeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'MK8R4P'**
+  String get joinCodeHint;
+
+  /// No description provided for @joinInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'That code wasn’t recognized. Check all 6 characters.'**
+  String get joinInvalid;
+
+  /// No description provided for @joinOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'No internet connection. Joining a Space requires an active connection.'**
+  String get joinOffline;
+
+  /// Join Space success view headline with the joined Space name
+  ///
+  /// In en, this message translates to:
+  /// **'Joined {name}'**
+  String joinedSpace(String name);
+
+  /// No description provided for @joinedSpaceGeneric.
+  ///
+  /// In en, this message translates to:
+  /// **'Joined Space'**
+  String get joinedSpaceGeneric;
+
+  /// No description provided for @joinedSpaceBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You now share the same inventory, shopping list, and purchase ledger—with equal permissions.'**
+  String get joinedSpaceBody;
+
+  /// No description provided for @spaceDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Space Details'**
+  String get spaceDetails;
+
+  /// No description provided for @activeSpace.
+  ///
+  /// In en, this message translates to:
+  /// **'Active Space'**
+  String get activeSpace;
+
+  /// Space Details members card title
+  ///
+  /// In en, this message translates to:
+  /// **'Household Members ({count})'**
+  String householdMembers(int count);
+
+  /// No description provided for @membersEqual.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone can view, update, and record purchases'**
+  String get membersEqual;
+
+  /// No description provided for @memberEqualAccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Member · Equal access'**
+  String get memberEqualAccess;
+
+  /// Space Details member row: marks the signed-in member
+  ///
+  /// In en, this message translates to:
+  /// **'{name} (You)'**
+  String memberYou(String name);
+
+  /// No description provided for @leaveOrDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave or delete Space'**
+  String get leaveOrDelete;
+
+  /// No description provided for @membershipTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Membership & Removal'**
+  String get membershipTitle;
+
+  /// Membership screen leave card title
+  ///
+  /// In en, this message translates to:
+  /// **'Leave {name}'**
+  String leaveSpaceCard(String name);
+
+  /// No description provided for @leaveSpaceCardBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Only removes you. Other members keep all items and history.'**
+  String get leaveSpaceCardBody;
+
+  /// No description provided for @leaveSpaceAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave Space'**
+  String get leaveSpaceAction;
+
+  /// No description provided for @deleteSpaceCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Space Permanently'**
+  String get deleteSpaceCard;
+
+  /// No description provided for @deleteSpaceCardBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Removes inventory, shopping list, and purchase history for everyone.'**
+  String get deleteSpaceCardBody;
+
+  /// No description provided for @deleteSpaceAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Space'**
+  String get deleteSpaceAction;
+
+  /// Leave confirmation dialog title
+  ///
+  /// In en, this message translates to:
+  /// **'Leave {name}?'**
+  String leaveConfirmTitle(String name);
+
+  /// No description provided for @leaveConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You will no longer see this Space’s inventory or ledger. You can rejoin later with an invitation code.'**
+  String get leaveConfirmBody;
+
+  /// Delete confirmation dialog title
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {name}?'**
+  String deleteConfirmTitle(String name);
+
+  /// No description provided for @deleteConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This permanently deletes all items, price history, and member access. This cannot be undone.'**
+  String get deleteConfirmBody;
+
+  /// No description provided for @deleteForever.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Forever'**
+  String get deleteForever;
+
+  /// No description provided for @cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// No description provided for @invitationCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Invitation Code'**
+  String get invitationCode;
+
+  /// No description provided for @inviteBodyBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'Share this 6-character code with anyone in your home. They can enter it under '**
+  String get inviteBodyBefore;
+
+  /// No description provided for @inviteBodyAfter.
+  ///
+  /// In en, this message translates to:
+  /// **' in Rukn.'**
+  String get inviteBodyAfter;
+
+  /// No description provided for @copyCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy Code'**
+  String get copyCode;
+
+  /// No description provided for @codeCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Invitation code copied'**
+  String get codeCopied;
+
+  /// No description provided for @spaceNotFoundTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Space not found'**
+  String get spaceNotFoundTitle;
+
+  /// No description provided for @spaceNotFoundBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This Space may have been deleted, or you may have left it.'**
+  String get spaceNotFoundBody;
+
+  /// Owner remove-member confirmation dialog title
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {name}?'**
+  String removeMemberTitle(String name);
+
+  /// No description provided for @removeMemberBody.
+  ///
+  /// In en, this message translates to:
+  /// **'They lose access to this Space’s inventory, shopping list, and ledger. You can invite them again later.'**
+  String get removeMemberBody;
+
+  /// No description provided for @removeMemberAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get removeMemberAction;
+
+  /// No description provided for @noInviteCodeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No invite code'**
+  String get noInviteCodeTitle;
+
+  /// No description provided for @noInviteCodeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This Space has no invite code to share right now.'**
+  String get noInviteCodeBody;
 }
 
 class _AppLocalizationsDelegate

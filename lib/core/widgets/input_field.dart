@@ -29,6 +29,8 @@ class InputField extends StatelessWidget {
     this.autofocus = false,
     this.maxLines = 1,
     this.mono = false,
+    this.textAlign = TextAlign.start,
+    this.textCapitalization = TextCapitalization.none,
   });
 
   /// Persistent label above the field (never floats).
@@ -57,6 +59,12 @@ class InputField extends StatelessWidget {
   /// Render entered text in the `mono-md` role (DM Mono / Cairo).
   final bool mono;
 
+  /// Horizontal alignment of the entered text (B3 join code is centered).
+  final TextAlign textAlign;
+
+  /// Caps/uppercases as typed (B3 join code field).
+  final TextCapitalization textCapitalization;
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -83,6 +91,8 @@ class InputField extends StatelessWidget {
           textInputAction: textInputAction,
           onChanged: onChanged,
           maxLines: maxLines,
+          textAlign: textAlign,
+          textCapitalization: textCapitalization,
           style: mono ? AppTheme.monoMdOf(context) : null,
           decoration: InputDecoration(
             hintText: hint,
@@ -140,7 +150,10 @@ class SearchField extends StatelessWidget {
           padding: const EdgeInsetsDirectional.only(end: 10), // gap-2.5
           child: Icon(Icons.search, size: 20, color: scheme.primary),
         ),
-        prefixIconConstraints: const BoxConstraints(minWidth: 20, minHeight: 20),
+        prefixIconConstraints: const BoxConstraints(
+          minWidth: 20,
+          minHeight: 20,
+        ),
       ),
     );
     final box = DecoratedBox(
@@ -152,10 +165,6 @@ class SearchField extends StatelessWidget {
       child: field,
     );
     if (semanticsLabel == null) return box;
-    return Semantics(
-      container: true,
-      label: semanticsLabel,
-      child: box,
-    );
+    return Semantics(container: true, label: semanticsLabel, child: box);
   }
 }

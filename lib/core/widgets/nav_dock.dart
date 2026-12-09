@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../theme/app_theme.dart';
+import '../../l10n/generated/app_localizations.dart';
 
 /// One destination in a [NavDock].
 class NavDockItem {
@@ -118,10 +119,39 @@ class NavDock extends StatelessWidget {
   /// clears the pill.
   static double clearanceOf(BuildContext context) =>
       MediaQuery.of(context).padding.bottom + 24;
+
+  /// The four ledger destinations (shell dock + the B3 quick-switch sheet,
+  /// which keeps the dock reachable while the sheet is open).
+  static List<NavDockItem> ledgerItems(AppLocalizations l10n) => [
+    NavDockItem(
+      icon: Icons.home_outlined,
+      activeIcon: Icons.home,
+      label: l10n.navHome,
+    ),
+    NavDockItem(
+      icon: Icons.inventory_2_outlined,
+      activeIcon: Icons.inventory_2,
+      label: l10n.navInventory,
+    ),
+    NavDockItem(
+      icon: Icons.shopping_bag_outlined,
+      activeIcon: Icons.shopping_bag,
+      label: l10n.navShopping,
+    ),
+    NavDockItem(
+      icon: Icons.receipt_long_outlined,
+      activeIcon: Icons.receipt_long,
+      label: l10n.navHistory,
+    ),
+  ];
 }
 
 class _DockItem extends StatelessWidget {
-  const _DockItem({required this.item, required this.active, required this.onTap});
+  const _DockItem({
+    required this.item,
+    required this.active,
+    required this.onTap,
+  });
 
   final NavDockItem item;
   final bool active;
@@ -159,8 +189,9 @@ class _DockItem extends StatelessWidget {
                       item.label,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: theme.textTheme.labelLarge
-                          ?.copyWith(color: scheme.onPrimary),
+                      style: theme.textTheme.labelLarge?.copyWith(
+                        color: scheme.onPrimary,
+                      ),
                     ),
                   ),
                 ],

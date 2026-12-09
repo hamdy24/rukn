@@ -147,7 +147,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get spacesTitle => 'المساحات';
 
   @override
-  String get spacesSubtitle => 'بدّل أو أنشئ أو انضم إلى مساحة مشتركة';
+  String get spacesSubtitle => 'الإعدادات · المنازل المشتركة';
 
   @override
   String get activityTitle => 'النشاط';
@@ -529,4 +529,248 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get openShoppingList => 'فتح قائمة التسوق';
+
+  @override
+  String signedInAs(String email) {
+    return 'مسجّل الدخول باسم $email';
+  }
+
+  @override
+  String get spacesEmptyTitle => 'لا توجد مساحات بعد';
+
+  @override
+  String get spacesEmptyBody =>
+      'أنشئ مساحة جديدة لمنزلك أو أدخل رمز الانضمام المكوّن من 6 أحرف.';
+
+  @override
+  String get spacesErrorTitle => 'تعذّر تحميل المساحات';
+
+  @override
+  String get spacesErrorBody => 'تحقق من اتصالك بالإنترنت وحاول مرة أخرى.';
+
+  @override
+  String get retry => 'إعادة المحاولة';
+
+  @override
+  String get activeBadge => 'نشطة';
+
+  @override
+  String get currencyPrefix => 'العملة:';
+
+  @override
+  String get codeLabel => 'الرمز:';
+
+  @override
+  String get inviteAction => 'دعوة';
+
+  @override
+  String get switchAction => 'تبديل';
+
+  @override
+  String get switchSpaceTitle => 'تبديل المساحة';
+
+  @override
+  String get switchSpaceSubtitle => 'اضغط على منزل لجعله نشطاً';
+
+  @override
+  String get manageAll => 'إدارة الكل';
+
+  @override
+  String get joinWithCode => 'انضمام برمز';
+
+  @override
+  String get createSpace => 'إنشاء مساحة';
+
+  @override
+  String get joinSpace => 'انضمام للمساحة';
+
+  @override
+  String get joinSpaceTitle => 'الانضمام برمز الدعوة';
+
+  @override
+  String get startHousehold => 'إنشاء مساحة منزلية';
+
+  @override
+  String get startHouseholdBody =>
+      'اختر اسماً لمنزلك وحدد عملة المشتريات الجديدة.';
+
+  @override
+  String get spaceNameLabel => 'اسم المساحة';
+
+  @override
+  String get spaceNameError => 'أدخل اسماً للمساحة (حرفان على الأقل).';
+
+  @override
+  String get currencyLabel => 'العملة';
+
+  @override
+  String get currencyEgpName => 'جنيه مصري';
+
+  @override
+  String get currencySarName => 'ريال سعودي';
+
+  @override
+  String get currencyUsdName => 'دولار أمريكي';
+
+  @override
+  String spaceReady(String name) {
+    return '$name جاهزة';
+  }
+
+  @override
+  String get spaceReadyBody =>
+      'أصبحت مساحتك النشطة. دعُ أفراد المنزل في أي وقت باستخدام رمزها المكوّن من 6 أحرف.';
+
+  @override
+  String get openSpaceHome => 'فتح الرئيسية';
+
+  @override
+  String get inviteMembers => 'دعوة الأعضاء';
+
+  @override
+  String get enterJoinCode => 'أدخل رمز الانضمام';
+
+  @override
+  String get enterJoinCodeBody =>
+      'اطلب من أحد أفراد المنزل رمز المساحة المكوّن من 6 أحرف.';
+
+  @override
+  String get codeFieldLabel => 'رمز من 6 أحرف';
+
+  @override
+  String get joinCodeHint => 'MK8R4P';
+
+  @override
+  String get joinInvalid => 'الرمز غير صحيح أو منتهي الصلاحية.';
+
+  @override
+  String get joinOffline =>
+      'لا يوجد اتصال بالإنترنت. يتطلب الانضمام إلى مساحة اتصالاً نشطاً.';
+
+  @override
+  String joinedSpace(String name) {
+    return 'انضممت إلى $name';
+  }
+
+  @override
+  String get joinedSpaceGeneric => 'تم الانضمام إلى المساحة';
+
+  @override
+  String get joinedSpaceBody =>
+      'أصبحت الآن تشترك في نفس المخزون وقائمة التسوق وسجل المشتريات — بصلاحيات متساوية.';
+
+  @override
+  String get spaceDetails => 'إدارة المساحة';
+
+  @override
+  String get activeSpace => 'المساحة النشطة';
+
+  @override
+  String householdMembers(int count) {
+    return 'أفراد المنزل ($count)';
+  }
+
+  @override
+  String get membersEqual => 'جميع أفراد المنزل لديهم صلاحيات متساوية';
+
+  @override
+  String get memberEqualAccess => 'عضو';
+
+  @override
+  String memberYou(String name) {
+    return '$name (أنت)';
+  }
+
+  @override
+  String get leaveOrDelete => 'مغادرة أو حذف المساحة';
+
+  @override
+  String get membershipTitle => 'العضوية والحذف';
+
+  @override
+  String leaveSpaceCard(String name) {
+    return 'مغادرة $name';
+  }
+
+  @override
+  String get leaveSpaceCardBody =>
+      'يزيلك أنت فقط. يحتفظ بقية الأعضاء بكل الأصناف والسجل.';
+
+  @override
+  String get leaveSpaceAction => 'مغادرة المساحة';
+
+  @override
+  String get deleteSpaceCard => 'حذف المساحة نهائياً';
+
+  @override
+  String get deleteSpaceCardBody =>
+      'يزيل المخزون وقائمة التسوق وسجل المشتريات لجميع الأعضاء.';
+
+  @override
+  String get deleteSpaceAction => 'حذف المساحة';
+
+  @override
+  String leaveConfirmTitle(String name) {
+    return 'مغادرة $name؟';
+  }
+
+  @override
+  String get leaveConfirmBody =>
+      'لن تعود لرؤية مخزون وسجل هذه المساحة. يمكنك الانضمام مجدداً لاحقاً برمز دعوة.';
+
+  @override
+  String deleteConfirmTitle(String name) {
+    return 'حذف $name؟';
+  }
+
+  @override
+  String get deleteConfirmBody =>
+      'سيتم حذف المخزون وقائمة التسوق وسجل الأسعار لجميع الأعضاء. لمغادرة المساحة فقط دون حذفها، اختر «مغادرة المساحة».';
+
+  @override
+  String get deleteForever => 'حذف نهائي';
+
+  @override
+  String get cancel => 'إلغاء';
+
+  @override
+  String get invitationCode => 'رمز الدعوة (6 أحرف)';
+
+  @override
+  String get inviteBodyBefore =>
+      'شارك هذا الرمز المكوّن من 6 أحرف مع أي شخص في منزلك. يمكنه إدخاله عبر ';
+
+  @override
+  String get inviteBodyAfter => ' في ركن.';
+
+  @override
+  String get copyCode => 'نسخ الرمز';
+
+  @override
+  String get codeCopied => 'تم نسخ رمز الدعوة';
+
+  @override
+  String get spaceNotFoundTitle => 'المساحة غير موجودة';
+
+  @override
+  String get spaceNotFoundBody => 'ربما حُذفت هذه المساحة أو غادرتها.';
+
+  @override
+  String removeMemberTitle(String name) {
+    return 'إزالة $name؟';
+  }
+
+  @override
+  String get removeMemberBody =>
+      'سيفقد الوصول إلى مخزون وقائمة التسوق وسجل هذه المساحة. يمكنك دعوته مجدداً لاحقاً.';
+
+  @override
+  String get removeMemberAction => 'إزالة';
+
+  @override
+  String get noInviteCodeTitle => 'لا يوجد رمز دعوة';
+
+  @override
+  String get noInviteCodeBody =>
+      'لا يتوفر رمز دعوة لهذه المساحة للمشاركة الآن.';
 }
