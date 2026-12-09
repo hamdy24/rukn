@@ -18,8 +18,9 @@ import 'spaces_screen.dart';
 /// with per-member rows (owner can remove others — J-8), the full-width
 /// Invite Members action, and the danger row into Membership & Removal.
 ///
-/// The design's Edit pill is deferred (Stage 6 flag J-3): no `updateSpace`
-/// backend exists yet, so building it would need a gated non-UI commit.
+/// The header's Edit pill opens Edit Space (J-3 resolved — the
+/// `updateSpace` backend landed in migration 0013). Both roles may edit
+/// (FR-SPC-02), so the pill is not role-gated, matching the design.
 class SpaceDetailsScreen extends ConsumerWidget {
   const SpaceDetailsScreen({super.key, required this.spaceId});
 
@@ -72,6 +73,14 @@ class SpaceDetailsScreen extends ConsumerWidget {
                       style: theme.textTheme.headlineLarge,
                     ),
                   ),
+                  if (space != null) ...[
+                    const SizedBox(width: AppTheme.gutterSm),
+                    _EditPill(
+                      label: l10n.editAction,
+                      onTap: () =>
+                          context.push('/spaces/details/$spaceId/edit'),
+                    ),
+                  ],
                 ],
               ),
             ),
@@ -367,6 +376,57 @@ class SpaceDetailsScreen extends ConsumerWidget {
       if (!context.mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('$e')));
     }
+  }
+}
+
+/// B3 header Edit pill: lowest surface + shadow-sm + primary label/icon
+/// (design `Edit` chip, min-h-40). The sticker sheet's PillChip variants
+/// don't cover icon + primary text on white, so the pill is built here —
+/// flagged for the Stage 8 component audit.
+class _EditPill extends StatelessWidget {
+  const _EditPill({required this.label, required this.onTap});
+
+  final String label;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final radius = BorderRadius.circular(AppTheme.radiusFull);
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        borderRadius: radius,
+        boxShadow: AppTheme.shadowSm,
+      ),
+      child: Material(
+        color: scheme.surfaceContainerLowest,
+        shape: RoundedRectangleBorder(borderRadius: radius),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: radius,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 40),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(Icons.edit, size: 16, color: scheme.primary),
+                  const SizedBox(width: 4),
+                  Text(
+                    label,
+                    style: Theme.of(
+                      context,
+                    ).textTheme.labelSmall?.copyWith(color: scheme.primary),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
   }
 }
 

@@ -11,6 +11,7 @@ import '../../features/inventory/inventory_screen.dart';
 import '../../features/notifications/activity_screen.dart';
 import '../../features/shopping/shopping_screen.dart';
 import '../../features/spaces/create_space_screen.dart';
+import '../../features/spaces/edit_space_screen.dart';
 import '../../features/spaces/invite_members_screen.dart';
 import '../../features/spaces/join_space_screen.dart';
 import '../../features/spaces/membership_screen.dart';
@@ -124,6 +125,12 @@ final routerProvider = Provider<GoRouter>((ref) {
             builder: (context, state) =>
                 SpaceDetailsScreen(spaceId: state.pathParameters['spaceId']!),
             routes: [
+              GoRoute(
+                path: 'edit',
+                name: 'space-edit',
+                builder: (context, state) =>
+                    EditSpaceScreen(spaceId: state.pathParameters['spaceId']!),
+              ),
               GoRoute(
                 path: 'invite',
                 name: 'space-invite',

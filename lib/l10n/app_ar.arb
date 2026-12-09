@@ -163,10 +163,27 @@
   "startHouseholdBody": "اختر اسماً لمنزلك وحدد عملة المشتريات الجديدة.",
   "spaceNameLabel": "اسم المساحة",
   "spaceNameError": "أدخل اسماً للمساحة (حرفان على الأقل).",
+  "spaceNameEmpty": "لا يمكن أن يكون اسم المساحة فارغاً.",
   "currencyLabel": "العملة",
   "currencyEgpName": "جنيه مصري",
   "currencySarName": "ريال سعودي",
   "currencyUsdName": "دولار أمريكي",
+  "editSpace": "تعديل المساحة",
+  "editAction": "تعديل",
+  "saveChanges": "حفظ التغييرات",
+  "currencyChangeNote": "تغيير العملة يُطبَّق على المشتريات الجديدة فقط.",
+  "editSpaceSaved": "تم تحديث بيانات المساحة.",
+  "currencyChangeDialogTitle": "هل تريد تغيير عملة المساحة إلى {currency}؟",
+  "@currencyChangeDialogTitle": {
+    "description": "Edit Space currency-change confirmation dialog title",
+    "placeholders": {
+      "currency": { "type": "String" }
+    }
+  },
+  "currencyDlgBefore": "ستظل المشتريات السابقة مسجّلة بعملة ",
+  "currencyDlgMiddle": " ولن تُحوَّل أو تُعاد كتابتها. وسيُستعمل الدفع الجديد بعملة ",
+  "currencyDlgAfter": ".",
+  "currencyChangeConfirm": "تأكيد التغيير",
   "spaceReady": "{name} جاهزة",
   "spaceReadyBody": "أصبحت مساحتك النشطة. دعُ أفراد المنزل في أي وقت باستخدام رمزها المكوّن من 6 أحرف.",
   "openSpaceHome": "فتح الرئيسية",
@@ -207,6 +224,15 @@
   "inviteBodyAfter": " في ركن.",
   "copyCode": "نسخ الرمز",
   "codeCopied": "تم نسخ رمز الدعوة",
+  "shareInvitation": "مشاركة الدعوة",
+  "shareInviteText": "انضم إلى مساحتي في Rukn: {name}! استخدم رمز الدعوة {code} من «انضمام للمساحة» داخل Rukn.",
+  "@shareInviteText": {
+    "description": "Text handed to share_plus from Invite Members",
+    "placeholders": {
+      "name": { "type": "String" },
+      "code": { "type": "String" }
+    }
+  },
   "spaceNotFoundTitle": "المساحة غير موجودة",
   "spaceNotFoundBody": "ربما حُذفت هذه المساحة أو غادرتها.",
   "removeMemberTitle": "إزالة {name}؟",

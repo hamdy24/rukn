@@ -574,6 +574,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get spaceNameError => 'Enter a Space name (at least 2 characters).';
 
   @override
+  String get spaceNameEmpty => 'Space name cannot be empty.';
+
+  @override
   String get currencyLabel => 'Currency';
 
   @override
@@ -584,6 +587,41 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get currencyUsdName => 'US Dollar';
+
+  @override
+  String get editSpace => 'Edit Space';
+
+  @override
+  String get editAction => 'Edit';
+
+  @override
+  String get saveChanges => 'Save Changes';
+
+  @override
+  String get currencyChangeNote =>
+      'Changing currency applies to new purchases only.';
+
+  @override
+  String get editSpaceSaved => 'Space details updated.';
+
+  @override
+  String currencyChangeDialogTitle(String currency) {
+    return 'Change Space currency to $currency?';
+  }
+
+  @override
+  String get currencyDlgBefore =>
+      'Historical purchases will remain recorded in ';
+
+  @override
+  String get currencyDlgMiddle =>
+      ' and will not be converted or rewritten. New checkouts will use ';
+
+  @override
+  String get currencyDlgAfter => '.';
+
+  @override
+  String get currencyChangeConfirm => 'Confirm Change';
 
   @override
   String spaceReady(String name) {
@@ -730,6 +768,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get codeCopied => 'Invitation code copied';
+
+  @override
+  String get shareInvitation => 'Share Invitation';
+
+  @override
+  String shareInviteText(String name, String code) {
+    return 'Join my Rukn Space $name! Use the invitation code $code under Join Space in Rukn.';
+  }
 
   @override
   String get spaceNotFoundTitle => 'Space not found';

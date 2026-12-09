@@ -1022,6 +1022,12 @@ abstract class AppLocalizations {
   /// **'Enter a Space name (at least 2 characters).'**
   String get spaceNameError;
 
+  /// No description provided for @spaceNameEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Space name cannot be empty.'**
+  String get spaceNameEmpty;
+
   /// No description provided for @currencyLabel.
   ///
   /// In en, this message translates to:
@@ -1045,6 +1051,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'US Dollar'**
   String get currencyUsdName;
+
+  /// No description provided for @editSpace.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Space'**
+  String get editSpace;
+
+  /// No description provided for @editAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get editAction;
+
+  /// No description provided for @saveChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'Save Changes'**
+  String get saveChanges;
+
+  /// No description provided for @currencyChangeNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Changing currency applies to new purchases only.'**
+  String get currencyChangeNote;
+
+  /// No description provided for @editSpaceSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Space details updated.'**
+  String get editSpaceSaved;
+
+  /// Edit Space currency-change confirmation dialog title
+  ///
+  /// In en, this message translates to:
+  /// **'Change Space currency to {currency}?'**
+  String currencyChangeDialogTitle(String currency);
+
+  /// No description provided for @currencyDlgBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'Historical purchases will remain recorded in '**
+  String get currencyDlgBefore;
+
+  /// No description provided for @currencyDlgMiddle.
+  ///
+  /// In en, this message translates to:
+  /// **' and will not be converted or rewritten. New checkouts will use '**
+  String get currencyDlgMiddle;
+
+  /// No description provided for @currencyDlgAfter.
+  ///
+  /// In en, this message translates to:
+  /// **'.'**
+  String get currencyDlgAfter;
+
+  /// No description provided for @currencyChangeConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm Change'**
+  String get currencyChangeConfirm;
 
   /// Create Space success view headline
   ///
@@ -1285,6 +1351,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Invitation code copied'**
   String get codeCopied;
+
+  /// No description provided for @shareInvitation.
+  ///
+  /// In en, this message translates to:
+  /// **'Share Invitation'**
+  String get shareInvitation;
+
+  /// Text handed to share_plus from Invite Members
+  ///
+  /// In en, this message translates to:
+  /// **'Join my Rukn Space {name}! Use the invitation code {code} under Join Space in Rukn.'**
+  String shareInviteText(String name, String code);
 
   /// No description provided for @spaceNotFoundTitle.
   ///

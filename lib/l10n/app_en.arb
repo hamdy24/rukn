@@ -300,10 +300,27 @@
   "startHouseholdBody": "Give your home a name and choose the currency for new purchases.",
   "spaceNameLabel": "Space name",
   "spaceNameError": "Enter a Space name (at least 2 characters).",
+  "spaceNameEmpty": "Space name cannot be empty.",
   "currencyLabel": "Currency",
   "currencyEgpName": "Egyptian £",
   "currencySarName": "Saudi ﷼",
   "currencyUsdName": "US Dollar",
+  "editSpace": "Edit Space",
+  "editAction": "Edit",
+  "saveChanges": "Save Changes",
+  "currencyChangeNote": "Changing currency applies to new purchases only.",
+  "editSpaceSaved": "Space details updated.",
+  "currencyChangeDialogTitle": "Change Space currency to {currency}?",
+  "@currencyChangeDialogTitle": {
+    "description": "Edit Space currency-change confirmation dialog title",
+    "placeholders": {
+      "currency": { "type": "String" }
+    }
+  },
+  "currencyDlgBefore": "Historical purchases will remain recorded in ",
+  "currencyDlgMiddle": " and will not be converted or rewritten. New checkouts will use ",
+  "currencyDlgAfter": ".",
+  "currencyChangeConfirm": "Confirm Change",
   "spaceReady": "{name} is ready",
   "@spaceReady": {
     "description": "Create Space success view headline",
@@ -386,6 +403,15 @@
   "inviteBodyAfter": " in Rukn.",
   "copyCode": "Copy Code",
   "codeCopied": "Invitation code copied",
+  "shareInvitation": "Share Invitation",
+  "shareInviteText": "Join my Rukn Space {name}! Use the invitation code {code} under Join Space in Rukn.",
+  "@shareInviteText": {
+    "description": "Text handed to share_plus from Invite Members",
+    "placeholders": {
+      "name": { "type": "String" },
+      "code": { "type": "String" }
+    }
+  },
   "spaceNotFoundTitle": "Space not found",
   "spaceNotFoundBody": "This Space may have been deleted, or you may have left it.",
   "removeMemberTitle": "Remove {name}?",
