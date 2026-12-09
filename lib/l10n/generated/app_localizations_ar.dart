@@ -25,62 +25,94 @@ class AppLocalizationsAr extends AppLocalizations {
   String get walkNext => 'التالي';
 
   @override
-  String get walkOpenHome => 'افتح منزلي';
+  String get walkGetStarted => 'ابدأ الآن';
 
   @override
-  String get walk1Title => 'ركن منزلك';
+  String walkStep(int n) {
+    return 'الخطوة $n من 4';
+  }
+
+  @override
+  String get walk1Title => 'مرحباً بك في ركن';
 
   @override
   String get walk1Body =>
-      'يحفظ ركن ما لديك وما تحتاجه وكم سعر كل شيء — دفتر واحد تثقان به معًا.';
+      'سجل مشترك وهادئ لما في المنزل، وما يحتاج للشراء، وما تم دفعه—مصمم للأزواج والعائلات والسكن المشترك.';
 
   @override
   String get walk2Title => 'القائمة تكتب نفسها';
 
   @override
   String get walk2Body =>
-      'كل ما نفد أو يوشك على النفاد ينتقل إلى قائمة التسوق تلقائيًا. بلا مفاوضات في المحادثات.';
+      'عند تحديد أي صنف كـ منخفض أو نفد، يظهر تلقائياً في قائمة التسوق—حتى بدون اتصال بالإنترنت.';
 
   @override
-  String get walk3Title => 'الدفتر لا ينسى';
+  String get walk3Title => 'سجل أسعار لا ينسى';
 
   @override
   String get walk3Body =>
-      'كل عملية شراء تسجّل السعر الحقيقي الذي دفعته — تُبنى المجاميع على ما دفعته فعلًا.';
+      'سجل الأسعار الفعلية عند الدفع لبناء سجل مشتريات دائم ومتابعة تغير الأسعار بمرور الوقت.';
 
   @override
-  String get walk4Title => 'شارك الركن';
+  String get walk4Title => 'شارك منزلك مع عائلتك';
 
   @override
   String get walk4Body =>
-      'أرسل رمز الدعوة. ينضم شريكك وتتسوقان معًا من القائمة ذاتها. مجاني إلى الأبد.';
+      'أنشئ مساحة لمنزلك، وادعُ أفراد الأسرة أو شركاء السكن، ونسّق التسوق بصلاحيات متساوية للجميع.';
 
   @override
-  String get demoInventory => 'المخزون';
+  String get walkMockSharedHome => 'بيت مشترك';
 
   @override
-  String get demoShoppingDerived => 'التسوق — تلقائي';
+  String get walkMockMembers => '٣ أفراد';
 
   @override
-  String get demoBread => 'خبز';
+  String get walkMockPantry => 'المخزن';
 
   @override
-  String get demoMilk => 'حليب';
+  String get walkMockMarket => 'التسوق';
 
   @override
-  String get demoDetergent => 'مسحوق غسيل';
+  String get walkMockLedger => 'السجل';
 
   @override
-  String get demoChartCaption => 'حليب — آخر 5 عمليات شراء';
+  String get walkMockMilk => 'حليب كامل الدسم · ٢ لتر';
 
   @override
-  String get demoThisMonth => 'هذا الشهر';
+  String get walkMockDairyPantry => 'ألبان · المخزن';
 
   @override
-  String get demoInviteCode => 'رمز الدعوة';
+  String get walkMockOutOfStock => 'نفد';
 
   @override
-  String get demoPartnerJoins => 'ينضم شريكك بهذا الرمز';
+  String get walkMockOliveOil => 'زيت زيتون · ١ لتر';
+
+  @override
+  String get walkMockLowLeft => 'المخزن · ٠٫٢ لتر متبقي';
+
+  @override
+  String get walkMockLowStock => 'منخفض';
+
+  @override
+  String get walkMockListReady => 'قائمة التسوق · ٢ أصناف جاهزة';
+
+  @override
+  String get walkMockAuto => 'تلقائي';
+
+  @override
+  String get walkMockPaid => 'عند الدفع';
+
+  @override
+  String get walkMockSpaceName => 'منزل المنصور';
+
+  @override
+  String get walkMockSpaceLine => 'مساحة منزلية · EGP';
+
+  @override
+  String get walkMockEqual => 'صلاحيات متساوية';
+
+  @override
+  String get walkMockInvite => '+ دعوة عضو';
 
   @override
   String get stampIn => 'متوفر';

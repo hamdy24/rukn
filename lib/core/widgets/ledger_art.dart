@@ -121,7 +121,10 @@ class _ShelfPainter extends CustomPainter {
       ..close();
     canvas.drawPath(bottle, inkPaint);
     canvas.drawLine(
-        Offset(22, shelfY - 30), Offset(46, shelfY - 30), rulePaint);
+      Offset(22, shelfY - 30),
+      Offset(46, shelfY - 30),
+      rulePaint,
+    );
 
     // Jar (middle).
     final jar = RRect.fromRectAndRadius(
@@ -130,7 +133,10 @@ class _ShelfPainter extends CustomPainter {
     );
     canvas.drawRRect(jar, inkPaint);
     canvas.drawLine(
-        Offset(70, shelfY - 32), Offset(106, shelfY - 32), rulePaint);
+      Offset(70, shelfY - 32),
+      Offset(106, shelfY - 32),
+      rulePaint,
+    );
 
     // Box (right) — empty placeholder outline in accent, dashed: the gap
     // the user will fill.
@@ -147,15 +153,17 @@ class _ShelfPainter extends CustomPainter {
     _drawDashed(canvas, box, dashPaint);
   }
 
-  static void _drawDashed(Canvas canvas, Path path, Paint paint,
-      {double dash = 6, double gap = 5}) {
+  static void _drawDashed(
+    Canvas canvas,
+    Path path,
+    Paint paint, {
+    double dash = 6,
+    double gap = 5,
+  }) {
     for (final metric in path.computeMetrics()) {
       var distance = 0.0;
       while (distance < metric.length) {
-        canvas.drawPath(
-          metric.extractPath(distance, distance + dash),
-          paint,
-        );
+        canvas.drawPath(metric.extractPath(distance, distance + dash), paint);
         distance += dash + gap;
       }
     }
@@ -205,11 +213,20 @@ class _BasketPainter extends CustomPainter {
 
     // Weave.
     canvas.drawLine(
-        Offset(w * 0.42, rimY + 4), Offset(w * 0.38, bottomY - 4), rulePaint);
+      Offset(w * 0.42, rimY + 4),
+      Offset(w * 0.38, bottomY - 4),
+      rulePaint,
+    );
     canvas.drawLine(
-        Offset(w * 0.58, rimY + 4), Offset(w * 0.62, bottomY - 4), rulePaint);
-    canvas.drawLine(Offset(w * 0.18, rimY + 18), Offset(w * 0.82, rimY + 18),
-        rulePaint);
+      Offset(w * 0.58, rimY + 4),
+      Offset(w * 0.62, bottomY - 4),
+      rulePaint,
+    );
+    canvas.drawLine(
+      Offset(w * 0.18, rimY + 18),
+      Offset(w * 0.82, rimY + 18),
+      rulePaint,
+    );
 
     // A rubric price tag resting in the basket.
     final tag = RRect.fromRectAndRadius(
@@ -231,7 +248,11 @@ class _BasketPainter extends CustomPainter {
 }
 
 class _ReceiptPainter extends CustomPainter {
-  _ReceiptPainter({required this.ink, required this.rule, required this.accent});
+  _ReceiptPainter({
+    required this.ink,
+    required this.rule,
+    required this.accent,
+  });
   final Color ink;
   final Color rule;
   final Color accent;
@@ -276,9 +297,15 @@ class _ReceiptPainter extends CustomPainter {
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1.3;
     canvas.drawLine(
-        Offset(left + 8, top + 12), Offset(right - 8, top + 12), rulePaint);
+      Offset(left + 8, top + 12),
+      Offset(right - 8, top + 12),
+      rulePaint,
+    );
     canvas.drawLine(
-        Offset(left + 8, top + 24), Offset(right - 30, top + 24), rulePaint);
+      Offset(left + 8, top + 24),
+      Offset(right - 30, top + 24),
+      rulePaint,
+    );
 
     // Rubric price line (the timeline the ledger keeps).
     final pts = <Offset>[
@@ -329,16 +356,24 @@ class _CornerPainter extends CustomPainter {
       ..strokeWidth = 1.8
       ..strokeCap = StrokeCap.round;
     canvas.drawLine(
-        Offset(size.width * 0.18, size.height * 0.2),
-        Offset(size.width * 0.18, size.height * 0.82), inkPaint);
+      Offset(size.width * 0.18, size.height * 0.2),
+      Offset(size.width * 0.18, size.height * 0.82),
+      inkPaint,
+    );
     canvas.drawLine(
-        Offset(size.width * 0.18, size.height * 0.82),
-        Offset(size.width * 0.86, size.height * 0.82), inkPaint);
+      Offset(size.width * 0.18, size.height * 0.82),
+      Offset(size.width * 0.86, size.height * 0.82),
+      inkPaint,
+    );
     // Rubric flourish inside the corner.
     final swash = Path()
       ..moveTo(size.width * 0.30, size.height * 0.62)
-      ..quadraticBezierTo(size.width * 0.5, size.height * 0.38,
-          size.width * 0.74, size.height * 0.58);
+      ..quadraticBezierTo(
+        size.width * 0.5,
+        size.height * 0.38,
+        size.width * 0.74,
+        size.height * 0.58,
+      );
     canvas.drawPath(
       swash,
       Paint()
@@ -350,7 +385,8 @@ class _CornerPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_CornerPainter old) => old.ink != ink || old.accent != accent;
+  bool shouldRepaint(_CornerPainter old) =>
+      old.ink != ink || old.accent != accent;
 }
 
 /// The authored brand moment: the word ركن revealed under a moving reed-pen
@@ -505,9 +541,17 @@ class _SwashPainter extends CustomPainter {
     final path = Path()
       ..moveTo(6, size.height * 0.7)
       ..quadraticBezierTo(
-          size.width * 0.3, size.height * 0.1, size.width * 0.6, size.height * 0.6)
-      ..quadraticBezierTo(size.width * 0.8, size.height * 1.0,
-          size.width - 6, size.height * 0.35);
+        size.width * 0.3,
+        size.height * 0.1,
+        size.width * 0.6,
+        size.height * 0.6,
+      )
+      ..quadraticBezierTo(
+        size.width * 0.8,
+        size.height * 1.0,
+        size.width - 6,
+        size.height * 0.35,
+      );
     // Taper: sample along the path and stamp circles of varying radius.
     final metrics = path.computeMetrics().toList();
     if (metrics.isEmpty) return;
@@ -528,4 +572,76 @@ class _SwashPainter extends CustomPainter {
   @override
   bool shouldRepaint(_SwashPainter old) =>
       old.progress != progress || old.color != color;
+}
+
+/// The Rukn mark (rounded square + arc) painted from the logo SVG so no
+/// untracked asset file is needed; strokes follow the theme container
+/// tokens (mint/peach in light, dark equivalents in dark mode).
+class RuknMarkPainter extends CustomPainter {
+  const RuknMarkPainter({required this.square, required this.arc});
+
+  final Color square;
+  final Color arc;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    // Logo viewBox is 32; the design renders it at half the disc's side
+    // (20px in the 40px avatar, 18px in the 36px header disc) — one scale
+    // (strokes included), centered.
+    final side = size.width < size.height ? size.width : size.height;
+    final rendered = side * 0.5;
+    canvas.translate((size.width - rendered) / 2, (size.height - rendered) / 2);
+    canvas.scale(rendered / 32);
+
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(
+        const Rect.fromLTWH(5, 5, 22, 22),
+        const Radius.circular(8.5),
+      ),
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 2.5
+        ..color = square,
+    );
+
+    final arcPath = Path()
+      ..moveTo(12, 20)
+      ..cubicTo(12, 15.5817, 15.5817, 12, 20, 12);
+    canvas.drawPath(
+      arcPath,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 3
+        ..strokeCap = StrokeCap.round
+        ..color = arc,
+    );
+  }
+
+  @override
+  bool shouldRepaint(RuknMarkPainter old) =>
+      old.square != square || old.arc != arc;
+}
+
+/// Brand disc: primary circle + [RuknMarkPainter] — Home's space avatar
+/// (40px) and the B2 walkthrough header (36px).
+class RuknBrandDisc extends StatelessWidget {
+  const RuknBrandDisc({super.key, this.size = 40});
+
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return Container(
+      width: size,
+      height: size,
+      decoration: BoxDecoration(color: scheme.primary, shape: BoxShape.circle),
+      child: CustomPaint(
+        painter: RuknMarkPainter(
+          square: scheme.primaryContainer,
+          arc: scheme.secondaryContainer,
+        ),
+      ),
+    );
+  }
 }

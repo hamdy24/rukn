@@ -454,7 +454,7 @@ class _Masthead extends StatelessWidget {
               padding: const EdgeInsets.symmetric(vertical: 4),
               child: Row(
                 children: [
-                  const _SpaceAvatar(),
+                  const RuknBrandDisc(),
                   const SizedBox(width: AppTheme.gutterSm),
                   Expanded(
                     child: Column(
@@ -618,73 +618,6 @@ class _SyncPill extends StatelessWidget {
       ),
     );
   }
-}
-
-/// The Rukn mark (rounded square + arc) painted from the logo SVG so no
-/// untracked asset file is needed; strokes follow the theme container
-/// tokens (mint/peach in light, dark equivalents in dark mode).
-class _SpaceAvatar extends StatelessWidget {
-  const _SpaceAvatar();
-
-  @override
-  Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    return Container(
-      width: 40,
-      height: 40,
-      decoration: BoxDecoration(color: scheme.primary, shape: BoxShape.circle),
-      child: CustomPaint(
-        painter: _RuknMarkPainter(
-          square: scheme.primaryContainer,
-          arc: scheme.secondaryContainer,
-        ),
-      ),
-    );
-  }
-}
-
-class _RuknMarkPainter extends CustomPainter {
-  const _RuknMarkPainter({required this.square, required this.arc});
-
-  final Color square;
-  final Color arc;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    // Logo viewBox is 32; the design renders it at 20px inside the 40px
-    // avatar — one scale (strokes included), centered.
-    final side = size.width < size.height ? size.width : size.height;
-    final rendered = side * 0.5;
-    canvas.translate((size.width - rendered) / 2, (size.height - rendered) / 2);
-    canvas.scale(rendered / 32);
-
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(
-        const Rect.fromLTWH(5, 5, 22, 22),
-        const Radius.circular(8.5),
-      ),
-      Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 2.5
-        ..color = square,
-    );
-
-    final arcPath = Path()
-      ..moveTo(12, 20)
-      ..cubicTo(12, 15.5817, 15.5817, 12, 20, 12);
-    canvas.drawPath(
-      arcPath,
-      Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 3
-        ..strokeCap = StrokeCap.round
-        ..color = arc,
-    );
-  }
-
-  @override
-  bool shouldRepaint(_RuknMarkPainter old) =>
-      old.square != square || old.arc != arc;
 }
 
 /// Emerald Market-Run summary card (`card-action`): derived total +

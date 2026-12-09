@@ -25,62 +25,94 @@ class AppLocalizationsEn extends AppLocalizations {
   String get walkNext => 'Next';
 
   @override
-  String get walkOpenHome => 'Open my home';
+  String get walkGetStarted => 'Get Started';
 
   @override
-  String get walk1Title => 'Your home’s corner';
+  String walkStep(int n) {
+    return 'Step $n of 4';
+  }
+
+  @override
+  String get walk1Title => 'Welcome to Rukn';
 
   @override
   String get walk1Body =>
-      'Rukn keeps what you have, what you need, and what it cost — one ledger both of you trust.';
+      'One calm, shared record for what is at home, what needs buying, and what you paid—built for couples, families, and flatmates.';
 
   @override
   String get walk2Title => 'The list writes itself';
 
   @override
   String get walk2Body =>
-      'Anything out of stock or running low lands on the shopping list by itself. No negotiating over chat.';
+      'Mark an item as Low Stock or Out of Stock and it appears on your Shopping List automatically—even without internet.';
 
   @override
-  String get walk3Title => 'The ledger never forgets';
+  String get walk3Title => 'A ledger that never forgets';
 
   @override
   String get walk3Body =>
-      'Every checkout records the real price you paid — totals build from what you actually paid.';
+      'Record actual prices at checkout to build a permanent purchase history and spot price changes over time.';
 
   @override
-  String get walk4Title => 'Share the corner';
+  String get walk4Title => 'Share your household';
 
   @override
   String get walk4Body =>
-      'Send your invite code. Your partner joins and both of you shop from the same list. Free, forever.';
+      'Create a Space for your home, invite family or flatmates, and coordinate shopping with equal capabilities for everyone.';
 
   @override
-  String get demoInventory => 'Inventory';
+  String get walkMockSharedHome => 'Shared Home';
 
   @override
-  String get demoShoppingDerived => 'Shopping — derived';
+  String get walkMockMembers => '3 members';
 
   @override
-  String get demoBread => 'Bread';
+  String get walkMockPantry => 'Pantry';
 
   @override
-  String get demoMilk => 'Milk';
+  String get walkMockMarket => 'Market';
 
   @override
-  String get demoDetergent => 'Detergent';
+  String get walkMockLedger => 'Ledger';
 
   @override
-  String get demoChartCaption => 'Milk — last 5 checkouts';
+  String get walkMockMilk => 'Whole Milk · 2L';
 
   @override
-  String get demoThisMonth => 'This month';
+  String get walkMockDairyPantry => 'Dairy · Pantry';
 
   @override
-  String get demoInviteCode => 'INVITE CODE';
+  String get walkMockOutOfStock => 'OUT OF STOCK';
 
   @override
-  String get demoPartnerJoins => 'Your partner joins with this code';
+  String get walkMockOliveOil => 'Olive Oil · 1L';
+
+  @override
+  String get walkMockLowLeft => 'Pantry · 0.2 L left';
+
+  @override
+  String get walkMockLowStock => 'LOW STOCK';
+
+  @override
+  String get walkMockListReady => 'Shopping List · 2 items ready';
+
+  @override
+  String get walkMockAuto => 'Auto';
+
+  @override
+  String get walkMockPaid => 'Paid at checkout';
+
+  @override
+  String get walkMockSpaceName => 'Al-Mansour Home';
+
+  @override
+  String get walkMockSpaceLine => 'Household Space · EGP';
+
+  @override
+  String get walkMockEqual => 'Equal Access';
+
+  @override
+  String get walkMockInvite => '+ Invite member';
 
   @override
   String get stampIn => 'IN';

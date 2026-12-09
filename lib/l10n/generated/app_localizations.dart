@@ -128,22 +128,28 @@ abstract class AppLocalizations {
   /// **'Next'**
   String get walkNext;
 
-  /// No description provided for @walkOpenHome.
+  /// No description provided for @walkGetStarted.
   ///
   /// In en, this message translates to:
-  /// **'Open my home'**
-  String get walkOpenHome;
+  /// **'Get Started'**
+  String get walkGetStarted;
+
+  /// Walkthrough dot-indicator accessibility label
+  ///
+  /// In en, this message translates to:
+  /// **'Step {n} of 4'**
+  String walkStep(int n);
 
   /// No description provided for @walk1Title.
   ///
   /// In en, this message translates to:
-  /// **'Your home’s corner'**
+  /// **'Welcome to Rukn'**
   String get walk1Title;
 
   /// No description provided for @walk1Body.
   ///
   /// In en, this message translates to:
-  /// **'Rukn keeps what you have, what you need, and what it cost — one ledger both of you trust.'**
+  /// **'One calm, shared record for what is at home, what needs buying, and what you paid—built for couples, families, and flatmates.'**
   String get walk1Body;
 
   /// No description provided for @walk2Title.
@@ -155,86 +161,140 @@ abstract class AppLocalizations {
   /// No description provided for @walk2Body.
   ///
   /// In en, this message translates to:
-  /// **'Anything out of stock or running low lands on the shopping list by itself. No negotiating over chat.'**
+  /// **'Mark an item as Low Stock or Out of Stock and it appears on your Shopping List automatically—even without internet.'**
   String get walk2Body;
 
   /// No description provided for @walk3Title.
   ///
   /// In en, this message translates to:
-  /// **'The ledger never forgets'**
+  /// **'A ledger that never forgets'**
   String get walk3Title;
 
   /// No description provided for @walk3Body.
   ///
   /// In en, this message translates to:
-  /// **'Every checkout records the real price you paid — totals build from what you actually paid.'**
+  /// **'Record actual prices at checkout to build a permanent purchase history and spot price changes over time.'**
   String get walk3Body;
 
   /// No description provided for @walk4Title.
   ///
   /// In en, this message translates to:
-  /// **'Share the corner'**
+  /// **'Share your household'**
   String get walk4Title;
 
   /// No description provided for @walk4Body.
   ///
   /// In en, this message translates to:
-  /// **'Send your invite code. Your partner joins and both of you shop from the same list. Free, forever.'**
+  /// **'Create a Space for your home, invite family or flatmates, and coordinate shopping with equal capabilities for everyone.'**
   String get walk4Body;
 
-  /// No description provided for @demoInventory.
+  /// No description provided for @walkMockSharedHome.
   ///
   /// In en, this message translates to:
-  /// **'Inventory'**
-  String get demoInventory;
+  /// **'Shared Home'**
+  String get walkMockSharedHome;
 
-  /// No description provided for @demoShoppingDerived.
+  /// No description provided for @walkMockMembers.
   ///
   /// In en, this message translates to:
-  /// **'Shopping — derived'**
-  String get demoShoppingDerived;
+  /// **'3 members'**
+  String get walkMockMembers;
 
-  /// No description provided for @demoBread.
+  /// No description provided for @walkMockPantry.
   ///
   /// In en, this message translates to:
-  /// **'Bread'**
-  String get demoBread;
+  /// **'Pantry'**
+  String get walkMockPantry;
 
-  /// No description provided for @demoMilk.
+  /// No description provided for @walkMockMarket.
   ///
   /// In en, this message translates to:
-  /// **'Milk'**
-  String get demoMilk;
+  /// **'Market'**
+  String get walkMockMarket;
 
-  /// No description provided for @demoDetergent.
+  /// No description provided for @walkMockLedger.
   ///
   /// In en, this message translates to:
-  /// **'Detergent'**
-  String get demoDetergent;
+  /// **'Ledger'**
+  String get walkMockLedger;
 
-  /// No description provided for @demoChartCaption.
+  /// No description provided for @walkMockMilk.
   ///
   /// In en, this message translates to:
-  /// **'Milk — last 5 checkouts'**
-  String get demoChartCaption;
+  /// **'Whole Milk · 2L'**
+  String get walkMockMilk;
 
-  /// No description provided for @demoThisMonth.
+  /// No description provided for @walkMockDairyPantry.
   ///
   /// In en, this message translates to:
-  /// **'This month'**
-  String get demoThisMonth;
+  /// **'Dairy · Pantry'**
+  String get walkMockDairyPantry;
 
-  /// No description provided for @demoInviteCode.
+  /// No description provided for @walkMockOutOfStock.
   ///
   /// In en, this message translates to:
-  /// **'INVITE CODE'**
-  String get demoInviteCode;
+  /// **'OUT OF STOCK'**
+  String get walkMockOutOfStock;
 
-  /// No description provided for @demoPartnerJoins.
+  /// No description provided for @walkMockOliveOil.
   ///
   /// In en, this message translates to:
-  /// **'Your partner joins with this code'**
-  String get demoPartnerJoins;
+  /// **'Olive Oil · 1L'**
+  String get walkMockOliveOil;
+
+  /// No description provided for @walkMockLowLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Pantry · 0.2 L left'**
+  String get walkMockLowLeft;
+
+  /// No description provided for @walkMockLowStock.
+  ///
+  /// In en, this message translates to:
+  /// **'LOW STOCK'**
+  String get walkMockLowStock;
+
+  /// No description provided for @walkMockListReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Shopping List · 2 items ready'**
+  String get walkMockListReady;
+
+  /// No description provided for @walkMockAuto.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto'**
+  String get walkMockAuto;
+
+  /// No description provided for @walkMockPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid at checkout'**
+  String get walkMockPaid;
+
+  /// No description provided for @walkMockSpaceName.
+  ///
+  /// In en, this message translates to:
+  /// **'Al-Mansour Home'**
+  String get walkMockSpaceName;
+
+  /// No description provided for @walkMockSpaceLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Household Space · EGP'**
+  String get walkMockSpaceLine;
+
+  /// No description provided for @walkMockEqual.
+  ///
+  /// In en, this message translates to:
+  /// **'Equal Access'**
+  String get walkMockEqual;
+
+  /// No description provided for @walkMockInvite.
+  ///
+  /// In en, this message translates to:
+  /// **'+ Invite member'**
+  String get walkMockInvite;
 
   /// No description provided for @stampIn.
   ///
