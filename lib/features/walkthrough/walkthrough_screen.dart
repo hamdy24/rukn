@@ -316,7 +316,7 @@ class _DeriveDemoState extends State<_DeriveDemo>
           child: Text(
             l10n.demoInventory,
             style: theme.textTheme.titleMedium?.copyWith(
-              fontFamily: AppTheme.display,
+              fontFamily: AppTheme.displayOf(context),
               fontSize: 16,
               fontWeight: FontWeight.w700,
               color: theme.colorScheme.primary,
@@ -334,7 +334,7 @@ class _DeriveDemoState extends State<_DeriveDemo>
           child: Text(
             l10n.demoShoppingDerived,
             style: theme.textTheme.titleMedium?.copyWith(
-              fontFamily: AppTheme.display,
+              fontFamily: AppTheme.displayOf(context),
               fontSize: 16,
               fontWeight: FontWeight.w700,
               color: theme.colorScheme.primary,
@@ -520,7 +520,8 @@ class _PriceLineDemoState extends State<_PriceLineDemo>
                   const SizedBox(width: 10),
                   Text(
                     formatMoney(1240, 'EGP', Localizations.localeOf(context)),
-                    style: theme.textTheme.titleLarge?.copyWith(
+                    style: AppTheme.tabular(theme.textTheme.titleLarge)
+                        .copyWith(
                       color: theme.colorScheme.primary,
                       fontWeight: FontWeight.w700,
                     ),
@@ -614,7 +615,7 @@ class _InviteStamp extends StatelessWidget {
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 26, vertical: 18),
           decoration: BoxDecoration(
-            border: Border.all(color: AppTheme.gold, width: 1),
+            border: Border.all(color: AppTheme.accent, width: 1),
             borderRadius: BorderRadius.circular(6),
             color: theme.colorScheme.surfaceContainerLow,
           ),

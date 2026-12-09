@@ -422,7 +422,8 @@ class InkWordRevealState extends State<InkWordReveal>
                   text: TextSpan(
                     text: widget.word,
                     style: TextStyle(
-                      fontFamily: AppTheme.display,
+                      // The reveal word is the Arabic brand mark — always Cairo.
+                      fontFamily: AppTheme.arabic,
                       fontSize: widget.fontSize,
                       fontWeight: FontWeight.w700,
                     ),
