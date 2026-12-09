@@ -3,11 +3,15 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../l10n/generated/app_localizations.dart';
 
-/// Rubricated section heading — Amiri display in rubric carmine over a
-/// mistara hairline. No kicker/eyebrow: hierarchy comes from weight, color
-/// and rule, per the committed direction contract.
+/// Section heading — title-voice text in primary over a hairline rule.
+/// No kicker/eyebrow: hierarchy comes from weight, color and rule.
 class SectionHeading extends StatelessWidget {
-  const SectionHeading(this.text, {super.key, this.trailing, this.first = false});
+  const SectionHeading(
+    this.text, {
+    super.key,
+    this.trailing,
+    this.first = false,
+  });
 
   final String text;
   final Widget? trailing;
@@ -72,10 +76,10 @@ class StatusStamp extends StatelessWidget {
       child: Text(
         label,
         style: Theme.of(context).textTheme.labelSmall?.copyWith(
-              color: color,
-              fontWeight: FontWeight.w700,
-              letterSpacing: 0.6,
-            ),
+          color: color,
+          fontWeight: FontWeight.w700,
+          letterSpacing: 0.6,
+        ),
       ),
     );
   }
@@ -102,7 +106,11 @@ class FlowChevron extends StatelessWidget {
 /// Contextual hint at the point of use. Dismissals persist per [flagKey]
 /// so a hint never shows twice (respect dismissals — onboarding contract).
 class DismissibleHint extends StatefulWidget {
-  const DismissibleHint({super.key, required this.flagKey, required this.message});
+  const DismissibleHint({
+    super.key,
+    required this.flagKey,
+    required this.message,
+  });
 
   final String flagKey;
   final String message;
@@ -150,14 +158,18 @@ class _DismissibleHintState extends State<DismissibleHint> {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(Icons.lightbulb_outline,
-              size: 18, color: theme.colorScheme.primary),
+          Icon(
+            Icons.lightbulb_outline,
+            size: 18,
+            color: theme.colorScheme.primary,
+          ),
           const SizedBox(width: 10),
           Expanded(
             child: Text(
               widget.message,
-              style: theme.textTheme.bodySmall
-                  ?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
             ),
           ),
           IconButton(
@@ -214,13 +226,35 @@ class EmptyLedger extends StatelessWidget {
                 color: theme.colorScheme.onSurfaceVariant,
               ),
             ),
-            if (action != null) ...[
-              const SizedBox(height: 22),
-              action!,
-            ],
+            if (action != null) ...[const SizedBox(height: 22), action!],
           ],
         ),
       ),
+    );
+  }
+}
+
+/// B6 empty-state icon disc (`w-12 h-12 rounded-full`, 24px glyph) —
+/// the `art` slot for [EmptyLedger] on surfaces without bespoke art.
+class IconCircle extends StatelessWidget {
+  const IconCircle(
+    this.icon, {
+    super.key,
+    required this.background,
+    required this.foreground,
+  });
+
+  final IconData icon;
+  final Color background;
+  final Color foreground;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: 48,
+      height: 48,
+      decoration: BoxDecoration(color: background, shape: BoxShape.circle),
+      child: Icon(icon, size: 24, color: foreground),
     );
   }
 }

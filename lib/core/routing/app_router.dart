@@ -4,10 +4,17 @@ import 'package:go_router/go_router.dart';
 import '../../features/auth/auth_providers.dart';
 import '../../features/auth/auth_screen.dart';
 import '../../features/history/history_screen.dart';
+import '../../features/history/price_history_screen.dart';
+import '../../features/history/record_details_screen.dart';
 import '../../features/home/home_screen.dart';
 import '../../features/inventory/inventory_screen.dart';
 import '../../features/notifications/activity_screen.dart';
 import '../../features/shopping/shopping_screen.dart';
+import '../../features/spaces/create_space_screen.dart';
+import '../../features/spaces/invite_members_screen.dart';
+import '../../features/spaces/join_space_screen.dart';
+import '../../features/spaces/membership_screen.dart';
+import '../../features/spaces/space_details_screen.dart';
 import '../../features/spaces/spaces_screen.dart';
 import '../../features/walkthrough/walkthrough_providers.dart';
 import '../../features/walkthrough/walkthrough_screen.dart';
@@ -50,34 +57,42 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (context, state, navigationShell) =>
             AppShell(navigationShell: navigationShell),
         branches: [
-          StatefulShellBranch(routes: [
-            GoRoute(
-              path: '/',
-              name: 'home',
-              builder: (context, state) => const HomeScreen(),
-            ),
-          ]),
-          StatefulShellBranch(routes: [
-            GoRoute(
-              path: '/inventory',
-              name: 'inventory',
-              builder: (context, state) => const InventoryScreen(),
-            ),
-          ]),
-          StatefulShellBranch(routes: [
-            GoRoute(
-              path: '/shopping',
-              name: 'shopping',
-              builder: (context, state) => const ShoppingScreen(),
-            ),
-          ]),
-          StatefulShellBranch(routes: [
-            GoRoute(
-              path: '/history',
-              name: 'history',
-              builder: (context, state) => const HistoryScreen(),
-            ),
-          ]),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/',
+                name: 'home',
+                builder: (context, state) => const HomeScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/inventory',
+                name: 'inventory',
+                builder: (context, state) => const InventoryScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/shopping',
+                name: 'shopping',
+                builder: (context, state) => const ShoppingScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/history',
+                name: 'history',
+                builder: (context, state) => const HistoryScreen(),
+              ),
+            ],
+          ),
         ],
       ),
       GoRoute(
@@ -89,11 +104,70 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/spaces',
         name: 'spaces',
         builder: (context, state) => const SpacesScreen(),
+        // B3 secondary surfaces: Create / Join pushed from the overview
+        // action row (and the quick-switch sheet), Details under a Space,
+        // with Invite + Membership nested under it.
+        routes: [
+          GoRoute(
+            path: 'create',
+            name: 'spaces-create',
+            builder: (context, state) => const CreateSpaceScreen(),
+          ),
+          GoRoute(
+            path: 'join',
+            name: 'spaces-join',
+            builder: (context, state) => const JoinSpaceScreen(),
+          ),
+          GoRoute(
+            path: 'details/:spaceId',
+            name: 'space-details',
+            builder: (context, state) =>
+                SpaceDetailsScreen(spaceId: state.pathParameters['spaceId']!),
+            routes: [
+              GoRoute(
+                path: 'invite',
+                name: 'space-invite',
+                builder: (context, state) => InviteMembersScreen(
+                  spaceId: state.pathParameters['spaceId']!,
+                ),
+              ),
+              GoRoute(
+                path: 'membership',
+                name: 'space-membership',
+                builder: (context, state) =>
+                    MembershipScreen(spaceId: state.pathParameters['spaceId']!),
+              ),
+            ],
+          ),
+        ],
       ),
       GoRoute(
         path: '/activity',
         name: 'activity',
         builder: (context, state) => const ActivityScreen(),
+      ),
+      // B6 detail surfaces — pushed *over* the shell (no dock), like the
+      // branch pages above: Purchase Record Details (immutable, J-19) and
+      // Item Price History (J-18, itemId optional → empty state).
+      GoRoute(
+        path: '/history/record/:historyId',
+        name: 'history-record',
+        builder: (context, state) =>
+            RecordDetailsScreen(historyId: state.pathParameters['historyId']!),
+      ),
+      // Two routes instead of `/history/price/:itemId?`: go_router 18.1.4
+      // leaves the match list empty for the optional-param form (verified
+      // by test), the literal route + param route is unambiguous.
+      GoRoute(
+        path: '/history/price',
+        name: 'history-price',
+        builder: (context, state) => const PriceHistoryScreen(),
+      ),
+      GoRoute(
+        path: '/history/price/:itemId',
+        name: 'history-price-item',
+        builder: (context, state) =>
+            PriceHistoryScreen(itemId: state.pathParameters['itemId']),
       ),
     ],
   );

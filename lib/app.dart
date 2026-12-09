@@ -6,6 +6,7 @@ import 'core/l10n/locale_provider.dart';
 import 'core/offline/offline_replay.dart';
 import 'core/routing/app_router.dart';
 import 'core/theme/app_theme.dart';
+import 'core/theme/theme_mode_provider.dart';
 import 'features/auth/auth_providers.dart';
 import 'features/walkthrough/walkthrough_providers.dart';
 import 'l10n/generated/app_localizations.dart';
@@ -17,6 +18,11 @@ class RuknApp extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final locale = ref.watch(localeProvider).value;
     final seen = ref.watch(walkthroughSeenProvider);
+    final themeMode = ref.watch(themeModeProvider).value ?? ThemeMode.system;
+    // Theme families follow the locale MaterialApp will resolve to (the user's
+    // pick, else the platform locale) — Arabic gets Cairo in every text role.
+    final effectiveLocale =
+        locale ?? WidgetsBinding.instance.platformDispatcher.locale;
 
     // Offline replay (NFR-01): run queued mutations whenever a session is
     // present — app start (initialSession), sign-in, and token refresh.
@@ -25,13 +31,13 @@ class RuknApp extends ConsumerWidget {
     });
 
     // First frame(s): the seen-flag decides between walkthrough and app —
-    // hold a branded paper splash so neither flashes before the flag lands.
+    // hold a branded splash so neither flashes before the flag lands.
     if (!seen.hasValue) {
-      final dark = MediaQuery.platformBrightnessOf(context) == Brightness.dark;
+      final brightness = MediaQuery.platformBrightnessOf(context);
       return Directionality(
         textDirection: TextDirection.ltr,
         child: Scaffold(
-          backgroundColor: dark ? AppTheme.inkGround : AppTheme.paper,
+          backgroundColor: AppTheme.background(brightness),
           body: Center(
             child: Column(
               mainAxisSize: MainAxisSize.min,
@@ -39,17 +45,18 @@ class RuknApp extends ConsumerWidget {
                 Text(
                   'ركن',
                   style: TextStyle(
-                    fontFamily: AppTheme.display,
+                    // The brand word is always Arabic — Cairo in both modes.
+                    fontFamily: AppTheme.arabic,
                     fontSize: 84,
                     fontWeight: FontWeight.w700,
-                    color: dark ? AppTheme.paperText : AppTheme.ink,
+                    color: AppTheme.onSurface(brightness),
                   ),
                 ),
                 const SizedBox(height: 8),
                 Container(
                   width: 120,
                   height: 1,
-                  color: dark ? AppTheme.ruleDark : AppTheme.rule,
+                  color: AppTheme.outlineVariant(brightness),
                 ),
               ],
             ),
@@ -61,8 +68,9 @@ class RuknApp extends ConsumerWidget {
     return MaterialApp.router(
       title: 'Rukn',
       debugShowCheckedModeBanner: false,
-      theme: AppTheme.light(),
-      darkTheme: AppTheme.dark(),
+      theme: AppTheme.light(effectiveLocale),
+      darkTheme: AppTheme.dark(effectiveLocale),
+      themeMode: themeMode,
       locale: locale,
       supportedLocales: AppLocalizations.supportedLocales,
       localizationsDelegates: const [

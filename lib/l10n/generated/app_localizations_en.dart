@@ -147,7 +147,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get spacesTitle => 'Spaces';
 
   @override
-  String get spacesSubtitle => 'Switch, create, or join a shared space';
+  String get spacesSubtitle => 'Settings · Shared households';
 
   @override
   String get activityTitle => 'Activity';
@@ -183,4 +183,569 @@ class AppLocalizationsEn extends AppLocalizations {
   String shoppingLastPrice(String price) {
     return 'last $price';
   }
+
+  @override
+  String get synced => 'Synced';
+
+  @override
+  String syncQueued(int count) {
+    return '$count Queued';
+  }
+
+  @override
+  String get derivedFromLowOut => 'Derived from Low & Out of Stock';
+
+  @override
+  String itemsReadyForShopping(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items ready for Shopping',
+      one: '$count item ready for Shopping',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get openList => 'Open List';
+
+  @override
+  String get recentlyUpdated => 'Recently Updated';
+
+  @override
+  String viewAllCount(int count) {
+    return 'View all ($count)';
+  }
+
+  @override
+  String get householdUpdates => 'Household Updates';
+
+  @override
+  String get statInStock => 'In Stock';
+
+  @override
+  String get statLowStock => 'Low Stock';
+
+  @override
+  String get statOutOfStock => 'Out of Stock';
+
+  @override
+  String get badgeInStock => 'IN STOCK';
+
+  @override
+  String get badgeLowStock => 'LOW STOCK';
+
+  @override
+  String get badgeOutOfStock => 'OUT OF STOCK';
+
+  @override
+  String membersCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count members',
+      one: '$count member',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get timeAgoJustNow => 'Just now';
+
+  @override
+  String timeAgoMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count minutes ago',
+      one: '$count minute ago',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String timeAgoHours(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count hours ago',
+      one: '$count hour ago',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String timeAgoDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days ago',
+      one: 'Yesterday',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String remainingLeft(String qty) {
+    return '$qty left';
+  }
+
+  @override
+  String get historyTitle => 'Purchase History & Spending';
+
+  @override
+  String get appendOnly => 'Append-only';
+
+  @override
+  String get trends => 'Trends';
+
+  @override
+  String get totalSpending => 'Total spending';
+
+  @override
+  String get periodAllTime => 'All time';
+
+  @override
+  String get periodThisMonth => 'This month';
+
+  @override
+  String get periodLastMonth => 'Last month';
+
+  @override
+  String purchasesFromCheckout(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count purchases · From Checkout',
+      one: '$count purchase · From Checkout',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get immutableBadge => 'Immutable';
+
+  @override
+  String get spendingEmptyTitle => 'No spending in this view';
+
+  @override
+  String get spendingEmptyBody =>
+      'Category totals and spending summaries appear once matching purchases exist.';
+
+  @override
+  String get filterCustom => 'Custom';
+
+  @override
+  String get filterFrom => 'From';
+
+  @override
+  String get filterTo => 'To';
+
+  @override
+  String get applyRange => 'Apply Range';
+
+  @override
+  String get dateRangeError =>
+      'Start date must be on or before end date, and both dates are required.';
+
+  @override
+  String get allCategories => 'All categories';
+
+  @override
+  String get recordedPurchases => 'Recorded Purchases';
+
+  @override
+  String recordsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count records',
+      one: '$count record',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String qtyUnit(String qty, String unit) {
+    return 'Qty $qty $unit';
+  }
+
+  @override
+  String qtyBare(String qty) {
+    return 'Qty $qty';
+  }
+
+  @override
+  String get noResultsTitle => 'No purchases match filters';
+
+  @override
+  String get noResultsBody =>
+      'Try clearing your date range or category filter to view all recorded purchases.';
+
+  @override
+  String get resetFilters => 'Reset Filters';
+
+  @override
+  String get emptyHistoryTitle => 'No purchases recorded yet';
+
+  @override
+  String get emptyHistoryBody =>
+      'Purchases are added here automatically when you complete items in Shopping Checkout.';
+
+  @override
+  String get goToShoppingList => 'Go to Shopping List';
+
+  @override
+  String get purchaseDetails => 'Purchase Details';
+
+  @override
+  String get checkoutPill => 'Checkout';
+
+  @override
+  String get actualRecordedPrice => 'Actual recorded price';
+
+  @override
+  String get unitPrice => 'Unit price';
+
+  @override
+  String get purchaseDate => 'Purchase date';
+
+  @override
+  String get quantityBought => 'Quantity bought';
+
+  @override
+  String get currencyAtCheckout => 'Currency at checkout';
+
+  @override
+  String get recordedBy => 'Recorded by';
+
+  @override
+  String get recordImmutableNotice =>
+      'This purchase record is append-only and cannot be edited or deleted, keeping household spending and price history accurate.';
+
+  @override
+  String get viewPriceHistory => 'View Item Price History';
+
+  @override
+  String openInInventory(String name) {
+    return 'Open $name in Inventory';
+  }
+
+  @override
+  String get recordNotFoundTitle => 'Record not found';
+
+  @override
+  String get recordNotFoundBody =>
+      'This purchase record is no longer available.';
+
+  @override
+  String get goBackHistory => 'Back to Purchase History';
+
+  @override
+  String get priceHistory => 'Price History';
+
+  @override
+  String latestUnitPrice(String date) {
+    return 'Latest unit price · $date';
+  }
+
+  @override
+  String get lowest => 'Lowest';
+
+  @override
+  String get highest => 'Highest';
+
+  @override
+  String get recordsLabel => 'Records';
+
+  @override
+  String priceTrend(String currency, String unit) {
+    return 'Price Trend ($currency / $unit)';
+  }
+
+  @override
+  String priceTrendBare(String currency) {
+    return 'Price Trend ($currency)';
+  }
+
+  @override
+  String chartCurrencyNote(String currency) {
+    return 'All points shown in original purchase currency ($currency) without currency conversion.';
+  }
+
+  @override
+  String get recordedPrices => 'Recorded Prices';
+
+  @override
+  String qtyTotal(String qty, String total) {
+    return 'Qty: $qty · Total $total';
+  }
+
+  @override
+  String get singlePurchase => 'Single recorded purchase';
+
+  @override
+  String recordedOn(String date, String qty, String total) {
+    return 'Recorded on $date (Qty $qty · Total $total).';
+  }
+
+  @override
+  String get trendNote =>
+      'A price trend line appears automatically once 2 or more purchases are recorded in the same currency.';
+
+  @override
+  String get noPriceHistoryTitle => 'No price history yet';
+
+  @override
+  String get noPriceHistoryBody =>
+      'Actual prices are recorded automatically when you check out this item from the Shopping List.';
+
+  @override
+  String get openShoppingList => 'Open Shopping List';
+
+  @override
+  String signedInAs(String email) {
+    return 'Signed in as $email';
+  }
+
+  @override
+  String get spacesEmptyTitle => 'No household Spaces yet';
+
+  @override
+  String get spacesEmptyBody =>
+      'Create a new Space for your home or enter a 6-character code to join an existing one.';
+
+  @override
+  String get spacesErrorTitle => 'Couldn’t load Spaces';
+
+  @override
+  String get spacesErrorBody => 'Check your internet connection and try again.';
+
+  @override
+  String get retry => 'Retry';
+
+  @override
+  String get activeBadge => 'Active';
+
+  @override
+  String get currencyPrefix => 'Currency:';
+
+  @override
+  String get codeLabel => 'Code:';
+
+  @override
+  String get inviteAction => 'Invite';
+
+  @override
+  String get switchAction => 'Switch';
+
+  @override
+  String get switchSpaceTitle => 'Switch Space';
+
+  @override
+  String get switchSpaceSubtitle => 'Tap a household to make it active';
+
+  @override
+  String get manageAll => 'Manage all';
+
+  @override
+  String get joinWithCode => 'Join with Code';
+
+  @override
+  String get createSpace => 'Create Space';
+
+  @override
+  String get joinSpace => 'Join Space';
+
+  @override
+  String get joinSpaceTitle => 'Join a Space';
+
+  @override
+  String get startHousehold => 'Start a household Space';
+
+  @override
+  String get startHouseholdBody =>
+      'Give your home a name and choose the currency for new purchases.';
+
+  @override
+  String get spaceNameLabel => 'Space name';
+
+  @override
+  String get spaceNameError => 'Enter a Space name (at least 2 characters).';
+
+  @override
+  String get currencyLabel => 'Currency';
+
+  @override
+  String get currencyEgpName => 'Egyptian £';
+
+  @override
+  String get currencySarName => 'Saudi ﷼';
+
+  @override
+  String get currencyUsdName => 'US Dollar';
+
+  @override
+  String spaceReady(String name) {
+    return '$name is ready';
+  }
+
+  @override
+  String get spaceReadyBody =>
+      'It is now your active Space. Invite household members anytime using its 6-character code.';
+
+  @override
+  String get openSpaceHome => 'Open Space Home';
+
+  @override
+  String get inviteMembers => 'Invite Members';
+
+  @override
+  String get enterJoinCode => 'Enter join code';
+
+  @override
+  String get enterJoinCodeBody =>
+      'Ask a household member for their 6-character Space code.';
+
+  @override
+  String get codeFieldLabel => '6-character code';
+
+  @override
+  String get joinCodeHint => 'MK8R4P';
+
+  @override
+  String get joinInvalid =>
+      'That code wasn’t recognized. Check all 6 characters.';
+
+  @override
+  String get joinOffline =>
+      'No internet connection. Joining a Space requires an active connection.';
+
+  @override
+  String joinedSpace(String name) {
+    return 'Joined $name';
+  }
+
+  @override
+  String get joinedSpaceGeneric => 'Joined Space';
+
+  @override
+  String get joinedSpaceBody =>
+      'You now share the same inventory, shopping list, and purchase ledger—with equal permissions.';
+
+  @override
+  String get spaceDetails => 'Space Details';
+
+  @override
+  String get activeSpace => 'Active Space';
+
+  @override
+  String householdMembers(int count) {
+    return 'Household Members ($count)';
+  }
+
+  @override
+  String get membersEqual => 'Everyone can view, update, and record purchases';
+
+  @override
+  String get memberEqualAccess => 'Member · Equal access';
+
+  @override
+  String memberYou(String name) {
+    return '$name (You)';
+  }
+
+  @override
+  String get leaveOrDelete => 'Leave or delete Space';
+
+  @override
+  String get membershipTitle => 'Membership & Removal';
+
+  @override
+  String leaveSpaceCard(String name) {
+    return 'Leave $name';
+  }
+
+  @override
+  String get leaveSpaceCardBody =>
+      'Only removes you. Other members keep all items and history.';
+
+  @override
+  String get leaveSpaceAction => 'Leave Space';
+
+  @override
+  String get deleteSpaceCard => 'Delete Space Permanently';
+
+  @override
+  String get deleteSpaceCardBody =>
+      'Removes inventory, shopping list, and purchase history for everyone.';
+
+  @override
+  String get deleteSpaceAction => 'Delete Space';
+
+  @override
+  String leaveConfirmTitle(String name) {
+    return 'Leave $name?';
+  }
+
+  @override
+  String get leaveConfirmBody =>
+      'You will no longer see this Space’s inventory or ledger. You can rejoin later with an invitation code.';
+
+  @override
+  String deleteConfirmTitle(String name) {
+    return 'Delete $name?';
+  }
+
+  @override
+  String get deleteConfirmBody =>
+      'This permanently deletes all items, price history, and member access. This cannot be undone.';
+
+  @override
+  String get deleteForever => 'Delete Forever';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get invitationCode => 'Invitation Code';
+
+  @override
+  String get inviteBodyBefore =>
+      'Share this 6-character code with anyone in your home. They can enter it under ';
+
+  @override
+  String get inviteBodyAfter => ' in Rukn.';
+
+  @override
+  String get copyCode => 'Copy Code';
+
+  @override
+  String get codeCopied => 'Invitation code copied';
+
+  @override
+  String get spaceNotFoundTitle => 'Space not found';
+
+  @override
+  String get spaceNotFoundBody =>
+      'This Space may have been deleted, or you may have left it.';
+
+  @override
+  String removeMemberTitle(String name) {
+    return 'Remove $name?';
+  }
+
+  @override
+  String get removeMemberBody =>
+      'They lose access to this Space’s inventory, shopping list, and ledger. You can invite them again later.';
+
+  @override
+  String get removeMemberAction => 'Remove';
+
+  @override
+  String get noInviteCodeTitle => 'No invite code';
+
+  @override
+  String get noInviteCodeBody =>
+      'This Space has no invite code to share right now.';
 }

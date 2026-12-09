@@ -53,7 +53,7 @@
   "createOrJoinSpace": "Create or join a space",
   "aroundTheHome": "Around the home",
   "spacesTitle": "Spaces",
-  "spacesSubtitle": "Switch, create, or join a shared space",
+  "spacesSubtitle": "Settings · Shared households",
   "activityTitle": "Activity",
   "activitySubtitle": "Everyone’s changes and alerts",
   "replayTitle": "Replay intro",
@@ -70,5 +70,331 @@
     "placeholders": {
       "price": { "type": "String" }
     }
-  }
+  },
+
+  "synced": "Synced",
+  "syncQueued": "{count} Queued",
+  "@syncQueued": {
+    "description": "Sync pill when offline writes are waiting to replay",
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "derivedFromLowOut": "Derived from Low & Out of Stock",
+  "itemsReadyForShopping": "{count,plural, =1{{count} item ready for Shopping} other{{count} items ready for Shopping}}",
+  "@itemsReadyForShopping": {
+    "description": "Market-run card line: needed items feeding the shopping list",
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "openList": "Open List",
+  "recentlyUpdated": "Recently Updated",
+  "viewAllCount": "View all ({count})",
+  "@viewAllCount": {
+    "description": "Recently-updated section trailing link",
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "householdUpdates": "Household Updates",
+  "statInStock": "In Stock",
+  "statLowStock": "Low Stock",
+  "statOutOfStock": "Out of Stock",
+  "badgeInStock": "IN STOCK",
+  "badgeLowStock": "LOW STOCK",
+  "badgeOutOfStock": "OUT OF STOCK",
+  "membersCount": "{count,plural, =1{{count} member} other{{count} members}}",
+  "@membersCount": {
+    "description": "Space header subtitle: member count",
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "timeAgoJustNow": "Just now",
+  "timeAgoMinutes": "{count,plural, =1{{count} minute ago} other{{count} minutes ago}}",
+  "@timeAgoMinutes": {
+    "description": "Household Updates relative time",
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "timeAgoHours": "{count,plural, =1{{count} hour ago} other{{count} hours ago}}",
+  "@timeAgoHours": {
+    "description": "Household Updates relative time",
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "timeAgoDays": "{count,plural, =1{Yesterday} other{{count} days ago}}",
+  "@timeAgoDays": {
+    "description": "Household Updates relative time",
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "remainingLeft": "{qty} left",
+  "@remainingLeft": {
+    "description": "Recently-updated card subtitle: remaining quantity",
+    "placeholders": {
+      "qty": { "type": "String" }
+    }
+  },
+
+  "historyTitle": "Purchase History & Spending",
+  "appendOnly": "Append-only",
+  "trends": "Trends",
+  "totalSpending": "Total spending",
+  "periodAllTime": "All time",
+  "periodThisMonth": "This month",
+  "periodLastMonth": "Last month",
+  "purchasesFromCheckout": "{count,plural, =1{{count} purchase · From Checkout} other{{count} purchases · From Checkout}}",
+  "@purchasesFromCheckout": {
+    "description": "Spending card subtitle: purchase count · source",
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "immutableBadge": "Immutable",
+  "spendingEmptyTitle": "No spending in this view",
+  "spendingEmptyBody": "Category totals and spending summaries appear once matching purchases exist.",
+  "filterCustom": "Custom",
+  "filterFrom": "From",
+  "filterTo": "To",
+  "applyRange": "Apply Range",
+  "dateRangeError": "Start date must be on or before end date, and both dates are required.",
+  "allCategories": "All categories",
+  "recordedPurchases": "Recorded Purchases",
+  "recordsCount": "{count,plural, =1{{count} record} other{{count} records}}",
+  "@recordsCount": {
+    "description": "Record list header: visible record count",
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "qtyUnit": "Qty {qty} {unit}",
+  "@qtyUnit": {
+    "description": "History row meta with unit",
+    "placeholders": {
+      "qty": { "type": "String" },
+      "unit": { "type": "String" }
+    }
+  },
+  "qtyBare": "Qty {qty}",
+  "@qtyBare": {
+    "description": "History row meta without unit",
+    "placeholders": {
+      "qty": { "type": "String" }
+    }
+  },
+  "noResultsTitle": "No purchases match filters",
+  "noResultsBody": "Try clearing your date range or category filter to view all recorded purchases.",
+  "resetFilters": "Reset Filters",
+  "emptyHistoryTitle": "No purchases recorded yet",
+  "emptyHistoryBody": "Purchases are added here automatically when you complete items in Shopping Checkout.",
+  "goToShoppingList": "Go to Shopping List",
+
+  "purchaseDetails": "Purchase Details",
+  "checkoutPill": "Checkout",
+  "actualRecordedPrice": "Actual recorded price",
+  "unitPrice": "Unit price",
+  "purchaseDate": "Purchase date",
+  "quantityBought": "Quantity bought",
+  "currencyAtCheckout": "Currency at checkout",
+  "recordedBy": "Recorded by",
+  "recordImmutableNotice": "This purchase record is append-only and cannot be edited or deleted, keeping household spending and price history accurate.",
+  "viewPriceHistory": "View Item Price History",
+  "openInInventory": "Open {name} in Inventory",
+  "@openInInventory": {
+    "description": "Record details footer link to the item",
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "recordNotFoundTitle": "Record not found",
+  "recordNotFoundBody": "This purchase record is no longer available.",
+  "goBackHistory": "Back to Purchase History",
+
+  "priceHistory": "Price History",
+  "latestUnitPrice": "Latest unit price · {date}",
+  "@latestUnitPrice": {
+    "description": "Price banner label with the newest purchase date",
+    "placeholders": {
+      "date": { "type": "String" }
+    }
+  },
+  "lowest": "Lowest",
+  "highest": "Highest",
+  "recordsLabel": "Records",
+  "priceTrend": "Price Trend ({currency} / {unit})",
+  "@priceTrend": {
+    "description": "Chart card title with unit",
+    "placeholders": {
+      "currency": { "type": "String" },
+      "unit": { "type": "String" }
+    }
+  },
+  "priceTrendBare": "Price Trend ({currency})",
+  "@priceTrendBare": {
+    "description": "Chart card title when the item has no unit",
+    "placeholders": {
+      "currency": { "type": "String" }
+    }
+  },
+  "chartCurrencyNote": "All points shown in original purchase currency ({currency}) without currency conversion.",
+  "@chartCurrencyNote": {
+    "description": "Chart footnote: no currency conversion",
+    "placeholders": {
+      "currency": { "type": "String" }
+    }
+  },
+  "recordedPrices": "Recorded Prices",
+  "qtyTotal": "Qty: {qty} · Total {total}",
+  "@qtyTotal": {
+    "description": "Price history row meta",
+    "placeholders": {
+      "qty": { "type": "String" },
+      "total": { "type": "String" }
+    }
+  },
+  "singlePurchase": "Single recorded purchase",
+  "recordedOn": "Recorded on {date} (Qty {qty} · Total {total}).",
+  "@recordedOn": {
+    "description": "Single-purchase state line",
+    "placeholders": {
+      "date": { "type": "String" },
+      "qty": { "type": "String" },
+      "total": { "type": "String" }
+    }
+  },
+  "trendNote": "A price trend line appears automatically once 2 or more purchases are recorded in the same currency.",
+  "noPriceHistoryTitle": "No price history yet",
+  "noPriceHistoryBody": "Actual prices are recorded automatically when you check out this item from the Shopping List.",
+  "openShoppingList": "Open Shopping List",
+
+  "signedInAs": "Signed in as {email}",
+  "@signedInAs": {
+    "description": "Spaces overview footer: signed-in identity",
+    "placeholders": {
+      "email": { "type": "String" }
+    }
+  },
+  "spacesEmptyTitle": "No household Spaces yet",
+  "spacesEmptyBody": "Create a new Space for your home or enter a 6-character code to join an existing one.",
+  "spacesErrorTitle": "Couldn’t load Spaces",
+  "spacesErrorBody": "Check your internet connection and try again.",
+  "retry": "Retry",
+  "activeBadge": "Active",
+  "currencyPrefix": "Currency:",
+  "codeLabel": "Code:",
+  "inviteAction": "Invite",
+  "switchAction": "Switch",
+  "switchSpaceTitle": "Switch Space",
+  "switchSpaceSubtitle": "Tap a household to make it active",
+  "manageAll": "Manage all",
+  "joinWithCode": "Join with Code",
+  "createSpace": "Create Space",
+  "joinSpace": "Join Space",
+  "joinSpaceTitle": "Join a Space",
+  "startHousehold": "Start a household Space",
+  "startHouseholdBody": "Give your home a name and choose the currency for new purchases.",
+  "spaceNameLabel": "Space name",
+  "spaceNameError": "Enter a Space name (at least 2 characters).",
+  "currencyLabel": "Currency",
+  "currencyEgpName": "Egyptian £",
+  "currencySarName": "Saudi ﷼",
+  "currencyUsdName": "US Dollar",
+  "spaceReady": "{name} is ready",
+  "@spaceReady": {
+    "description": "Create Space success view headline",
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "spaceReadyBody": "It is now your active Space. Invite household members anytime using its 6-character code.",
+  "openSpaceHome": "Open Space Home",
+  "inviteMembers": "Invite Members",
+  "enterJoinCode": "Enter join code",
+  "enterJoinCodeBody": "Ask a household member for their 6-character Space code.",
+  "codeFieldLabel": "6-character code",
+  "joinCodeHint": "MK8R4P",
+  "joinInvalid": "That code wasn’t recognized. Check all 6 characters.",
+  "joinOffline": "No internet connection. Joining a Space requires an active connection.",
+  "joinedSpace": "Joined {name}",
+  "@joinedSpace": {
+    "description": "Join Space success view headline with the joined Space name",
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "joinedSpaceGeneric": "Joined Space",
+  "joinedSpaceBody": "You now share the same inventory, shopping list, and purchase ledger—with equal permissions.",
+  "spaceDetails": "Space Details",
+  "activeSpace": "Active Space",
+  "householdMembers": "Household Members ({count})",
+  "@householdMembers": {
+    "description": "Space Details members card title",
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "membersEqual": "Everyone can view, update, and record purchases",
+  "memberEqualAccess": "Member · Equal access",
+  "memberYou": "{name} (You)",
+  "@memberYou": {
+    "description": "Space Details member row: marks the signed-in member",
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "leaveOrDelete": "Leave or delete Space",
+  "membershipTitle": "Membership & Removal",
+  "leaveSpaceCard": "Leave {name}",
+  "@leaveSpaceCard": {
+    "description": "Membership screen leave card title",
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "leaveSpaceCardBody": "Only removes you. Other members keep all items and history.",
+  "leaveSpaceAction": "Leave Space",
+  "deleteSpaceCard": "Delete Space Permanently",
+  "deleteSpaceCardBody": "Removes inventory, shopping list, and purchase history for everyone.",
+  "deleteSpaceAction": "Delete Space",
+  "leaveConfirmTitle": "Leave {name}?",
+  "@leaveConfirmTitle": {
+    "description": "Leave confirmation dialog title",
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "leaveConfirmBody": "You will no longer see this Space’s inventory or ledger. You can rejoin later with an invitation code.",
+  "deleteConfirmTitle": "Delete {name}?",
+  "@deleteConfirmTitle": {
+    "description": "Delete confirmation dialog title",
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "deleteConfirmBody": "This permanently deletes all items, price history, and member access. This cannot be undone.",
+  "deleteForever": "Delete Forever",
+  "cancel": "Cancel",
+  "invitationCode": "Invitation Code",
+  "inviteBodyBefore": "Share this 6-character code with anyone in your home. They can enter it under ",
+  "inviteBodyAfter": " in Rukn.",
+  "copyCode": "Copy Code",
+  "codeCopied": "Invitation code copied",
+  "spaceNotFoundTitle": "Space not found",
+  "spaceNotFoundBody": "This Space may have been deleted, or you may have left it.",
+  "removeMemberTitle": "Remove {name}?",
+  "@removeMemberTitle": {
+    "description": "Owner remove-member confirmation dialog title",
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "removeMemberBody": "They lose access to this Space’s inventory, shopping list, and ledger. You can invite them again later.",
+  "removeMemberAction": "Remove",
+  "noInviteCodeTitle": "No invite code",
+  "noInviteCodeBody": "This Space has no invite code to share right now."
 }

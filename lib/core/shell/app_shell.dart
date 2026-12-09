@@ -2,10 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../l10n/generated/app_localizations.dart';
+import '../widgets/nav_dock.dart';
 
-/// Material 3 bottom navigation bar (android.md: 3–5 destinations, matched
-/// to compact width). Holds the four ledger destinations; Spaces and
-/// Activity stay reachable from the home masthead.
+/// Floating pill dock over the four ledger destinations (Stitch `fixed
+/// bottom-4 inset-x-4 z-20`; the branch pages carry `pb-24` clearance via
+/// [NavDock.clearanceOf]). Spaces and Activity stay reachable from the home
+/// masthead. `extendBody` floats the body under the dock so content scrolls
+/// beneath the pill; SnackBars are unaffected — the messenger delivers them
+/// to this root Scaffold, which anchors them above the dock slot.
 class AppShell extends StatelessWidget {
   const AppShell({super.key, required this.navigationShell});
 
@@ -13,50 +17,24 @@ class AppShell extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
     final l10n = AppLocalizations.of(context);
     return Scaffold(
+      extendBody: true,
       body: navigationShell,
-      // The board gets its bottom rule: hairline over a raised surface so the
-      // last content row never lands on the bar itself. min-sized: Scaffold
-      // gives this slot loose height constraints, so a max Column would eat
-      // the whole screen.
-      bottomNavigationBar: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Container(height: 1, color: theme.colorScheme.outline),
-          NavigationBar(
-            backgroundColor: theme.colorScheme.surfaceContainer,
-            selectedIndex: navigationShell.currentIndex,
-            onDestinationSelected: (index) => navigationShell.goBranch(
-              index,
-              // Tapping the current tab returns to that branch's root.
-              initialLocation: index == navigationShell.currentIndex,
-            ),
-            destinations: [
-              NavigationDestination(
-                icon: const Icon(Icons.home_outlined),
-                selectedIcon: const Icon(Icons.home),
-                label: l10n.navHome,
-              ),
-              NavigationDestination(
-                icon: const Icon(Icons.inventory_2_outlined),
-                selectedIcon: const Icon(Icons.inventory_2),
-                label: l10n.navInventory,
-              ),
-              NavigationDestination(
-                icon: const Icon(Icons.shopping_cart_outlined),
-                selectedIcon: const Icon(Icons.shopping_cart),
-                label: l10n.navShopping,
-              ),
-              NavigationDestination(
-                icon: const Icon(Icons.receipt_long_outlined),
-                selectedIcon: const Icon(Icons.receipt_long),
-                label: l10n.navHistory,
-              ),
-            ],
+      // SafeArea lifts the pill above the gesture inset (NavigationBar wraps
+      // its own SafeArea the same way); NavDock carries the design's 16px
+      // bottom/side insets itself.
+      bottomNavigationBar: SafeArea(
+        top: false,
+        child: NavDock(
+          items: NavDock.ledgerItems(l10n),
+          selectedIndex: navigationShell.currentIndex,
+          onSelected: (index) => navigationShell.goBranch(
+            index,
+            // Tapping the current tab returns to that branch's root.
+            initialLocation: index == navigationShell.currentIndex,
           ),
-        ],
+        ),
       ),
     );
   }
