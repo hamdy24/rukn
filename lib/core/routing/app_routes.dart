@@ -28,12 +28,17 @@ abstract final class AppRoutes {
   static const spacesCreate = '/spaces/create';
   static const spacesJoin = '/spaces/join';
   static const spaceDetailsPattern = '/spaces/details/:$spaceIdParam';
+  static const spaceEditPattern =
+      '/spaces/details/:$spaceIdParam/edit';
   static const spaceInvitePattern =
       '/spaces/details/:$spaceIdParam/invite';
   static const spaceMembershipPattern =
       '/spaces/details/:$spaceIdParam/membership';
 
   static String spaceDetails(String spaceId) => '/spaces/details/$spaceId';
+
+  static String spaceEdit(String spaceId) =>
+      '/spaces/details/$spaceId/edit';
 
   static String spaceInvite(String spaceId) =>
       '/spaces/details/$spaceId/invite';
