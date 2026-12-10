@@ -1069,4 +1069,302 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get noInviteCodeBody =>
       'لا يتوفر رمز دعوة لهذه المساحة للمشاركة الآن.';
+
+  @override
+  String get invTitle => 'المخزون';
+
+  @override
+  String invSubtitle(String space, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count صنف',
+      many: '$count صنفاً',
+      few: '$count أصناف',
+      two: '$count صنفان',
+      one: '$count صنف',
+    );
+    return '$space · $_temp0';
+  }
+
+  @override
+  String get invAdd => 'إضافة';
+
+  @override
+  String get invCategories => 'التصنيفات';
+
+  @override
+  String get invSearchHint => 'ابحث عن صنف...';
+
+  @override
+  String get invSortStatus => 'الحالة';
+
+  @override
+  String invAllChip(int count) {
+    return 'الكل ($count)';
+  }
+
+  @override
+  String invQueuedSync(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count تغييراً في انتظار المزامنة',
+      many: '$count تغييراً في انتظار المزامنة',
+      few: '$count تغييرات في انتظار المزامنة',
+      two: 'تغييران في انتظار المزامنة',
+      one: '$count تغيير في انتظار المزامنة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get offlineOk => 'يعمل دون اتصال';
+
+  @override
+  String get statusInStock => 'متوفر';
+
+  @override
+  String get statusLowStock => 'منخفض';
+
+  @override
+  String get statusOutOfStock => 'نفد';
+
+  @override
+  String get onShoppingList => 'مضاف للتسوق';
+
+  @override
+  String get notOnShopping => 'غير مضاف للتسوق';
+
+  @override
+  String invQtyPart(String qty, String unit) {
+    return '$qty $unit';
+  }
+
+  @override
+  String invQtyPartBare(String qty) {
+    return '$qty';
+  }
+
+  @override
+  String get invEmptyTitle => 'مخزونك فارغ';
+
+  @override
+  String get invEmptyBody =>
+      'أضف أصناف المنزل لتبدأ تتبع المخزون وبناء قائمة التسوق تلقائياً.';
+
+  @override
+  String get invNoSearchTitle => 'لا توجد أصناف مطابقة';
+
+  @override
+  String get invNoSearchBody => 'جرّب اسم صنف آخر أو امسح بحثك.';
+
+  @override
+  String invNoCatTitle(String name) {
+    return 'لا توجد أصناف في $name';
+  }
+
+  @override
+  String invNoCatBody(String name) {
+    return 'الأصناف المخصصة لـ$name ستظهر هنا.';
+  }
+
+  @override
+  String get addFirstItem => 'أضف أول صنف';
+
+  @override
+  String get hintInvToggle =>
+      'اضغط زر الحالة للتبديل بين نفد وقليل ومتوفر — أي صنف غير متوفر يظهر في قائمة التسوق. اضغط الصف لعرض تفاصيل الصنف.';
+
+  @override
+  String get uncategorized => 'بلا تصنيف';
+
+  @override
+  String get addTitle => 'إضافة أو تعديل صنف';
+
+  @override
+  String get editTitle => 'إضافة أو تعديل صنف';
+
+  @override
+  String get itemDetailsTitle => 'تفاصيل الصنف والتصنيفات';
+
+  @override
+  String get itemNameLabel => 'اسم الصنف';
+
+  @override
+  String get itemNameHint => 'مثال: زبادي يوناني';
+
+  @override
+  String get itemNameRequired => 'اسم الصنف مطلوب.';
+
+  @override
+  String get itemNameEmpty => 'لا يمكن أن يكون اسم الصنف فارغاً.';
+
+  @override
+  String get categoryFieldLabel => 'التصنيف';
+
+  @override
+  String get manageAction => 'إدارة';
+
+  @override
+  String get quantityLabel => 'الكمية';
+
+  @override
+  String get unitLabel => 'الوحدة';
+
+  @override
+  String get thresholdLabel => 'عتبة انخفاض المخزون';
+
+  @override
+  String thresholdHelper(String qty, String unit) {
+    return 'عند $qty $unit أو أقل، ينتقل الصنف إلى مخزون منخفض وقائمة التسوق.';
+  }
+
+  @override
+  String get priorityFieldLabel => 'الأولوية';
+
+  @override
+  String get priorityUrgentLabel => 'عاجل';
+
+  @override
+  String get priorityEssentialLabel => 'أساسي';
+
+  @override
+  String get priorityOptionalLabel => 'اختياري';
+
+  @override
+  String get saveItem => 'حفظ الصنف';
+
+  @override
+  String itemSavedTo(String name, String category) {
+    return 'تم حفظ $name في $category.';
+  }
+
+  @override
+  String itemSaved(String name) {
+    return 'تم حفظ $name.';
+  }
+
+  @override
+  String get savedOffline => 'تم الحفظ محلياً. ستتم المزامنة عند عودة الاتصال.';
+
+  @override
+  String get saveItemFailed => 'تعذّر حفظ الصنف الآن. حاول مجدداً.';
+
+  @override
+  String get saveChangesFailed => 'تعذّر حفظ التغييرات. حاول مجدداً.';
+
+  @override
+  String get changesSaved => 'تم حفظ التغييرات.';
+
+  @override
+  String get currentQtyLabel => 'الكمية الحالية';
+
+  @override
+  String get decreaseQty => 'إنقاص الكمية';
+
+  @override
+  String get increaseQty => 'زيادة الكمية';
+
+  @override
+  String get shoppingNoticeA =>
+      'يُضاف تلقائياً إلى قائمة التسوق عندما تكون الحالة ';
+
+  @override
+  String get shoppingNoticeB => ' أو ';
+
+  @override
+  String get lastPurchaseLabel => 'آخر شراء';
+
+  @override
+  String get deleteItemAction => 'حذف الصنف';
+
+  @override
+  String deleteItemBody(String space) {
+    return 'يزيل هذا الصنف من مخزون $space. سجلات الشراء السابقة تبقى في السجل.';
+  }
+
+  @override
+  String get deleteAction => 'حذف';
+
+  @override
+  String get itemNotFoundTitle => 'الصنف غير موجود';
+
+  @override
+  String get itemNotFoundBody =>
+      'ربما تم حذف هذا الصنف أو لم يعد تابعاً لهذه المساحة.';
+
+  @override
+  String get goBackInventory => 'رجوع إلى المخزون';
+
+  @override
+  String get newAction => 'جديد';
+
+  @override
+  String get categoriesTitle => 'إدارة التصنيفات';
+
+  @override
+  String catItemsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count صنف',
+      many: '$count صنفاً',
+      few: '$count أصناف',
+      two: '$count صنفان',
+      one: '$count صنف',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String editCategoryTooltip(String name) {
+    return 'تعديل $name';
+  }
+
+  @override
+  String deleteCategoryTooltip(String name) {
+    return 'حذف $name';
+  }
+
+  @override
+  String get addEditCategory => 'إضافة أو تعديل تصنيف';
+
+  @override
+  String get categoryNameLabel => 'اسم التصنيف';
+
+  @override
+  String get iconColorLabel => 'الأيقونة واللون';
+
+  @override
+  String get categoryNameRequired => 'اسم التصنيف مطلوب.';
+
+  @override
+  String catDeleteUsedBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count صنفاً يستخدم هذا التصنيف حالياً. انقل أو عدّل تلك الأصناف أولاً، أو أكّد إن أردت إزالة تصنيفه.',
+      few:
+          '$count أصناف تستخدم هذا التصنيف حالياً. انقل أو عدّل تلك الأصناف أولاً، أو أكّد إن أردت إزالة تصنيفه.',
+      one:
+          '$count صنف يستخدم هذا التصنيف حالياً. انقل أو عدّل ذلك الصنف أولاً، أو أكّد إن أردت إزالة تصنيفه.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get catDeleteEmptyBody =>
+      'لا توجد أصناف تستخدم هذا التصنيف. حذفه سيزيله من مساحتك.';
+
+  @override
+  String get deleteCategoryAction => 'حذف التصنيف';
+
+  @override
+  String get offlineQueuedSnackbar =>
+      'بدون اتصال — ستتم المزامنة عند عودة الاتصال';
+
+  @override
+  String get save => 'حفظ';
 }

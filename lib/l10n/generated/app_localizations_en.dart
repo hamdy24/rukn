@@ -1050,4 +1050,291 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get noInviteCodeBody =>
       'This Space has no invite code to share right now.';
+
+  @override
+  String get invTitle => 'Inventory';
+
+  @override
+  String invSubtitle(String space, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items',
+      one: '1 item',
+    );
+    return '$space · $_temp0';
+  }
+
+  @override
+  String get invAdd => 'Add';
+
+  @override
+  String get invCategories => 'Categories';
+
+  @override
+  String get invSearchHint => 'Search items...';
+
+  @override
+  String get invSortStatus => 'Status';
+
+  @override
+  String invAllChip(int count) {
+    return 'All ($count)';
+  }
+
+  @override
+  String invQueuedSync(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count changes queued for sync',
+      one: '1 change queued for sync',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get offlineOk => 'Offline OK';
+
+  @override
+  String get statusInStock => 'In Stock';
+
+  @override
+  String get statusLowStock => 'Low Stock';
+
+  @override
+  String get statusOutOfStock => 'Out of Stock';
+
+  @override
+  String get onShoppingList => 'On Shopping List';
+
+  @override
+  String get notOnShopping => 'Not on Shopping';
+
+  @override
+  String invQtyPart(String qty, String unit) {
+    return 'Qty: $qty $unit';
+  }
+
+  @override
+  String invQtyPartBare(String qty) {
+    return 'Qty: $qty';
+  }
+
+  @override
+  String get invEmptyTitle => 'Your inventory is empty';
+
+  @override
+  String get invEmptyBody =>
+      'Add household items to start tracking stock and building your shopping list automatically.';
+
+  @override
+  String get invNoSearchTitle => 'No matching items';
+
+  @override
+  String get invNoSearchBody =>
+      'Try another item name or clear your search filter.';
+
+  @override
+  String invNoCatTitle(String name) {
+    return 'No items in $name';
+  }
+
+  @override
+  String invNoCatBody(String name) {
+    return 'Items assigned to $name will appear here.';
+  }
+
+  @override
+  String get addFirstItem => 'Add First Item';
+
+  @override
+  String get hintInvToggle =>
+      'Tap the status pill to cycle Out → Low → In — anything not In lands on the Shopping List. Tap a row to open item details.';
+
+  @override
+  String get uncategorized => 'Uncategorized';
+
+  @override
+  String get addTitle => 'Add Inventory Item';
+
+  @override
+  String get editTitle => 'Edit Item';
+
+  @override
+  String get itemDetailsTitle => 'Item Details';
+
+  @override
+  String get itemNameLabel => 'Item name';
+
+  @override
+  String get itemNameHint => 'e.g., Greek Yogurt';
+
+  @override
+  String get itemNameRequired => 'Item name is required.';
+
+  @override
+  String get itemNameEmpty => 'Item name cannot be empty.';
+
+  @override
+  String get categoryFieldLabel => 'Category';
+
+  @override
+  String get manageAction => 'Manage';
+
+  @override
+  String get quantityLabel => 'Quantity';
+
+  @override
+  String get unitLabel => 'Unit';
+
+  @override
+  String get thresholdLabel => 'Low-stock threshold';
+
+  @override
+  String thresholdHelper(String qty, String unit) {
+    return 'At or below $qty $unit, item moves to Low Stock & Shopping List.';
+  }
+
+  @override
+  String get priorityFieldLabel => 'Priority';
+
+  @override
+  String get priorityUrgentLabel => 'Urgent';
+
+  @override
+  String get priorityEssentialLabel => 'Essential';
+
+  @override
+  String get priorityOptionalLabel => 'Optional';
+
+  @override
+  String get saveItem => 'Save Item';
+
+  @override
+  String itemSavedTo(String name, String category) {
+    return '$name saved to $category.';
+  }
+
+  @override
+  String itemSaved(String name) {
+    return '$name saved.';
+  }
+
+  @override
+  String get savedOffline => 'Saved locally. Will sync when back online.';
+
+  @override
+  String get saveItemFailed => 'Couldn’t save item right now. Try again.';
+
+  @override
+  String get saveChangesFailed => 'Couldn’t save changes. Try again.';
+
+  @override
+  String get changesSaved => 'Changes saved.';
+
+  @override
+  String get currentQtyLabel => 'Current quantity';
+
+  @override
+  String get decreaseQty => 'Decrease quantity';
+
+  @override
+  String get increaseQty => 'Increase quantity';
+
+  @override
+  String get shoppingNoticeA =>
+      'Included on the Shopping List automatically while status is ';
+
+  @override
+  String get shoppingNoticeB => ' or ';
+
+  @override
+  String get lastPurchaseLabel => 'Last purchase · Price history';
+
+  @override
+  String get deleteItemAction => 'Delete Item';
+
+  @override
+  String deleteItemBody(String space) {
+    return 'Removes this item from $space’s inventory. Past purchase records remain in History.';
+  }
+
+  @override
+  String get deleteAction => 'Delete';
+
+  @override
+  String get itemNotFoundTitle => 'Item not found';
+
+  @override
+  String get itemNotFoundBody =>
+      'This item may have been deleted, or it no longer belongs to this Space.';
+
+  @override
+  String get goBackInventory => 'Back to Inventory';
+
+  @override
+  String get newAction => 'New';
+
+  @override
+  String get categoriesTitle => 'Categories';
+
+  @override
+  String catItemsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items',
+      one: '1 item',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String editCategoryTooltip(String name) {
+    return 'Edit $name';
+  }
+
+  @override
+  String deleteCategoryTooltip(String name) {
+    return 'Delete $name';
+  }
+
+  @override
+  String get addEditCategory => 'Add or Edit Category';
+
+  @override
+  String get categoryNameLabel => 'Category name';
+
+  @override
+  String get iconColorLabel => 'Icon & color';
+
+  @override
+  String get categoryNameRequired => 'Category name is required.';
+
+  @override
+  String catDeleteUsedBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count items currently use this category. Move or edit those items first, or confirm if you want to remove the category label.',
+      one:
+          '1 item currently uses this category. Move or edit that item first, or confirm if you want to remove the category label.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get catDeleteEmptyBody =>
+      'No items use this category. Deleting it will remove it from your Space.';
+
+  @override
+  String get deleteCategoryAction => 'Delete Category';
+
+  @override
+  String get offlineQueuedSnackbar => 'Offline — will sync when back online';
+
+  @override
+  String get save => 'Save';
 }

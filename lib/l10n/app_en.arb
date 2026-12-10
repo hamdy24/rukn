@@ -513,5 +513,172 @@
   "removeMemberBody": "They lose access to this Space’s inventory, shopping list, and ledger. You can invite them again later.",
   "removeMemberAction": "Remove",
   "noInviteCodeTitle": "No invite code",
-  "noInviteCodeBody": "This Space has no invite code to share right now."
+  "noInviteCodeBody": "This Space has no invite code to share right now.",
+  "invTitle": "Inventory",
+  "invSubtitle": "{space} · {count,plural, =1{1 item} other{{count} items}}",
+  "@invSubtitle": {
+    "description": "Inventory header subtitle: space name + total item count",
+    "placeholders": {
+      "space": { "type": "String" },
+      "count": { "type": "int" }
+    }
+  },
+  "invAdd": "Add",
+  "invCategories": "Categories",
+  "invSearchHint": "Search items...",
+  "invSortStatus": "Status",
+  "invAllChip": "All ({count})",
+  "@invAllChip": {
+    "description": "First category filter chip on Inventory",
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "invQueuedSync": "{count,plural, =1{1 change queued for sync} other{{count} changes queued for sync}}",
+  "@invQueuedSync": {
+    "description": "Pending-sync banner on Inventory (offline queue depth)",
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "offlineOk": "Offline OK",
+  "statusInStock": "In Stock",
+  "statusLowStock": "Low Stock",
+  "statusOutOfStock": "Out of Stock",
+  "onShoppingList": "On Shopping List",
+  "notOnShopping": "Not on Shopping",
+  "invQtyPart": "Qty: {qty} {unit}",
+  "@invQtyPart": {
+    "description": "Item row subtitle segment when a unit is set",
+    "placeholders": {
+      "qty": { "type": "String" },
+      "unit": { "type": "String" }
+    }
+  },
+  "invQtyPartBare": "Qty: {qty}",
+  "@invQtyPartBare": {
+    "description": "Item row subtitle segment without a unit",
+    "placeholders": {
+      "qty": { "type": "String" }
+    }
+  },
+  "invEmptyTitle": "Your inventory is empty",
+  "invEmptyBody": "Add household items to start tracking stock and building your shopping list automatically.",
+  "invNoSearchTitle": "No matching items",
+  "invNoSearchBody": "Try another item name or clear your search filter.",
+  "invNoCatTitle": "No items in {name}",
+  "@invNoCatTitle": {
+    "description": "Empty state when the selected category has no items",
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "invNoCatBody": "Items assigned to {name} will appear here.",
+  "@invNoCatBody": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "addFirstItem": "Add First Item",
+  "hintInvToggle": "Tap the status pill to cycle Out → Low → In — anything not In lands on the Shopping List. Tap a row to open item details.",
+  "uncategorized": "Uncategorized",
+  "addTitle": "Add Inventory Item",
+  "editTitle": "Edit Item",
+  "itemDetailsTitle": "Item Details",
+  "itemNameLabel": "Item name",
+  "itemNameHint": "e.g., Greek Yogurt",
+  "itemNameRequired": "Item name is required.",
+  "itemNameEmpty": "Item name cannot be empty.",
+  "categoryFieldLabel": "Category",
+  "manageAction": "Manage",
+  "quantityLabel": "Quantity",
+  "unitLabel": "Unit",
+  "thresholdLabel": "Low-stock threshold",
+  "thresholdHelper": "At or below {qty} {unit}, item moves to Low Stock & Shopping List.",
+  "@thresholdHelper": {
+    "description": "Helper under the threshold field (echoes the entered qty/unit)",
+    "placeholders": {
+      "qty": { "type": "String" },
+      "unit": { "type": "String" }
+    }
+  },
+  "priorityFieldLabel": "Priority",
+  "priorityUrgentLabel": "Urgent",
+  "priorityEssentialLabel": "Essential",
+  "priorityOptionalLabel": "Optional",
+  "saveItem": "Save Item",
+  "itemSavedTo": "{name} saved to {category}.",
+  "@itemSavedTo": {
+    "description": "Add-item success banner when a category was picked",
+    "placeholders": {
+      "name": { "type": "String" },
+      "category": { "type": "String" }
+    }
+  },
+  "itemSaved": "{name} saved.",
+  "@itemSaved": {
+    "description": "Add-item success banner without a category",
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "savedOffline": "Saved locally. Will sync when back online.",
+  "saveItemFailed": "Couldn’t save item right now. Try again.",
+  "saveChangesFailed": "Couldn’t save changes. Try again.",
+  "changesSaved": "Changes saved.",
+  "editAction": "Edit",
+  "currentQtyLabel": "Current quantity",
+  "decreaseQty": "Decrease quantity",
+  "increaseQty": "Increase quantity",
+  "shoppingNoticeA": "Included on the Shopping List automatically while status is ",
+  "shoppingNoticeB": " or ",
+  "lastPurchaseLabel": "Last purchase · Price history",
+  "deleteItemAction": "Delete Item",
+  "deleteItemBody": "Removes this item from {space}’s inventory. Past purchase records remain in History.",
+  "@deleteItemBody": {
+    "description": "In-page delete confirmation body on Item Details",
+    "placeholders": {
+      "space": { "type": "String" }
+    }
+  },
+  "deleteAction": "Delete",
+  "itemNotFoundTitle": "Item not found",
+  "itemNotFoundBody": "This item may have been deleted, or it no longer belongs to this Space.",
+  "goBackInventory": "Back to Inventory",
+  "newAction": "New",
+  "categoriesTitle": "Categories",
+  "catItemsCount": "{count,plural, =1{1 item} other{{count} items}}",
+  "@catItemsCount": {
+    "description": "Category card item count",
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "editCategoryTooltip": "Edit {name}",
+  "@editCategoryTooltip": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "deleteCategoryTooltip": "Delete {name}",
+  "@deleteCategoryTooltip": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "addEditCategory": "Add or Edit Category",
+  "categoryNameLabel": "Category name",
+  "iconColorLabel": "Icon & color",
+  "categoryNameRequired": "Category name is required.",
+  "catDeleteUsedBody": "{count,plural, =1{1 item currently uses this category. Move or edit that item first, or confirm if you want to remove the category label.} other{{count} items currently use this category. Move or edit those items first, or confirm if you want to remove the category label.}}",
+  "@catDeleteUsedBody": {
+    "description": "Delete confirmation body when items still use the category",
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "catDeleteEmptyBody": "No items use this category. Deleting it will remove it from your Space.",
+  "deleteCategoryAction": "Delete Category",
+  "offlineQueuedSnackbar": "Offline — will sync when back online",
+  "save": "Save"
 }

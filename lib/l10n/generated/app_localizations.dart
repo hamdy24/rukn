@@ -1873,6 +1873,456 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This Space has no invite code to share right now.'**
   String get noInviteCodeBody;
+
+  /// No description provided for @invTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Inventory'**
+  String get invTitle;
+
+  /// Inventory header subtitle: space name + total item count
+  ///
+  /// In en, this message translates to:
+  /// **'{space} · {count,plural, =1{1 item} other{{count} items}}'**
+  String invSubtitle(String space, int count);
+
+  /// No description provided for @invAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get invAdd;
+
+  /// No description provided for @invCategories.
+  ///
+  /// In en, this message translates to:
+  /// **'Categories'**
+  String get invCategories;
+
+  /// No description provided for @invSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search items...'**
+  String get invSearchHint;
+
+  /// No description provided for @invSortStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get invSortStatus;
+
+  /// First category filter chip on Inventory
+  ///
+  /// In en, this message translates to:
+  /// **'All ({count})'**
+  String invAllChip(int count);
+
+  /// Pending-sync banner on Inventory (offline queue depth)
+  ///
+  /// In en, this message translates to:
+  /// **'{count,plural, =1{1 change queued for sync} other{{count} changes queued for sync}}'**
+  String invQueuedSync(int count);
+
+  /// No description provided for @offlineOk.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline OK'**
+  String get offlineOk;
+
+  /// No description provided for @statusInStock.
+  ///
+  /// In en, this message translates to:
+  /// **'In Stock'**
+  String get statusInStock;
+
+  /// No description provided for @statusLowStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Low Stock'**
+  String get statusLowStock;
+
+  /// No description provided for @statusOutOfStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Out of Stock'**
+  String get statusOutOfStock;
+
+  /// No description provided for @onShoppingList.
+  ///
+  /// In en, this message translates to:
+  /// **'On Shopping List'**
+  String get onShoppingList;
+
+  /// No description provided for @notOnShopping.
+  ///
+  /// In en, this message translates to:
+  /// **'Not on Shopping'**
+  String get notOnShopping;
+
+  /// Item row subtitle segment when a unit is set
+  ///
+  /// In en, this message translates to:
+  /// **'Qty: {qty} {unit}'**
+  String invQtyPart(String qty, String unit);
+
+  /// Item row subtitle segment without a unit
+  ///
+  /// In en, this message translates to:
+  /// **'Qty: {qty}'**
+  String invQtyPartBare(String qty);
+
+  /// No description provided for @invEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your inventory is empty'**
+  String get invEmptyTitle;
+
+  /// No description provided for @invEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Add household items to start tracking stock and building your shopping list automatically.'**
+  String get invEmptyBody;
+
+  /// No description provided for @invNoSearchTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching items'**
+  String get invNoSearchTitle;
+
+  /// No description provided for @invNoSearchBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Try another item name or clear your search filter.'**
+  String get invNoSearchBody;
+
+  /// Empty state when the selected category has no items
+  ///
+  /// In en, this message translates to:
+  /// **'No items in {name}'**
+  String invNoCatTitle(String name);
+
+  /// No description provided for @invNoCatBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Items assigned to {name} will appear here.'**
+  String invNoCatBody(String name);
+
+  /// No description provided for @addFirstItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Add First Item'**
+  String get addFirstItem;
+
+  /// No description provided for @hintInvToggle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the status pill to cycle Out → Low → In — anything not In lands on the Shopping List. Tap a row to open item details.'**
+  String get hintInvToggle;
+
+  /// No description provided for @uncategorized.
+  ///
+  /// In en, this message translates to:
+  /// **'Uncategorized'**
+  String get uncategorized;
+
+  /// No description provided for @addTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Inventory Item'**
+  String get addTitle;
+
+  /// No description provided for @editTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Item'**
+  String get editTitle;
+
+  /// No description provided for @itemDetailsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Item Details'**
+  String get itemDetailsTitle;
+
+  /// No description provided for @itemNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Item name'**
+  String get itemNameLabel;
+
+  /// No description provided for @itemNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g., Greek Yogurt'**
+  String get itemNameHint;
+
+  /// No description provided for @itemNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Item name is required.'**
+  String get itemNameRequired;
+
+  /// No description provided for @itemNameEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Item name cannot be empty.'**
+  String get itemNameEmpty;
+
+  /// No description provided for @categoryFieldLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get categoryFieldLabel;
+
+  /// No description provided for @manageAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage'**
+  String get manageAction;
+
+  /// No description provided for @quantityLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity'**
+  String get quantityLabel;
+
+  /// No description provided for @unitLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Unit'**
+  String get unitLabel;
+
+  /// No description provided for @thresholdLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Low-stock threshold'**
+  String get thresholdLabel;
+
+  /// Helper under the threshold field (echoes the entered qty/unit)
+  ///
+  /// In en, this message translates to:
+  /// **'At or below {qty} {unit}, item moves to Low Stock & Shopping List.'**
+  String thresholdHelper(String qty, String unit);
+
+  /// No description provided for @priorityFieldLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Priority'**
+  String get priorityFieldLabel;
+
+  /// No description provided for @priorityUrgentLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Urgent'**
+  String get priorityUrgentLabel;
+
+  /// No description provided for @priorityEssentialLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Essential'**
+  String get priorityEssentialLabel;
+
+  /// No description provided for @priorityOptionalLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional'**
+  String get priorityOptionalLabel;
+
+  /// No description provided for @saveItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Save Item'**
+  String get saveItem;
+
+  /// Add-item success banner when a category was picked
+  ///
+  /// In en, this message translates to:
+  /// **'{name} saved to {category}.'**
+  String itemSavedTo(String name, String category);
+
+  /// Add-item success banner without a category
+  ///
+  /// In en, this message translates to:
+  /// **'{name} saved.'**
+  String itemSaved(String name);
+
+  /// No description provided for @savedOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved locally. Will sync when back online.'**
+  String get savedOffline;
+
+  /// No description provided for @saveItemFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t save item right now. Try again.'**
+  String get saveItemFailed;
+
+  /// No description provided for @saveChangesFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t save changes. Try again.'**
+  String get saveChangesFailed;
+
+  /// No description provided for @changesSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes saved.'**
+  String get changesSaved;
+
+  /// No description provided for @currentQtyLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Current quantity'**
+  String get currentQtyLabel;
+
+  /// No description provided for @decreaseQty.
+  ///
+  /// In en, this message translates to:
+  /// **'Decrease quantity'**
+  String get decreaseQty;
+
+  /// No description provided for @increaseQty.
+  ///
+  /// In en, this message translates to:
+  /// **'Increase quantity'**
+  String get increaseQty;
+
+  /// No description provided for @shoppingNoticeA.
+  ///
+  /// In en, this message translates to:
+  /// **'Included on the Shopping List automatically while status is '**
+  String get shoppingNoticeA;
+
+  /// No description provided for @shoppingNoticeB.
+  ///
+  /// In en, this message translates to:
+  /// **' or '**
+  String get shoppingNoticeB;
+
+  /// No description provided for @lastPurchaseLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Last purchase · Price history'**
+  String get lastPurchaseLabel;
+
+  /// No description provided for @deleteItemAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Item'**
+  String get deleteItemAction;
+
+  /// In-page delete confirmation body on Item Details
+  ///
+  /// In en, this message translates to:
+  /// **'Removes this item from {space}’s inventory. Past purchase records remain in History.'**
+  String deleteItemBody(String space);
+
+  /// No description provided for @deleteAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get deleteAction;
+
+  /// No description provided for @itemNotFoundTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Item not found'**
+  String get itemNotFoundTitle;
+
+  /// No description provided for @itemNotFoundBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This item may have been deleted, or it no longer belongs to this Space.'**
+  String get itemNotFoundBody;
+
+  /// No description provided for @goBackInventory.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to Inventory'**
+  String get goBackInventory;
+
+  /// No description provided for @newAction.
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get newAction;
+
+  /// No description provided for @categoriesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Categories'**
+  String get categoriesTitle;
+
+  /// Category card item count
+  ///
+  /// In en, this message translates to:
+  /// **'{count,plural, =1{1 item} other{{count} items}}'**
+  String catItemsCount(int count);
+
+  /// No description provided for @editCategoryTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit {name}'**
+  String editCategoryTooltip(String name);
+
+  /// No description provided for @deleteCategoryTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {name}'**
+  String deleteCategoryTooltip(String name);
+
+  /// No description provided for @addEditCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Add or Edit Category'**
+  String get addEditCategory;
+
+  /// No description provided for @categoryNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Category name'**
+  String get categoryNameLabel;
+
+  /// No description provided for @iconColorLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Icon & color'**
+  String get iconColorLabel;
+
+  /// No description provided for @categoryNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Category name is required.'**
+  String get categoryNameRequired;
+
+  /// Delete confirmation body when items still use the category
+  ///
+  /// In en, this message translates to:
+  /// **'{count,plural, =1{1 item currently uses this category. Move or edit that item first, or confirm if you want to remove the category label.} other{{count} items currently use this category. Move or edit those items first, or confirm if you want to remove the category label.}}'**
+  String catDeleteUsedBody(int count);
+
+  /// No description provided for @catDeleteEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'No items use this category. Deleting it will remove it from your Space.'**
+  String get catDeleteEmptyBody;
+
+  /// No description provided for @deleteCategoryAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Category'**
+  String get deleteCategoryAction;
+
+  /// No description provided for @offlineQueuedSnackbar.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline — will sync when back online'**
+  String get offlineQueuedSnackbar;
+
+  /// No description provided for @save.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get save;
 }
 
 class _AppLocalizationsDelegate

@@ -322,5 +322,172 @@
   "removeMemberBody": "سيفقد الوصول إلى مخزون وقائمة التسوق وسجل هذه المساحة. يمكنك دعوته مجدداً لاحقاً.",
   "removeMemberAction": "إزالة",
   "noInviteCodeTitle": "لا يوجد رمز دعوة",
-  "noInviteCodeBody": "لا يتوفر رمز دعوة لهذه المساحة للمشاركة الآن."
+  "noInviteCodeBody": "لا يتوفر رمز دعوة لهذه المساحة للمشاركة الآن.",
+  "invTitle": "المخزون",
+  "invSubtitle": "{space} · {count,plural, one{{count} صنف} two{{count} صنفان} few{{count} أصناف} many{{count} صنفاً} other{{count} صنف}}",
+  "@invSubtitle": {
+    "description": "Inventory header subtitle: space name + total item count",
+    "placeholders": {
+      "space": { "type": "String" },
+      "count": { "type": "int" }
+    }
+  },
+  "invAdd": "إضافة",
+  "invCategories": "التصنيفات",
+  "invSearchHint": "ابحث عن صنف...",
+  "invSortStatus": "الحالة",
+  "invAllChip": "الكل ({count})",
+  "@invAllChip": {
+    "description": "First category filter chip on Inventory",
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "invQueuedSync": "{count,plural, one{{count} تغيير في انتظار المزامنة} two{تغييران في انتظار المزامنة} few{{count} تغييرات في انتظار المزامنة} many{{count} تغييراً في انتظار المزامنة} other{{count} تغييراً في انتظار المزامنة}}",
+  "@invQueuedSync": {
+    "description": "Pending-sync banner on Inventory (offline queue depth)",
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "offlineOk": "يعمل دون اتصال",
+  "statusInStock": "متوفر",
+  "statusLowStock": "منخفض",
+  "statusOutOfStock": "نفد",
+  "onShoppingList": "مضاف للتسوق",
+  "notOnShopping": "غير مضاف للتسوق",
+  "invQtyPart": "{qty} {unit}",
+  "@invQtyPart": {
+    "description": "Item row subtitle segment when a unit is set (AR design drops the Qty label)",
+    "placeholders": {
+      "qty": { "type": "String" },
+      "unit": { "type": "String" }
+    }
+  },
+  "invQtyPartBare": "{qty}",
+  "@invQtyPartBare": {
+    "description": "Item row subtitle segment without a unit",
+    "placeholders": {
+      "qty": { "type": "String" }
+    }
+  },
+  "invEmptyTitle": "مخزونك فارغ",
+  "invEmptyBody": "أضف أصناف المنزل لتبدأ تتبع المخزون وبناء قائمة التسوق تلقائياً.",
+  "invNoSearchTitle": "لا توجد أصناف مطابقة",
+  "invNoSearchBody": "جرّب اسم صنف آخر أو امسح بحثك.",
+  "invNoCatTitle": "لا توجد أصناف في {name}",
+  "@invNoCatTitle": {
+    "description": "Empty state when the selected category has no items",
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "invNoCatBody": "الأصناف المخصصة لـ{name} ستظهر هنا.",
+  "@invNoCatBody": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "addFirstItem": "أضف أول صنف",
+  "hintInvToggle": "اضغط زر الحالة للتبديل بين نفد وقليل ومتوفر — أي صنف غير متوفر يظهر في قائمة التسوق. اضغط الصف لعرض تفاصيل الصنف.",
+  "uncategorized": "بلا تصنيف",
+  "addTitle": "إضافة أو تعديل صنف",
+  "editTitle": "إضافة أو تعديل صنف",
+  "itemDetailsTitle": "تفاصيل الصنف والتصنيفات",
+  "itemNameLabel": "اسم الصنف",
+  "itemNameHint": "مثال: زبادي يوناني",
+  "itemNameRequired": "اسم الصنف مطلوب.",
+  "itemNameEmpty": "لا يمكن أن يكون اسم الصنف فارغاً.",
+  "categoryFieldLabel": "التصنيف",
+  "manageAction": "إدارة",
+  "quantityLabel": "الكمية",
+  "unitLabel": "الوحدة",
+  "thresholdLabel": "عتبة انخفاض المخزون",
+  "thresholdHelper": "عند {qty} {unit} أو أقل، ينتقل الصنف إلى مخزون منخفض وقائمة التسوق.",
+  "@thresholdHelper": {
+    "description": "Helper under the threshold field (echoes the entered qty/unit)",
+    "placeholders": {
+      "qty": { "type": "String" },
+      "unit": { "type": "String" }
+    }
+  },
+  "priorityFieldLabel": "الأولوية",
+  "priorityUrgentLabel": "عاجل",
+  "priorityEssentialLabel": "أساسي",
+  "priorityOptionalLabel": "اختياري",
+  "saveItem": "حفظ الصنف",
+  "itemSavedTo": "تم حفظ {name} في {category}.",
+  "@itemSavedTo": {
+    "description": "Add-item success banner when a category was picked",
+    "placeholders": {
+      "name": { "type": "String" },
+      "category": { "type": "String" }
+    }
+  },
+  "itemSaved": "تم حفظ {name}.",
+  "@itemSaved": {
+    "description": "Add-item success banner without a category",
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "savedOffline": "تم الحفظ محلياً. ستتم المزامنة عند عودة الاتصال.",
+  "saveItemFailed": "تعذّر حفظ الصنف الآن. حاول مجدداً.",
+  "saveChangesFailed": "تعذّر حفظ التغييرات. حاول مجدداً.",
+  "changesSaved": "تم حفظ التغييرات.",
+  "editAction": "تعديل",
+  "currentQtyLabel": "الكمية الحالية",
+  "decreaseQty": "إنقاص الكمية",
+  "increaseQty": "زيادة الكمية",
+  "shoppingNoticeA": "يُضاف تلقائياً إلى قائمة التسوق عندما تكون الحالة ",
+  "shoppingNoticeB": " أو ",
+  "lastPurchaseLabel": "آخر شراء",
+  "deleteItemAction": "حذف الصنف",
+  "deleteItemBody": "يزيل هذا الصنف من مخزون {space}. سجلات الشراء السابقة تبقى في السجل.",
+  "@deleteItemBody": {
+    "description": "In-page delete confirmation body on Item Details",
+    "placeholders": {
+      "space": { "type": "String" }
+    }
+  },
+  "deleteAction": "حذف",
+  "itemNotFoundTitle": "الصنف غير موجود",
+  "itemNotFoundBody": "ربما تم حذف هذا الصنف أو لم يعد تابعاً لهذه المساحة.",
+  "goBackInventory": "رجوع إلى المخزون",
+  "newAction": "جديد",
+  "categoriesTitle": "إدارة التصنيفات",
+  "catItemsCount": "{count,plural, one{{count} صنف} two{{count} صنفان} few{{count} أصناف} many{{count} صنفاً} other{{count} صنف}}",
+  "@catItemsCount": {
+    "description": "Category card item count",
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "editCategoryTooltip": "تعديل {name}",
+  "@editCategoryTooltip": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "deleteCategoryTooltip": "حذف {name}",
+  "@deleteCategoryTooltip": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "addEditCategory": "إضافة أو تعديل تصنيف",
+  "categoryNameLabel": "اسم التصنيف",
+  "iconColorLabel": "الأيقونة واللون",
+  "categoryNameRequired": "اسم التصنيف مطلوب.",
+  "catDeleteUsedBody": "{count,plural, one{{count} صنف يستخدم هذا التصنيف حالياً. انقل أو عدّل ذلك الصنف أولاً، أو أكّد إن أردت إزالة تصنيفه.} few{{count} أصناف تستخدم هذا التصنيف حالياً. انقل أو عدّل تلك الأصناف أولاً، أو أكّد إن أردت إزالة تصنيفه.} other{{count} صنفاً يستخدم هذا التصنيف حالياً. انقل أو عدّل تلك الأصناف أولاً، أو أكّد إن أردت إزالة تصنيفه.}}",
+  "@catDeleteUsedBody": {
+    "description": "Delete confirmation body when items still use the category",
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "catDeleteEmptyBody": "لا توجد أصناف تستخدم هذا التصنيف. حذفه سيزيله من مساحتك.",
+  "deleteCategoryAction": "حذف التصنيف",
+  "offlineQueuedSnackbar": "بدون اتصال — ستتم المزامنة عند عودة الاتصال",
+  "save": "حفظ"
 }

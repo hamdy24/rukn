@@ -18,31 +18,29 @@ final inventoryRepositoryProvider = Provider<InventoryRepository>((ref) {
 
 /// Realtime item list for the active space (FR-INV-02) with offline
 /// fallback (NFR-01): cached snapshot first, live updates after.
-final itemsProvider =
-    StreamProvider.autoDispose.family<List<InventoryItem>, String>(
-  (ref, spaceId) async* {
-    if (spaceId.isEmpty) {
-      yield const [];
-      return;
-    }
-
-    final offline = ref.read(offlineQueueProvider);
-    final cached = await offline.loadSnapshot(spaceId);
-    if (cached != null) yield cached;
-
-    if (!AppConfig.hasSupabaseConfig) return;
-
-    try {
-      await for (final items
-          in ref.watch(inventoryRepositoryProvider).watchItems(spaceId)) {
-        await offline.saveSnapshot(spaceId, items);
-        yield items;
-        // Live stream flowing = we are online → drain any queued mutations.
-        unawaited(replayWithSupabase());
+final itemsProvider = StreamProvider.autoDispose
+    .family<List<InventoryItem>, String>((ref, spaceId) async* {
+      if (spaceId.isEmpty) {
+        yield const [];
+        return;
       }
-    } catch (e) {
-      // Network failure while live-streaming: keep whatever the cache gave.
-      if (cached == null) rethrow;
-    }
-  },
-);
+
+      final offline = ref.read(offlineQueueProvider);
+      final cached = await offline.loadSnapshot(spaceId);
+      if (cached != null) yield cached;
+
+      if (!AppConfig.hasSupabaseConfig) return;
+
+      try {
+        await for (final items
+            in ref.watch(inventoryRepositoryProvider).watchItems(spaceId)) {
+          await offline.saveSnapshot(spaceId, items);
+          yield items;
+          // Live stream flowing = we are online → drain any queued mutations.
+          unawaited(replayWithSupabase());
+        }
+      } catch (e) {
+        // Network failure while live-streaming: keep whatever the cache gave.
+        if (cached == null) rethrow;
+      }
+    });
