@@ -98,6 +98,7 @@ final offlineQueueProvider = Provider<OfflineQueue>((ref) => OfflineQueue());
 /// contract) — the one place the op tags are spelled.
 const kOpCheckout = 'checkout';
 const kOpToggle = 'toggle';
+const kOpCreateItem = 'create_item';
 
 /// Failure markers of a transport-level error, lowercased — the one
 /// place the sniffing strings live (the queue, checkout/toggle screens
