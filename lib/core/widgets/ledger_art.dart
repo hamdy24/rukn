@@ -645,3 +645,39 @@ class RuknBrandDisc extends StatelessWidget {
     );
   }
 }
+
+/// "Rukn ركن" wordmark (design `title-md`): the Latin lead in the display
+/// face + the Arabic mark in primary (on-surface when the UI itself is
+/// Arabic). Shared by the walkthrough and B2 auth headers.
+class RuknWordmark extends StatelessWidget {
+  const RuknWordmark({super.key, this.style});
+
+  /// Defaults to `title-md` in the locale's display face.
+  final TextStyle? style;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final isAr = Localizations.localeOf(context).languageCode == 'ar';
+    return Text.rich(
+      TextSpan(
+        style:
+            style ??
+            theme.textTheme.titleMedium?.copyWith(
+              fontFamily: AppTheme.displayOf(context),
+            ),
+        children: [
+          if (!isAr) const TextSpan(text: 'Rukn '),
+          TextSpan(
+            text: 'ركن',
+            style: TextStyle(
+              fontFamily: AppTheme.arabic,
+              color: isAr ? scheme.onSurface : scheme.primary,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

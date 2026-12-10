@@ -19,6 +19,7 @@ class PillButton extends StatelessWidget {
     required this.onPressed,
     this.variant = PillButtonVariant.primary,
     this.icon,
+    this.busy = false,
   });
 
   final String label;
@@ -28,38 +29,64 @@ class PillButton extends StatelessWidget {
   /// Optional leading icon (`button-with-icon`, 18px, gap-1.5).
   final IconData? icon;
 
+  /// Busy state (B2 auth submit): 18px spinner + [label] ("Signing in…"),
+  /// pressed-down at 75% opacity instead of the flat disabled look —
+  /// [onPressed] is ignored while busy.
+  final bool busy;
+
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    final (Color background, Color foreground, double elevation,
-        EdgeInsetsGeometry padding) = switch (variant) {
+    final (
+      Color background,
+      Color foreground,
+      double elevation,
+      EdgeInsetsGeometry padding,
+    ) = switch (variant) {
       PillButtonVariant.primary => (
-          scheme.primary,
-          scheme.onPrimary,
-          1,
-          const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-        ),
+        scheme.primary,
+        scheme.onPrimary,
+        1,
+        const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+      ),
       PillButtonVariant.secondary => (
-          scheme.primaryContainer,
-          scheme.onPrimaryContainer,
-          0,
-          const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-        ),
+        scheme.primaryContainer,
+        scheme.onPrimaryContainer,
+        0,
+        const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+      ),
       PillButtonVariant.tertiary => (
-          scheme.surfaceContainer,
-          scheme.onSurface,
-          0,
-          const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-        ),
+        scheme.surfaceContainer,
+        scheme.onSurface,
+        0,
+        const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+      ),
       PillButtonVariant.destructive => (
-          scheme.error,
-          scheme.onError,
-          0,
-          const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-        ),
+        scheme.error,
+        scheme.onError,
+        0,
+        const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+      ),
     };
 
-    final Widget child = icon == null
+    final Widget child = busy
+        ? Row(
+            mainAxisSize: MainAxisSize.min,
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              SizedBox(
+                width: 18,
+                height: 18,
+                child: CircularProgressIndicator(
+                  strokeWidth: 2,
+                  color: foreground,
+                ),
+              ),
+              const SizedBox(width: 6), // gap-1.5
+              Text(label),
+            ],
+          )
+        : icon == null
         ? Text(label)
         : Row(
             mainAxisSize: MainAxisSize.min,
@@ -71,19 +98,23 @@ class PillButton extends StatelessWidget {
             ],
           );
 
+    final effectiveOnPressed = busy ? null : onPressed;
     final button = FilledButton(
-      onPressed: onPressed,
+      onPressed: effectiveOnPressed,
       style: FilledButton.styleFrom(
         backgroundColor: background,
         foregroundColor: foreground,
-        disabledBackgroundColor: scheme.surfaceContainerHigh,
-        disabledForegroundColor: scheme.onSurfaceVariant,
+        disabledBackgroundColor: busy
+            ? background
+            : scheme.surfaceContainerHigh,
+        disabledForegroundColor: busy ? foreground : scheme.onSurfaceVariant,
         elevation: elevation,
         padding: padding,
       ),
       child: child,
     );
-    return onPressed == null ? Opacity(opacity: 0.6, child: button) : button;
+    if (effectiveOnPressed != null) return button;
+    return Opacity(opacity: busy ? 0.75 : 0.6, child: button);
   }
 }
 
@@ -117,7 +148,9 @@ class PillIconButton extends StatelessWidget {
       ),
       child: Icon(icon, size: 20),
     );
-    final result = onPressed == null ? Opacity(opacity: 0.6, child: button) : button;
+    final result = onPressed == null
+        ? Opacity(opacity: 0.6, child: button)
+        : button;
     if (tooltip == null) return result;
     return Tooltip(message: tooltip!, child: result);
   }

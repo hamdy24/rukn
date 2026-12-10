@@ -115,6 +115,218 @@ class AppLocalizationsAr extends AppLocalizations {
   String get walkMockInvite => '+ دعوة عضو';
 
   @override
+  String get authBack => 'رجوع';
+
+  @override
+  String get showPassword => 'إظهار كلمة المرور';
+
+  @override
+  String get hidePassword => 'إخفاء كلمة المرور';
+
+  @override
+  String get authOr => 'أو';
+
+  @override
+  String get authComingSoon => 'قريباً';
+
+  @override
+  String get authGoogleSignIn => 'المتابعة عبر Google';
+
+  @override
+  String get authGoogleSignUp => 'المتابعة عبر Google';
+
+  @override
+  String get authErrTitle => 'حدث خطأ ما';
+
+  @override
+  String get authErrBody => 'حاول مرة أخرى بعد قليل.';
+
+  @override
+  String get authSignInHead => 'مرحباً بعودتك';
+
+  @override
+  String get authSignInSub => 'سجّل الدخول لفتح مساحة منزلك المشتركة.';
+
+  @override
+  String get authSignInAction => 'تسجيل الدخول';
+
+  @override
+  String get authSignInBusy => 'جاري الدخول…';
+
+  @override
+  String get authEmailLabel => 'البريد الإلكتروني';
+
+  @override
+  String get authEmailHint => 'omar@almansour.home';
+
+  @override
+  String get authPwLabel => 'كلمة المرور';
+
+  @override
+  String get authPwHint => '••••••••';
+
+  @override
+  String get authForgotLink => 'نسيت كلمة المرور؟';
+
+  @override
+  String get authErrEmailInvalid => 'أدخل بريداً إلكترونياً صحيحاً.';
+
+  @override
+  String get authErrEmailRequired => 'البريد الإلكتروني مطلوب.';
+
+  @override
+  String get authErrPwRequired => 'كلمة المرور مطلوبة.';
+
+  @override
+  String get authWrongCreds => 'البريد أو كلمة المرور غير صحيحة';
+
+  @override
+  String get authWrongCredsBody => 'تأكد من بياناتك أو أعد تعيين كلمة المرور.';
+
+  @override
+  String get authFailTitle => 'تعذّر تسجيل الدخول الآن';
+
+  @override
+  String get authFailBody =>
+      'انقطعت محاولة تسجيل الدخول. حاول مرة أخرى بعد قليل.';
+
+  @override
+  String get authOfflineTitle => 'لا يوجد اتصال بالإنترنت';
+
+  @override
+  String get authOfflineSignIn =>
+      'يتطلب تسجيل الدخول اتصالاً مرة واحدة، وبعدها يعمل ركن دون إنترنت.';
+
+  @override
+  String get authNewHere => 'مستخدم جديد؟';
+
+  @override
+  String get authCreateAccountLink => 'إنشاء حساب';
+
+  @override
+  String get authSignUpTitle => 'إنشاء حساب';
+
+  @override
+  String get authSignUpHead => 'انضم إلى منزلك';
+
+  @override
+  String get authSignUpSub =>
+      'أنشئ حسابك لبدء مساحة منزلية مشتركة أو الانضمام إليها.';
+
+  @override
+  String get authFullNameLabel => 'الاسم الكامل';
+
+  @override
+  String get authFullNameHint => 'ليلى المنصور';
+
+  @override
+  String get authRegEmailHint => 'layla@almansour.home';
+
+  @override
+  String get authRegPwHint => '٨ أحرف على الأقل';
+
+  @override
+  String get authPw2Label => 'تأكيد كلمة المرور';
+
+  @override
+  String get authPw2Hint => 'أعد إدخال كلمة المرور';
+
+  @override
+  String get authSignUpAction => 'إنشاء الحساب';
+
+  @override
+  String get authSignUpBusy => 'جاري إنشاء الحساب…';
+
+  @override
+  String get authErrEmailShort => 'أدخل بريداً إلكترونياً صحيحاً.';
+
+  @override
+  String get authErrWeakPw => 'استخدم ٨ أحرف على الأقل مع أرقام وحروف.';
+
+  @override
+  String get authErrMismatch => 'كلمتا المرور غير متطابقتين.';
+
+  @override
+  String get authCreatedTitle => 'تم إنشاء الحساب!';
+
+  @override
+  String get authCreatedBody =>
+      'الخطوة التالية: أكّد بريدك الإلكتروني لفتح مساحة منزلك.';
+
+  @override
+  String get authOpenConfirmation => 'فتح تأكيد البريد';
+
+  @override
+  String get authOfflineSignUpTitle => 'الشبكة غير متاحة';
+
+  @override
+  String get authOfflineSignUp => 'اتصل بالإنترنت لإنشاء حسابك.';
+
+  @override
+  String get authHasAccount => 'لديك حساب بالفعل؟';
+
+  @override
+  String get authSignInLink => 'تسجيل الدخول';
+
+  @override
+  String get authForgotTitle => 'استعادة كلمة المرور';
+
+  @override
+  String get authForgotHead => 'أعد تعيين كلمة المرور';
+
+  @override
+  String get authForgotSub =>
+      'أدخل البريد الإلكتروني المرتبط بحسابك وسنرسل رابط إعادة التعيين.';
+
+  @override
+  String get authSendReset => 'إرسال رابط الاستعادة';
+
+  @override
+  String get authSending => 'جارٍ الإرسال…';
+
+  @override
+  String get authResetSentTitle => 'تم إرسال رابط إعادة التعيين';
+
+  @override
+  String get authResetSentPrefix => 'أرسلنا رابط استعادة كلمة المرور إلى';
+
+  @override
+  String get authResendReset => 'إعادة إرسال البريد';
+
+  @override
+  String get authBackToSignIn => 'العودة لتسجيل الدخول';
+
+  @override
+  String get authResetResent => 'تمت إعادة إرسال البريد. تحقق من صندوق الوارد.';
+
+  @override
+  String get authOfflineForgot =>
+      'لا يوجد اتصال بالإنترنت. اتصل بالإنترنت لإرسال البريد.';
+
+  @override
+  String get authConfirmTitle => 'تأكيد البريد الإلكتروني';
+
+  @override
+  String get authConfirmHead => 'تحقق من بريدك الإلكتروني';
+
+  @override
+  String get authConfirmPrefix => 'أرسلنا رابط التفعيل إلى';
+
+  @override
+  String get authConfirmSuffix => ' لتفعيل حسابك.';
+
+  @override
+  String get authResendConfirm => 'إعادة إرسال البريد';
+
+  @override
+  String get authConfirmResent =>
+      'تمت إعادة إرسال البريد. تحقق من صندوق الوارد أو الرسائل غير المرغوب فيها.';
+
+  @override
+  String get authConfirmResendErr =>
+      'تعذّرت إعادة الإرسال الآن. تحقق من اتصالك وحاول مرة أخرى.';
+
+  @override
   String get stampIn => 'متوفر';
 
   @override

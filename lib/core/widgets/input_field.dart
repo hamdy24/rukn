@@ -31,6 +31,9 @@ class InputField extends StatelessWidget {
     this.mono = false,
     this.textAlign = TextAlign.start,
     this.textCapitalization = TextCapitalization.none,
+    this.labelTrailing,
+    this.suffixIcon,
+    this.autofillHints,
   });
 
   /// Persistent label above the field (never floats).
@@ -65,6 +68,17 @@ class InputField extends StatelessWidget {
   /// Caps/uppercases as typed (B3 join code field).
   final TextCapitalization textCapitalization;
 
+  /// Widget pinned to the end of the label row (B2 password label +
+  /// "Forgot password?" link).
+  final Widget? labelTrailing;
+
+  /// Widget inside the field's trailing edge (B2 password visibility
+  /// toggle); gets the 36×36 touch constraints.
+  final Widget? suffixIcon;
+
+  /// Autofill category hints (email/password on the auth screens).
+  final List<String>? autofillHints;
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -73,12 +87,27 @@ class InputField extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          label,
-          style: theme.textTheme.labelSmall?.copyWith(
-            color: hasError ? scheme.error : scheme.onSurfaceVariant,
+        if (labelTrailing == null)
+          Text(
+            label,
+            style: theme.textTheme.labelSmall?.copyWith(
+              color: hasError ? scheme.error : scheme.onSurfaceVariant,
+            ),
+          )
+        else
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  label,
+                  style: theme.textTheme.labelSmall?.copyWith(
+                    color: hasError ? scheme.error : scheme.onSurfaceVariant,
+                  ),
+                ),
+              ),
+              labelTrailing!,
+            ],
           ),
-        ),
         const SizedBox(height: 6), // gap-1.5
         TextFormField(
           controller: controller,
@@ -90,6 +119,7 @@ class InputField extends StatelessWidget {
           keyboardType: keyboardType,
           textInputAction: textInputAction,
           onChanged: onChanged,
+          autofillHints: autofillHints,
           maxLines: maxLines,
           textAlign: textAlign,
           textCapitalization: textCapitalization,
@@ -98,6 +128,10 @@ class InputField extends StatelessWidget {
             hintText: hint,
             errorText: errorText,
             errorMaxLines: 2,
+            suffixIcon: suffixIcon,
+            suffixIconConstraints: suffixIcon == null
+                ? null
+                : const BoxConstraints(minWidth: 36, minHeight: 36),
           ),
         ),
         if (!hasError && helper != null) ...[

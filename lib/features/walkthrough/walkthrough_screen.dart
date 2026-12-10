@@ -56,7 +56,6 @@ class _WalkthroughScreenState extends ConsumerState<WalkthroughScreen> {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final l10n = AppLocalizations.of(context);
-    final isAr = Localizations.localeOf(context).languageCode == 'ar';
     final titles = [
       l10n.walk1Title,
       l10n.walk2Title,
@@ -91,23 +90,7 @@ class _WalkthroughScreenState extends ConsumerState<WalkthroughScreen> {
                 children: [
                   const RuknBrandDisc(size: 36),
                   const SizedBox(width: AppTheme.gutterSm),
-                  Text.rich(
-                    TextSpan(
-                      style: theme.textTheme.titleMedium?.copyWith(
-                        fontFamily: AppTheme.displayOf(context),
-                      ),
-                      children: [
-                        if (!isAr) const TextSpan(text: 'Rukn '),
-                        TextSpan(
-                          text: 'ركن',
-                          style: TextStyle(
-                            fontFamily: AppTheme.arabic,
-                            color: isAr ? scheme.onSurface : scheme.primary,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
+                  const RuknWordmark(),
                   const Spacer(),
                   TextButton(
                     onPressed: _finish,
