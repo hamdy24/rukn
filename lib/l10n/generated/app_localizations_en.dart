@@ -115,6 +115,222 @@ class AppLocalizationsEn extends AppLocalizations {
   String get walkMockInvite => '+ Invite member';
 
   @override
+  String get authBack => 'Back';
+
+  @override
+  String get showPassword => 'Show password';
+
+  @override
+  String get hidePassword => 'Hide password';
+
+  @override
+  String get authOr => 'or';
+
+  @override
+  String get authComingSoon => 'Coming soon';
+
+  @override
+  String get authGoogleSignIn => 'Google Sign-In';
+
+  @override
+  String get authGoogleSignUp => 'Google Sign-Up';
+
+  @override
+  String get authErrTitle => 'Something went wrong';
+
+  @override
+  String get authErrBody => 'Please try again in a moment.';
+
+  @override
+  String get authSignInHead => 'Welcome back';
+
+  @override
+  String get authSignInSub => 'Sign in to open your shared household Space.';
+
+  @override
+  String get authSignInAction => 'Sign In';
+
+  @override
+  String get authSignInBusy => 'Signing in…';
+
+  @override
+  String get authEmailLabel => 'Email address';
+
+  @override
+  String get authEmailHint => 'omar@almansour.home';
+
+  @override
+  String get authPwLabel => 'Password';
+
+  @override
+  String get authPwHint => 'Enter your password';
+
+  @override
+  String get authForgotLink => 'Forgot password?';
+
+  @override
+  String get authErrEmailInvalid =>
+      'Enter a valid email address, like omar@almansour.home.';
+
+  @override
+  String get authErrEmailRequired => 'Email address is required.';
+
+  @override
+  String get authErrPwRequired => 'Password is required.';
+
+  @override
+  String get authWrongCreds => 'Email or password didn’t match';
+
+  @override
+  String get authWrongCredsBody =>
+      'Double-check your details or reset your password below.';
+
+  @override
+  String get authFailTitle => 'Couldn’t sign you in right now';
+
+  @override
+  String get authFailBody =>
+      'Something interrupted the sign-in request. Please try again in a moment.';
+
+  @override
+  String get authOfflineTitle => 'No internet connection';
+
+  @override
+  String get authOfflineSignIn =>
+      'Signing in needs a connection once. After that, Rukn works offline in the supermarket.';
+
+  @override
+  String get authNewHere => 'New to Rukn?';
+
+  @override
+  String get authCreateAccountLink => 'Create an account';
+
+  @override
+  String get authSignUpTitle => 'Create Account';
+
+  @override
+  String get authSignUpHead => 'Join your household';
+
+  @override
+  String get authSignUpSub =>
+      'Create your account to start or join a shared Space.';
+
+  @override
+  String get authFullNameLabel => 'Full name';
+
+  @override
+  String get authFullNameHint => 'Layla Al-Mansour';
+
+  @override
+  String get authRegEmailHint => 'layla@almansour.home';
+
+  @override
+  String get authRegPwHint => 'At least 8 characters';
+
+  @override
+  String get authPw2Label => 'Confirm password';
+
+  @override
+  String get authPw2Hint => 'Re-enter password';
+
+  @override
+  String get authSignUpAction => 'Create Account';
+
+  @override
+  String get authSignUpBusy => 'Creating account…';
+
+  @override
+  String get authErrEmailShort => 'Enter a valid email address.';
+
+  @override
+  String get authErrWeakPw =>
+      'Use at least 8 characters with a mix of letters and numbers.';
+
+  @override
+  String get authErrMismatch => 'Passwords do not match. Check both fields.';
+
+  @override
+  String get authCreatedTitle => 'Account created!';
+
+  @override
+  String get authCreatedBody =>
+      'Next: confirm your email to open your household Space.';
+
+  @override
+  String get authOpenConfirmation => 'Open confirmation';
+
+  @override
+  String get authOfflineSignUpTitle => 'Network unavailable';
+
+  @override
+  String get authOfflineSignUp =>
+      'Connect to the internet to create your account.';
+
+  @override
+  String get authHasAccount => 'Already have an account?';
+
+  @override
+  String get authSignInLink => 'Sign in';
+
+  @override
+  String get authForgotTitle => 'Password Recovery';
+
+  @override
+  String get authForgotHead => 'Reset your password';
+
+  @override
+  String get authForgotSub =>
+      'Enter the email linked to your Rukn account and we’ll send a reset link.';
+
+  @override
+  String get authSendReset => 'Send Reset Link';
+
+  @override
+  String get authSending => 'Sending…';
+
+  @override
+  String get authResetSentTitle => 'Reset email sent';
+
+  @override
+  String get authResetSentPrefix => 'We sent a password reset link to';
+
+  @override
+  String get authResendReset => 'Resend reset email';
+
+  @override
+  String get authBackToSignIn => 'Back to Sign In';
+
+  @override
+  String get authResetResent => 'Reset email resent. Please check your inbox.';
+
+  @override
+  String get authOfflineForgot =>
+      'No internet connection. Connect to send a reset email.';
+
+  @override
+  String get authConfirmTitle => 'Confirm Email';
+
+  @override
+  String get authConfirmHead => 'Check your inbox';
+
+  @override
+  String get authConfirmPrefix => 'We sent a confirmation link to';
+
+  @override
+  String get authConfirmSuffix => '. Open the link to activate your account.';
+
+  @override
+  String get authResendConfirm => 'Resend confirmation email';
+
+  @override
+  String get authConfirmResent =>
+      'Confirmation email resent. Check your inbox or spam folder.';
+
+  @override
+  String get authConfirmResendErr =>
+      'Couldn’t resend right now. Check your connection and try again.';
+
+  @override
   String get stampIn => 'IN';
 
   @override

@@ -296,6 +296,414 @@ abstract class AppLocalizations {
   /// **'+ Invite member'**
   String get walkMockInvite;
 
+  /// No description provided for @authBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get authBack;
+
+  /// No description provided for @showPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Show password'**
+  String get showPassword;
+
+  /// No description provided for @hidePassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide password'**
+  String get hidePassword;
+
+  /// No description provided for @authOr.
+  ///
+  /// In en, this message translates to:
+  /// **'or'**
+  String get authOr;
+
+  /// No description provided for @authComingSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming soon'**
+  String get authComingSoon;
+
+  /// No description provided for @authGoogleSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Google Sign-In'**
+  String get authGoogleSignIn;
+
+  /// No description provided for @authGoogleSignUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Google Sign-Up'**
+  String get authGoogleSignUp;
+
+  /// No description provided for @authErrTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong'**
+  String get authErrTitle;
+
+  /// No description provided for @authErrBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Please try again in a moment.'**
+  String get authErrBody;
+
+  /// No description provided for @authSignInHead.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome back'**
+  String get authSignInHead;
+
+  /// No description provided for @authSignInSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to open your shared household Space.'**
+  String get authSignInSub;
+
+  /// No description provided for @authSignInAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign In'**
+  String get authSignInAction;
+
+  /// No description provided for @authSignInBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'Signing in…'**
+  String get authSignInBusy;
+
+  /// No description provided for @authEmailLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Email address'**
+  String get authEmailLabel;
+
+  /// No description provided for @authEmailHint.
+  ///
+  /// In en, this message translates to:
+  /// **'omar@almansour.home'**
+  String get authEmailHint;
+
+  /// No description provided for @authPwLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get authPwLabel;
+
+  /// No description provided for @authPwHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your password'**
+  String get authPwHint;
+
+  /// No description provided for @authForgotLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot password?'**
+  String get authForgotLink;
+
+  /// No description provided for @authErrEmailInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid email address, like omar@almansour.home.'**
+  String get authErrEmailInvalid;
+
+  /// No description provided for @authErrEmailRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Email address is required.'**
+  String get authErrEmailRequired;
+
+  /// No description provided for @authErrPwRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Password is required.'**
+  String get authErrPwRequired;
+
+  /// No description provided for @authWrongCreds.
+  ///
+  /// In en, this message translates to:
+  /// **'Email or password didn’t match'**
+  String get authWrongCreds;
+
+  /// No description provided for @authWrongCredsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Double-check your details or reset your password below.'**
+  String get authWrongCredsBody;
+
+  /// No description provided for @authFailTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t sign you in right now'**
+  String get authFailTitle;
+
+  /// No description provided for @authFailBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Something interrupted the sign-in request. Please try again in a moment.'**
+  String get authFailBody;
+
+  /// No description provided for @authOfflineTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No internet connection'**
+  String get authOfflineTitle;
+
+  /// No description provided for @authOfflineSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Signing in needs a connection once. After that, Rukn works offline in the supermarket.'**
+  String get authOfflineSignIn;
+
+  /// No description provided for @authNewHere.
+  ///
+  /// In en, this message translates to:
+  /// **'New to Rukn?'**
+  String get authNewHere;
+
+  /// No description provided for @authCreateAccountLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Create an account'**
+  String get authCreateAccountLink;
+
+  /// No description provided for @authSignUpTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Create Account'**
+  String get authSignUpTitle;
+
+  /// No description provided for @authSignUpHead.
+  ///
+  /// In en, this message translates to:
+  /// **'Join your household'**
+  String get authSignUpHead;
+
+  /// No description provided for @authSignUpSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Create your account to start or join a shared Space.'**
+  String get authSignUpSub;
+
+  /// No description provided for @authFullNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Full name'**
+  String get authFullNameLabel;
+
+  /// No description provided for @authFullNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Layla Al-Mansour'**
+  String get authFullNameHint;
+
+  /// No description provided for @authRegEmailHint.
+  ///
+  /// In en, this message translates to:
+  /// **'layla@almansour.home'**
+  String get authRegEmailHint;
+
+  /// No description provided for @authRegPwHint.
+  ///
+  /// In en, this message translates to:
+  /// **'At least 8 characters'**
+  String get authRegPwHint;
+
+  /// No description provided for @authPw2Label.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm password'**
+  String get authPw2Label;
+
+  /// No description provided for @authPw2Hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Re-enter password'**
+  String get authPw2Hint;
+
+  /// No description provided for @authSignUpAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Create Account'**
+  String get authSignUpAction;
+
+  /// No description provided for @authSignUpBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'Creating account…'**
+  String get authSignUpBusy;
+
+  /// No description provided for @authErrEmailShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid email address.'**
+  String get authErrEmailShort;
+
+  /// No description provided for @authErrWeakPw.
+  ///
+  /// In en, this message translates to:
+  /// **'Use at least 8 characters with a mix of letters and numbers.'**
+  String get authErrWeakPw;
+
+  /// No description provided for @authErrMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Passwords do not match. Check both fields.'**
+  String get authErrMismatch;
+
+  /// No description provided for @authCreatedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Account created!'**
+  String get authCreatedTitle;
+
+  /// No description provided for @authCreatedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Next: confirm your email to open your household Space.'**
+  String get authCreatedBody;
+
+  /// No description provided for @authOpenConfirmation.
+  ///
+  /// In en, this message translates to:
+  /// **'Open confirmation'**
+  String get authOpenConfirmation;
+
+  /// No description provided for @authOfflineSignUpTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Network unavailable'**
+  String get authOfflineSignUpTitle;
+
+  /// No description provided for @authOfflineSignUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect to the internet to create your account.'**
+  String get authOfflineSignUp;
+
+  /// No description provided for @authHasAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Already have an account?'**
+  String get authHasAccount;
+
+  /// No description provided for @authSignInLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get authSignInLink;
+
+  /// No description provided for @authForgotTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Password Recovery'**
+  String get authForgotTitle;
+
+  /// No description provided for @authForgotHead.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset your password'**
+  String get authForgotHead;
+
+  /// No description provided for @authForgotSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the email linked to your Rukn account and we’ll send a reset link.'**
+  String get authForgotSub;
+
+  /// No description provided for @authSendReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Send Reset Link'**
+  String get authSendReset;
+
+  /// No description provided for @authSending.
+  ///
+  /// In en, this message translates to:
+  /// **'Sending…'**
+  String get authSending;
+
+  /// No description provided for @authResetSentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset email sent'**
+  String get authResetSentTitle;
+
+  /// No description provided for @authResetSentPrefix.
+  ///
+  /// In en, this message translates to:
+  /// **'We sent a password reset link to'**
+  String get authResetSentPrefix;
+
+  /// No description provided for @authResendReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Resend reset email'**
+  String get authResendReset;
+
+  /// No description provided for @authBackToSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to Sign In'**
+  String get authBackToSignIn;
+
+  /// No description provided for @authResetResent.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset email resent. Please check your inbox.'**
+  String get authResetResent;
+
+  /// No description provided for @authOfflineForgot.
+  ///
+  /// In en, this message translates to:
+  /// **'No internet connection. Connect to send a reset email.'**
+  String get authOfflineForgot;
+
+  /// No description provided for @authConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm Email'**
+  String get authConfirmTitle;
+
+  /// No description provided for @authConfirmHead.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your inbox'**
+  String get authConfirmHead;
+
+  /// No description provided for @authConfirmPrefix.
+  ///
+  /// In en, this message translates to:
+  /// **'We sent a confirmation link to'**
+  String get authConfirmPrefix;
+
+  /// No description provided for @authConfirmSuffix.
+  ///
+  /// In en, this message translates to:
+  /// **'. Open the link to activate your account.'**
+  String get authConfirmSuffix;
+
+  /// No description provided for @authResendConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Resend confirmation email'**
+  String get authResendConfirm;
+
+  /// No description provided for @authConfirmResent.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmation email resent. Check your inbox or spam folder.'**
+  String get authConfirmResent;
+
+  /// No description provided for @authConfirmResendErr.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t resend right now. Check your connection and try again.'**
+  String get authConfirmResendErr;
+
   /// No description provided for @stampIn.
   ///
   /// In en, this message translates to:
