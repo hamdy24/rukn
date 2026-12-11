@@ -6,25 +6,114 @@
 
   "walkSkip": "Skip",
   "walkNext": "Next",
-  "walkOpenHome": "Open my home",
-  "walk1Title": "Your home’s corner",
-  "walk1Body": "Rukn keeps what you have, what you need, and what it cost — one ledger both of you trust.",
+  "walkGetStarted": "Get Started",
+  "walkStep": "Step {n} of 4",
+  "@walkStep": {
+    "description": "Walkthrough dot-indicator accessibility label",
+    "placeholders": {
+      "n": { "type": "int" }
+    }
+  },
+  "walk1Title": "Welcome to Rukn",
+  "walk1Body": "One calm, shared record for what is at home, what needs buying, and what you paid—built for couples, families, and flatmates.",
   "walk2Title": "The list writes itself",
-  "walk2Body": "Anything out of stock or running low lands on the shopping list by itself. No negotiating over chat.",
-  "walk3Title": "The ledger never forgets",
-  "walk3Body": "Every checkout records the real price you paid — totals build from what you actually paid.",
-  "walk4Title": "Share the corner",
-  "walk4Body": "Send your invite code. Your partner joins and both of you shop from the same list. Free, forever.",
+  "walk2Body": "Mark an item as Low Stock or Out of Stock and it appears on your Shopping List automatically—even without internet.",
+  "walk3Title": "A ledger that never forgets",
+  "walk3Body": "Record actual prices at checkout to build a permanent purchase history and spot price changes over time.",
+  "walk4Title": "Share your household",
+  "walk4Body": "Create a Space for your home, invite family or flatmates, and coordinate shopping with equal capabilities for everyone.",
 
-  "demoInventory": "Inventory",
-  "demoShoppingDerived": "Shopping — derived",
-  "demoBread": "Bread",
-  "demoMilk": "Milk",
-  "demoDetergent": "Detergent",
-  "demoChartCaption": "Milk — last 5 checkouts",
-  "demoThisMonth": "This month",
-  "demoInviteCode": "INVITE CODE",
-  "demoPartnerJoins": "Your partner joins with this code",
+  "walkMockSharedHome": "Shared Home",
+  "walkMockMembers": "3 members",
+  "walkMockPantry": "Pantry",
+  "walkMockMarket": "Market",
+  "walkMockLedger": "Ledger",
+  "walkMockMilk": "Whole Milk · 2L",
+  "walkMockDairyPantry": "Dairy · Pantry",
+  "walkMockOutOfStock": "OUT OF STOCK",
+  "walkMockOliveOil": "Olive Oil · 1L",
+  "walkMockLowLeft": "Pantry · 0.2 L left",
+  "walkMockLowStock": "LOW STOCK",
+  "walkMockListReady": "Shopping List · 2 items ready",
+  "walkMockAuto": "Auto",
+  "walkMockPaid": "Paid at checkout",
+  "walkMockSpaceName": "Al-Mansour Home",
+  "walkMockSpaceLine": "Household Space · EGP",
+  "walkMockEqual": "Equal Access",
+  "walkMockInvite": "+ Invite member",
+
+  "authBack": "Back",
+  "showPassword": "Show password",
+  "hidePassword": "Hide password",
+  "authOr": "or",
+  "authComingSoon": "Coming soon",
+  "authGoogleSignIn": "Google Sign-In",
+  "authGoogleSignUp": "Google Sign-Up",
+  "authErrTitle": "Something went wrong",
+  "authErrBody": "Please try again in a moment.",
+
+  "authSignInHead": "Welcome back",
+  "authSignInSub": "Sign in to open your shared household Space.",
+  "authSignInAction": "Sign In",
+  "authSignInBusy": "Signing in…",
+  "authEmailLabel": "Email address",
+  "authEmailHint": "omar@almansour.home",
+  "authPwLabel": "Password",
+  "authPwHint": "Enter your password",
+  "authForgotLink": "Forgot password?",
+  "authErrEmailInvalid": "Enter a valid email address, like omar@almansour.home.",
+  "authErrEmailRequired": "Email address is required.",
+  "authErrPwRequired": "Password is required.",
+  "authWrongCreds": "Email or password didn’t match",
+  "authWrongCredsBody": "Double-check your details or reset your password below.",
+  "authFailTitle": "Couldn’t sign you in right now",
+  "authFailBody": "Something interrupted the sign-in request. Please try again in a moment.",
+  "authOfflineTitle": "No internet connection",
+  "authOfflineSignIn": "Signing in needs a connection once. After that, Rukn works offline in the supermarket.",
+  "authNewHere": "New to Rukn?",
+  "authCreateAccountLink": "Create an account",
+
+  "authSignUpTitle": "Create Account",
+  "authSignUpHead": "Join your household",
+  "authSignUpSub": "Create your account to start or join a shared Space.",
+  "authFullNameLabel": "Full name",
+  "authFullNameHint": "Layla Al-Mansour",
+  "authRegEmailHint": "layla@almansour.home",
+  "authRegPwHint": "At least 8 characters",
+  "authPw2Label": "Confirm password",
+  "authPw2Hint": "Re-enter password",
+  "authSignUpAction": "Create Account",
+  "authSignUpBusy": "Creating account…",
+  "authErrEmailShort": "Enter a valid email address.",
+  "authErrWeakPw": "Use at least 8 characters with a mix of letters and numbers.",
+  "authErrMismatch": "Passwords do not match. Check both fields.",
+  "authCreatedTitle": "Account created!",
+  "authCreatedBody": "Next: confirm your email to open your household Space.",
+  "authOpenConfirmation": "Open confirmation",
+  "authOfflineSignUpTitle": "Network unavailable",
+  "authOfflineSignUp": "Connect to the internet to create your account.",
+  "authHasAccount": "Already have an account?",
+  "authSignInLink": "Sign in",
+
+  "authForgotTitle": "Password Recovery",
+  "authForgotHead": "Reset your password",
+  "authForgotSub": "Enter the email linked to your Rukn account and we’ll send a reset link.",
+  "authSendReset": "Send Reset Link",
+  "authSending": "Sending…",
+  "authResetSentTitle": "Reset email sent",
+  "authResetSentPrefix": "We sent a password reset link to",
+  "authResendReset": "Resend reset email",
+  "authBackToSignIn": "Back to Sign In",
+  "authResetResent": "Reset email resent. Please check your inbox.",
+  "authOfflineForgot": "No internet connection. Connect to send a reset email.",
+
+  "authConfirmTitle": "Confirm Email",
+  "authConfirmHead": "Check your inbox",
+  "authConfirmPrefix": "We sent a confirmation link to",
+  "authConfirmSuffix": ". Open the link to activate your account.",
+  "authResendConfirm": "Resend confirmation email",
+  "authConfirmResent": "Confirmation email resent. Check your inbox or spam folder.",
+  "authConfirmResendErr": "Couldn’t resend right now. Check your connection and try again.",
 
   "stampIn": "IN",
   "stampLow": "LOW",
@@ -53,7 +142,7 @@
   "createOrJoinSpace": "Create or join a space",
   "aroundTheHome": "Around the home",
   "spacesTitle": "Spaces",
-  "spacesSubtitle": "Switch, create, or join a shared space",
+  "spacesSubtitle": "Settings · Shared households",
   "activityTitle": "Activity",
   "activitySubtitle": "Everyone’s changes and alerts",
   "replayTitle": "Replay intro",
@@ -70,5 +159,691 @@
     "placeholders": {
       "price": { "type": "String" }
     }
-  }
+  },
+
+  "synced": "Synced",
+  "syncQueued": "{count} Queued",
+  "@syncQueued": {
+    "description": "Sync pill when offline writes are waiting to replay",
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "derivedFromLowOut": "Derived from Low & Out of Stock",
+  "itemsReadyForShopping": "{count,plural, =1{{count} item ready for Shopping} other{{count} items ready for Shopping}}",
+  "@itemsReadyForShopping": {
+    "description": "Market-run card line: needed items feeding the shopping list",
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "openList": "Open List",
+  "recentlyUpdated": "Recently Updated",
+  "viewAllCount": "View all ({count})",
+  "@viewAllCount": {
+    "description": "Recently-updated section trailing link",
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "householdUpdates": "Household Updates",
+  "statInStock": "In Stock",
+  "statLowStock": "Low Stock",
+  "statOutOfStock": "Out of Stock",
+  "badgeInStock": "IN STOCK",
+  "badgeLowStock": "LOW STOCK",
+  "badgeOutOfStock": "OUT OF STOCK",
+  "membersCount": "{count,plural, =1{{count} member} other{{count} members}}",
+  "@membersCount": {
+    "description": "Space header subtitle: member count",
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "timeAgoJustNow": "Just now",
+  "timeAgoMinutes": "{count,plural, =1{{count} minute ago} other{{count} minutes ago}}",
+  "@timeAgoMinutes": {
+    "description": "Household Updates relative time",
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "timeAgoHours": "{count,plural, =1{{count} hour ago} other{{count} hours ago}}",
+  "@timeAgoHours": {
+    "description": "Household Updates relative time",
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "timeAgoDays": "{count,plural, =1{Yesterday} other{{count} days ago}}",
+  "@timeAgoDays": {
+    "description": "Household Updates relative time",
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "remainingLeft": "{qty} left",
+  "@remainingLeft": {
+    "description": "Recently-updated card subtitle: remaining quantity",
+    "placeholders": {
+      "qty": { "type": "String" }
+    }
+  },
+
+  "historyTitle": "Purchase History & Spending",
+  "appendOnly": "Append-only",
+  "trends": "Trends",
+  "totalSpending": "Total spending",
+  "periodAllTime": "All time",
+  "periodThisMonth": "This month",
+  "periodLastMonth": "Last month",
+  "purchasesFromCheckout": "{count,plural, =1{{count} purchase · From Checkout} other{{count} purchases · From Checkout}}",
+  "@purchasesFromCheckout": {
+    "description": "Spending card subtitle: purchase count · source",
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "immutableBadge": "Immutable",
+  "spendingEmptyTitle": "No spending in this view",
+  "spendingEmptyBody": "Category totals and spending summaries appear once matching purchases exist.",
+  "filterCustom": "Custom",
+  "filterFrom": "From",
+  "filterTo": "To",
+  "applyRange": "Apply Range",
+  "dateRangeError": "Start date must be on or before end date, and both dates are required.",
+  "allCategories": "All categories",
+  "recordedPurchases": "Recorded Purchases",
+  "recordsCount": "{count,plural, =1{{count} record} other{{count} records}}",
+  "@recordsCount": {
+    "description": "Record list header: visible record count",
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "qtyUnit": "Qty {qty} {unit}",
+  "@qtyUnit": {
+    "description": "History row meta with unit",
+    "placeholders": {
+      "qty": { "type": "String" },
+      "unit": { "type": "String" }
+    }
+  },
+  "qtyBare": "Qty {qty}",
+  "@qtyBare": {
+    "description": "History row meta without unit",
+    "placeholders": {
+      "qty": { "type": "String" }
+    }
+  },
+  "noResultsTitle": "No purchases match filters",
+  "noResultsBody": "Try clearing your date range or category filter to view all recorded purchases.",
+  "resetFilters": "Reset Filters",
+  "emptyHistoryTitle": "No purchases recorded yet",
+  "emptyHistoryBody": "Purchases are added here automatically when you complete items in Shopping Checkout.",
+  "goToShoppingList": "Go to Shopping List",
+
+  "purchaseDetails": "Purchase Details",
+  "checkoutPill": "Checkout",
+  "actualRecordedPrice": "Actual recorded price",
+  "unitPrice": "Unit price",
+  "purchaseDate": "Purchase date",
+  "quantityBought": "Quantity bought",
+  "currencyAtCheckout": "Currency at checkout",
+  "recordedBy": "Recorded by",
+  "recordImmutableNotice": "This purchase record is append-only and cannot be edited or deleted, keeping household spending and price history accurate.",
+  "viewPriceHistory": "View Item Price History",
+  "openInInventory": "Open {name} in Inventory",
+  "@openInInventory": {
+    "description": "Record details footer link to the item",
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "recordNotFoundTitle": "Record not found",
+  "recordNotFoundBody": "This purchase record is no longer available.",
+  "goBackHistory": "Back to Purchase History",
+
+  "priceHistory": "Price History",
+  "latestUnitPrice": "Latest unit price · {date}",
+  "@latestUnitPrice": {
+    "description": "Price banner label with the newest purchase date",
+    "placeholders": {
+      "date": { "type": "String" }
+    }
+  },
+  "lowest": "Lowest",
+  "highest": "Highest",
+  "recordsLabel": "Records",
+  "priceTrend": "Price Trend ({currency} / {unit})",
+  "@priceTrend": {
+    "description": "Chart card title with unit",
+    "placeholders": {
+      "currency": { "type": "String" },
+      "unit": { "type": "String" }
+    }
+  },
+  "priceTrendBare": "Price Trend ({currency})",
+  "@priceTrendBare": {
+    "description": "Chart card title when the item has no unit",
+    "placeholders": {
+      "currency": { "type": "String" }
+    }
+  },
+  "chartCurrencyNote": "All points shown in original purchase currency ({currency}) without currency conversion.",
+  "@chartCurrencyNote": {
+    "description": "Chart footnote: no currency conversion",
+    "placeholders": {
+      "currency": { "type": "String" }
+    }
+  },
+  "recordedPrices": "Recorded Prices",
+  "qtyTotal": "Qty: {qty} · Total {total}",
+  "@qtyTotal": {
+    "description": "Price history row meta",
+    "placeholders": {
+      "qty": { "type": "String" },
+      "total": { "type": "String" }
+    }
+  },
+  "singlePurchase": "Single recorded purchase",
+  "recordedOn": "Recorded on {date} (Qty {qty} · Total {total}).",
+  "@recordedOn": {
+    "description": "Single-purchase state line",
+    "placeholders": {
+      "date": { "type": "String" },
+      "qty": { "type": "String" },
+      "total": { "type": "String" }
+    }
+  },
+  "trendNote": "A price trend line appears automatically once 2 or more purchases are recorded in the same currency.",
+  "noPriceHistoryTitle": "No price history yet",
+  "noPriceHistoryBody": "Actual prices are recorded automatically when you check out this item from the Shopping List.",
+  "openShoppingList": "Open Shopping List",
+
+  "signedInAs": "Signed in as {email}",
+  "@signedInAs": {
+    "description": "Spaces overview footer: signed-in identity",
+    "placeholders": {
+      "email": { "type": "String" }
+    }
+  },
+  "spacesEmptyTitle": "No household Spaces yet",
+  "spacesEmptyBody": "Create a new Space for your home or enter a 6-character code to join an existing one.",
+  "spacesErrorTitle": "Couldn’t load Spaces",
+  "spacesErrorBody": "Check your internet connection and try again.",
+  "retry": "Retry",
+  "activeBadge": "Active",
+  "currencyPrefix": "Currency:",
+  "codeLabel": "Code:",
+  "inviteAction": "Invite",
+  "switchAction": "Switch",
+  "switchSpaceTitle": "Switch Space",
+  "switchSpaceSubtitle": "Tap a household to make it active",
+  "manageAll": "Manage all",
+  "joinWithCode": "Join with Code",
+  "createSpace": "Create Space",
+  "joinSpace": "Join Space",
+  "joinSpaceTitle": "Join a Space",
+  "startHousehold": "Start a household Space",
+  "startHouseholdBody": "Give your home a name and choose the currency for new purchases.",
+  "spaceNameLabel": "Space name",
+  "spaceNameError": "Enter a Space name (at least 2 characters).",
+  "spaceNameEmpty": "Space name cannot be empty.",
+  "currencyLabel": "Currency",
+  "currencyEgpName": "Egyptian £",
+  "currencySarName": "Saudi ﷼",
+  "currencyUsdName": "US Dollar",
+  "editSpace": "Edit Space",
+  "editAction": "Edit",
+  "saveChanges": "Save Changes",
+  "currencyChangeNote": "Changing currency applies to new purchases only.",
+  "editSpaceSaved": "Space details updated.",
+  "currencyChangeDialogTitle": "Change Space currency to {currency}?",
+  "@currencyChangeDialogTitle": {
+    "description": "Edit Space currency-change confirmation dialog title",
+    "placeholders": {
+      "currency": { "type": "String" }
+    }
+  },
+  "currencyDlgBefore": "Historical purchases will remain recorded in ",
+  "currencyDlgMiddle": " and will not be converted or rewritten. New checkouts will use ",
+  "currencyDlgAfter": ".",
+  "currencyChangeConfirm": "Confirm Change",
+  "spaceReady": "{name} is ready",
+  "@spaceReady": {
+    "description": "Create Space success view headline",
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "spaceReadyBody": "It is now your active Space. Invite household members anytime using its 6-character code.",
+  "openSpaceHome": "Open Space Home",
+  "inviteMembers": "Invite Members",
+  "enterJoinCode": "Enter join code",
+  "enterJoinCodeBody": "Ask a household member for their 6-character Space code.",
+  "codeFieldLabel": "6-character code",
+  "joinCodeHint": "MK8R4P",
+  "joinInvalid": "That code wasn’t recognized. Check all 6 characters.",
+  "joinOffline": "No internet connection. Joining a Space requires an active connection.",
+  "joinedSpace": "Joined {name}",
+  "@joinedSpace": {
+    "description": "Join Space success view headline with the joined Space name",
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "joinedSpaceGeneric": "Joined Space",
+  "joinedSpaceBody": "You now share the same inventory, shopping list, and purchase ledger—with equal permissions.",
+  "spaceDetails": "Space Details",
+  "activeSpace": "Active Space",
+  "householdMembers": "Household Members ({count})",
+  "@householdMembers": {
+    "description": "Space Details members card title",
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "membersEqual": "Everyone can view, update, and record purchases",
+  "memberEqualAccess": "Member · Equal access",
+  "memberYou": "{name} (You)",
+  "@memberYou": {
+    "description": "Space Details member row: marks the signed-in member",
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "leaveOrDelete": "Leave or delete Space",
+  "membershipTitle": "Membership & Removal",
+  "leaveSpaceCard": "Leave {name}",
+  "@leaveSpaceCard": {
+    "description": "Membership screen leave card title",
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "leaveSpaceCardBody": "Only removes you. Other members keep all items and history.",
+  "leaveSpaceAction": "Leave Space",
+  "deleteSpaceCard": "Delete Space Permanently",
+  "deleteSpaceCardBody": "Removes inventory, shopping list, and purchase history for everyone.",
+  "deleteSpaceAction": "Delete Space",
+  "leaveSpaceDisabledCaption": "Owners delete the Space instead of leaving it.",
+  "deleteSpaceDisabledCaption": "Only the owner can delete this Space.",
+  "leaveConfirmTitle": "Leave {name}?",
+  "@leaveConfirmTitle": {
+    "description": "Leave confirmation dialog title",
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "leaveConfirmBody": "You will no longer see this Space’s inventory or ledger. You can rejoin later with an invitation code.",
+  "deleteConfirmTitle": "Delete {name}?",
+  "@deleteConfirmTitle": {
+    "description": "Delete confirmation dialog title",
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "deleteConfirmBody": "This permanently deletes all items, price history, and member access. This cannot be undone.",
+  "deleteForever": "Delete Forever",
+  "cancel": "Cancel",
+  "invitationCode": "Invitation Code",
+  "inviteBodyBefore": "Share this 6-character code with anyone in your home. They can enter it under ",
+  "inviteBodyAfter": " in Rukn.",
+  "copyCode": "Copy Code",
+  "codeCopied": "Invitation code copied",
+  "shareInvitation": "Share Invitation",
+  "shareInviteText": "Join my Rukn Space {name}! Use the invitation code {code} under Join Space in Rukn.",
+  "@shareInviteText": {
+    "description": "Text handed to share_plus from Invite Members",
+    "placeholders": {
+      "name": { "type": "String" },
+      "code": { "type": "String" }
+    }
+  },
+  "spaceNotFoundTitle": "Space not found",
+  "spaceNotFoundBody": "This Space may have been deleted, or you may have left it.",
+  "removeMemberTitle": "Remove {name}?",
+  "@removeMemberTitle": {
+    "description": "Owner remove-member confirmation dialog title",
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "removeMemberBody": "They lose access to this Space’s inventory, shopping list, and ledger. You can invite them again later.",
+  "removeMemberAction": "Remove",
+  "noInviteCodeTitle": "No invite code",
+  "noInviteCodeBody": "This Space has no invite code to share right now.",
+  "invTitle": "Inventory",
+  "invSubtitle": "{space} · {count,plural, =1{1 item} other{{count} items}}",
+  "@invSubtitle": {
+    "description": "Inventory header subtitle: space name + total item count",
+    "placeholders": {
+      "space": { "type": "String" },
+      "count": { "type": "int" }
+    }
+  },
+  "invAdd": "Add",
+  "invCategories": "Categories",
+  "invSearchHint": "Search items...",
+  "invSortStatus": "Status",
+  "invAllChip": "All ({count})",
+  "@invAllChip": {
+    "description": "First category filter chip on Inventory",
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "invQueuedSync": "{count,plural, =1{1 change queued for sync} other{{count} changes queued for sync}}",
+  "@invQueuedSync": {
+    "description": "Pending-sync banner on Inventory (offline queue depth)",
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "offlineOk": "Offline OK",
+  "statusInStock": "In Stock",
+  "statusLowStock": "Low Stock",
+  "statusOutOfStock": "Out of Stock",
+  "onShoppingList": "On Shopping List",
+  "notOnShopping": "Not on Shopping",
+  "invQtyPart": "Qty: {qty} {unit}",
+  "@invQtyPart": {
+    "description": "Item row subtitle segment when a unit is set",
+    "placeholders": {
+      "qty": { "type": "String" },
+      "unit": { "type": "String" }
+    }
+  },
+  "invQtyPartBare": "Qty: {qty}",
+  "@invQtyPartBare": {
+    "description": "Item row subtitle segment without a unit",
+    "placeholders": {
+      "qty": { "type": "String" }
+    }
+  },
+  "invEmptyTitle": "Your inventory is empty",
+  "invEmptyBody": "Add household items to start tracking stock and building your shopping list automatically.",
+  "invNoSearchTitle": "No matching items",
+  "invNoSearchBody": "Try another item name or clear your search filter.",
+  "invNoCatTitle": "No items in {name}",
+  "@invNoCatTitle": {
+    "description": "Empty state when the selected category has no items",
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "invNoCatBody": "Items assigned to {name} will appear here.",
+  "@invNoCatBody": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "addFirstItem": "Add First Item",
+  "hintInvToggle": "Tap the status pill to cycle Out → Low → In — anything not In lands on the Shopping List. Tap a row to open item details.",
+  "uncategorized": "Uncategorized",
+  "addTitle": "Add Inventory Item",
+  "editTitle": "Edit Item",
+  "itemDetailsTitle": "Item Details",
+  "itemNameLabel": "Item name",
+  "itemNameHint": "e.g., Greek Yogurt",
+  "itemNameRequired": "Item name is required.",
+  "itemNameEmpty": "Item name cannot be empty.",
+  "categoryFieldLabel": "Category",
+  "manageAction": "Manage",
+  "quantityLabel": "Quantity",
+  "unitLabel": "Unit",
+  "thresholdLabel": "Low-stock threshold",
+  "thresholdHelper": "At or below {qty} {unit}, item moves to Low Stock & Shopping List.",
+  "@thresholdHelper": {
+    "description": "Helper under the threshold field (echoes the entered qty/unit)",
+    "placeholders": {
+      "qty": { "type": "String" },
+      "unit": { "type": "String" }
+    }
+  },
+  "priorityFieldLabel": "Priority",
+  "priorityUrgentLabel": "Urgent",
+  "priorityEssentialLabel": "Essential",
+  "priorityOptionalLabel": "Optional",
+  "saveItem": "Save Item",
+  "itemSavedTo": "{name} saved to {category}.",
+  "@itemSavedTo": {
+    "description": "Add-item success banner when a category was picked",
+    "placeholders": {
+      "name": { "type": "String" },
+      "category": { "type": "String" }
+    }
+  },
+  "itemSaved": "{name} saved.",
+  "@itemSaved": {
+    "description": "Add-item success banner without a category",
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "savedOffline": "Saved locally. Will sync when back online.",
+  "saveItemFailed": "Couldn’t save item right now. Try again.",
+  "saveChangesFailed": "Couldn’t save changes. Try again.",
+  "changesSaved": "Changes saved.",
+  "editAction": "Edit",
+  "currentQtyLabel": "Current quantity",
+  "decreaseQty": "Decrease quantity",
+  "increaseQty": "Increase quantity",
+  "shoppingNoticeA": "Included on the Shopping List automatically while status is ",
+  "shoppingNoticeB": " or ",
+  "lastPurchaseLabel": "Last purchase · Price history",
+  "deleteItemAction": "Delete Item",
+  "deleteItemBody": "Removes this item from {space}’s inventory. Past purchase records remain in History.",
+  "@deleteItemBody": {
+    "description": "In-page delete confirmation body on Item Details",
+    "placeholders": {
+      "space": { "type": "String" }
+    }
+  },
+  "deleteAction": "Delete",
+  "itemNotFoundTitle": "Item not found",
+  "itemNotFoundBody": "This item may have been deleted, or it no longer belongs to this Space.",
+  "goBackInventory": "Back to Inventory",
+  "newAction": "New",
+  "categoriesTitle": "Categories",
+  "catItemsCount": "{count,plural, =1{1 item} other{{count} items}}",
+  "@catItemsCount": {
+    "description": "Category card item count",
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "editCategoryTooltip": "Edit {name}",
+  "@editCategoryTooltip": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "deleteCategoryTooltip": "Delete {name}",
+  "@deleteCategoryTooltip": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "addEditCategory": "Add or Edit Category",
+  "categoryNameLabel": "Category name",
+  "iconColorLabel": "Icon & color",
+  "categoryNameRequired": "Category name is required.",
+  "catDeleteUsedBody": "{count,plural, =1{1 item currently uses this category. Move or edit that item first, or confirm if you want to remove the category label.} other{{count} items currently use this category. Move or edit those items first, or confirm if you want to remove the category label.}}",
+  "@catDeleteUsedBody": {
+    "description": "Delete confirmation body when items still use the category",
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "catDeleteEmptyBody": "No items use this category. Deleting it will remove it from your Space.",
+  "deleteCategoryAction": "Delete Category",
+  "offlineQueuedSnackbar": "Offline — will sync when back online",
+  "save": "Save",
+"shopTitle": "Shopping List",
+  "shopSubtitle": "{space} · Auto-derived",
+  "@shopSubtitle": {
+    "description": "B5 list header subtitle under the title",
+    "placeholders": { "space": { "type": "String" } }
+  },
+  "derivedBadge": "Derived",
+  "shopUrgentCount": "{count,plural, =1{1 Urgent} other{{count} Urgent}}",
+  "@shopUrgentCount": {
+    "description": "Summary-card sub-line urgent count",
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "tapAnyItem": "Tap any item to checkout",
+  "shopAllChip": "All ({count})",
+  "@shopAllChip": {
+    "description": "B5 shopping filter chip",
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "shopUrgentChip": "Urgent ({count})",
+  "@shopUrgentChip": {
+    "description": "B5 shopping filter chip",
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "shopOutChip": "Out of Stock ({count})",
+  "@shopOutChip": {
+    "description": "B5 shopping filter chip",
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "shopLowChip": "Low Stock ({count})",
+  "@shopLowChip": {
+    "description": "B5 shopping filter chip",
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "shopCardMeta": "Remaining: {remaining} · Why: {why}",
+  "@shopCardMeta": {
+    "description": "B5 item-card meta line; design's numeric threshold omitted (no column)",
+    "placeholders": {
+      "remaining": { "type": "String" },
+      "why": { "type": "String" }
+    }
+  },
+  "shopQueuedSync": "{count,plural, =1{1 purchase queued for sync} other{{count} purchases queued for sync}}",
+  "@shopQueuedSync": {
+    "description": "B5 pending-sync banner (queue count)",
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "shopEmptyTitle": "Everything is stocked",
+  "shopEmptyBody": "Items appear here automatically when their inventory status becomes LOW STOCK or OUT OF STOCK.",
+  "reviewInventory": "Review Inventory",
+  "checkoutItemLabel": "Checkout Item",
+  "checkoutMeta": "{category} · Current: {current}",
+  "@checkoutMeta": {
+    "description": "Checkout sheet item meta; design's threshold omitted (no column)",
+    "placeholders": {
+      "category": { "type": "String" },
+      "current": { "type": "String" }
+    }
+  },
+  "actualPurchasePrice": "Actual Purchase Price",
+  "priceInvalid": "Enter a valid purchase price greater than 0.",
+  "qtyBoughtWithUnit": "Qty Bought ({unit})",
+  "@qtyBoughtWithUnit": {
+    "description": "Checkout sheet quantity-bought label",
+    "placeholders": { "unit": { "type": "String" } }
+  },
+  "updatedQtyWithUnit": "Updated Qty ({unit})",
+  "@updatedQtyWithUnit": {
+    "description": "Checkout sheet updated remaining-quantity label",
+    "placeholders": { "unit": { "type": "String" } }
+  },
+  "qtyInvalid": "Enter qty > 0.",
+  "resultingStatus": "Resulting Inventory Status",
+  "leavesShoppingList": "Leaves Shopping List",
+  "confirmPurchase": "Confirm Purchase",
+  "checkoutOfflineBanner": "Network unavailable. Purchase will save locally and sync automatically.",
+  "checkoutFailBanner": "Could not record purchase. Please try again.",
+  "purchasedSnackbar": "{name} purchased",
+  "@purchasedSnackbar": {
+    "description": "Post-checkout confirmation (no B5 purchase-summary screen in approved scope)",
+    "placeholders": { "name": { "type": "String" } }
+  },
+"arrangeByCategory": "Group by category",
+  "arrangeByPriority": "Sort by priority",
+"activityLatest50": "Latest 50 events",
+  "activityToday": "Today",
+  "activityYesterday": "Yesterday",
+  "activityNoTitle": "No activity yet",
+  "activityNoBody": "When household members add, edit, or purchase items in this Space, a chronological record appears here.",
+  "openInventory": "Open Inventory",
+  "activityNoSpaceTitle": "No Space selected",
+  "activityNoSpaceBody": "Activity is scoped to an active household Space. Choose or create a Space to view its record.",
+  "chooseSpace": "Choose Space",
+  "eventAdded": "{actor} added {item}",
+  "@eventAdded": { "placeholders": { "actor": { "type": "String" }, "item": { "type": "String" } } },
+  "eventEdited": "{actor} changed {item} to {status}",
+  "@eventEdited": { "placeholders": { "actor": { "type": "String" }, "item": { "type": "String" }, "status": { "type": "String" } } },
+  "eventPurchased": "{actor} purchased {item}",
+  "@eventPurchased": { "placeholders": { "actor": { "type": "String" }, "item": { "type": "String" } } },
+  "eventMemberJoined": "{actor} joined {space}",
+  "@eventMemberJoined": { "placeholders": { "actor": { "type": "String" }, "space": { "type": "String" } } },
+  "eventRemovedNote": "Item removed from inventory",
+  "equalMemberNote": "Equal household member",
+  "showingUpTo50": "Showing up to 50 most recent events for {space}.",
+  "@showingUpTo50": { "placeholders": { "space": { "type": "String" } } },
+  "notificationsTitle": "Notifications",
+  "notificationsSubtitle": "Personal preferences for {name}",
+  "@notificationsSubtitle": { "placeholders": { "name": { "type": "String" } } },
+  "priorityFilter": "Priority Filter",
+  "urgentOnlyTitle": "URGENT-only notifications",
+  "urgentOnlyBody": "Suppresses non-urgent events. Refers to item purchase priority (URGENT), not stock status.",
+  "mutePerSpace": "Mute per Space",
+  "independent": "Independent",
+  "activeNotifications": "Active notifications",
+  "muted": "Muted",
+  "muteInfo": "Muting silences alerts for that Space only. You remain an equal household member and still see all activity in the feed.",
+  "pushTitle": "Push Notifications",
+  "planned": "Planned",
+  "pushBody": "Push delivery is a planned future capability and is not required to use Rukn. When available, it will cover these four events:",
+  "pushItemAdded": "Item added",
+  "pushItemEdited": "Item edited",
+  "pushItemPurchased": "Item purchased",
+  "pushMemberJoined": "Member joined",
+  "prefsSaved": "Preferences saved to your account.",
+  "prefSaveFailed": "Could not save preference. Check connection and try again.",
+  "settingsTitle": "Settings",
+  "settingsSubtitle": "Account & personal preferences",
+  "accountGroup": "Account",
+  "emailPassword": "Email & Password",
+  "editProfile": "Edit Profile",
+  "googleSignIn": "Google Sign-In",
+  "preferencesGroup": "Preferences",
+  "language": "Language",
+  "appearance": "Appearance",
+  "notificationPrefs": "Notification Preferences",
+  "activeHouseholdSpace": "Active Household Space",
+  "manageSpaceBody": "Manage Space name, currency & members",
+  "aboutRukn": "About Rukn",
+  "aboutBody": "Shared household inventory & price ledger",
+  "signOutTitle": "Sign out of Rukn?",
+  "signOutBody": "You will be signed out on this device. Your account, household Spaces, and purchase history remain safely preserved.",
+  "signOutBusy": "Signing out...",
+  "languageAppearance": "Language & Theme",
+  "personalPrefs": "Personal app preferences",
+  "langEnglishBody": "Left-to-right (LTR) layout",
+  "langArabicBody": "Switches interface to Arabic RTL",
+  "themeLight": "Light",
+  "themeDark": "Dark",
+  "themeSystem": "System",
+  "themeLightBody": "Warm cream & deep sage",
+  "themeDarkBody": "Deep neutral dark theme",
+  "themeSystemBody": "Follow device appearance",
+  "profileTitle": "Profile",
+  "profilePhotoPlanned": "Profile photo upload: Planned",
+  "accountDetails": "Account Details",
+  "displayName": "Display Name",
+  "signInMethod": "Sign-in Method",
+  "householdSpaces": "Household Spaces",
+  "spaceNamesBody": "Space names & currencies are managed in Spaces.",
+  "openSpaces": "Open Spaces",
+  "nameEmpty": "Display name cannot be empty.",
+  "emailIdentifier": "Email (Account Identifier)",
+  "emailReadonlyBody": "Email changes are not supported in this version.",
+  "profileSaved": "Profile updated successfully.",
+  "profileFailed": "Could not save profile. Please try again.",
+"someone": "Someone"
 }

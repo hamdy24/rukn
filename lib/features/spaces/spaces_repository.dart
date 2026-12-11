@@ -12,34 +12,60 @@ class SpacesRepository {
   Future<List<Space>> listMySpaces() async {
     final rows = await _client
         .from('spaces')
-        .select('id, name, owner_id, invite_code, currency, role:space_members(role)')
+        .select(
+          'id, name, owner_id, invite_code, currency, role:space_members(role)',
+        )
         .order('created_at');
     return _rowsToSpaces(rows);
   }
 
   Stream<List<Space>> watchMySpaces() => _client
-          .from('spaces')
-          .stream(primaryKey: ['id'])
-          .order('created_at')
-          .map(_rowsToSpaces);
+      .from('spaces')
+      .stream(primaryKey: ['id'])
+      .order('created_at')
+      .map(_rowsToSpaces);
 
   Future<Space> createSpace({
     required String name,
     String currency = 'EGP',
   }) async {
-    final userId = _client.auth.currentUser?.id ??
+    final userId =
+        _client.auth.currentUser?.id ??
         (throw StateError('Cannot create a space while signed out'));
     final row = await _client
         .from('spaces')
         .insert({'name': name, 'owner_id': userId, 'currency': currency})
-        .select('id, name, owner_id, invite_code, currency, role:space_members(role)')
+        .select(
+          'id, name, owner_id, invite_code, currency, role:space_members(role)',
+        )
         .single();
     return _rowsToSpaces([row]).first;
   }
 
   /// Accepting an invite links the partner to that Space (FR-SPC-03).
-  Future<void> joinByCode({required String code}) =>
-      _client.rpc('join_space_by_code', params: {'p_code': code.trim().toUpperCase()});
+  Future<void> joinByCode({required String code}) => _client.rpc(
+    'join_space_by_code',
+    params: {'p_code': code.trim().toUpperCase()},
+  );
+
+  /// Members update a Space's name/currency from Edit Space (FR-SPC-02 —
+  /// owner and editor both have full CRUD). RLS: `spaces_update_member`
+  /// (migration 0013) — before it, any PATCH failed 42501.
+  Future<Space> updateSpace({
+    required String spaceId,
+    required String name,
+    required String currency,
+  }) async {
+    final row = await _client
+        .from('spaces')
+        .update({'name': name, 'currency': currency})
+        .eq('id', spaceId)
+        .select(
+          'id, name, owner_id, invite_code, currency, role:space_members(role)',
+        )
+        .single();
+    return _rowsToSpaces([row]).first;
+  }
 
   Future<void> leaveSpace({required String spaceId}) =>
       _client.from('space_members').delete().eq('space_id', spaceId);
@@ -61,9 +87,7 @@ class SpacesRepository {
         .from('profiles')
         .select('user_id, email, display_name')
         .inFilter('user_id', userIds);
-    final profiles = {
-      for (final p in profileRows) p['user_id'] as String: p,
-    };
+    final profiles = {for (final p in profileRows) p['user_id'] as String: p};
 
     return memberRows.map((m) {
       final p = profiles[m['user_id']];
@@ -79,12 +103,11 @@ class SpacesRepository {
   Future<void> removeMember({
     required String spaceId,
     required String userId,
-  }) =>
-      _client
-          .from('space_members')
-          .delete()
-          .eq('space_id', spaceId)
-          .eq('user_id', userId);
+  }) => _client
+      .from('space_members')
+      .delete()
+      .eq('space_id', spaceId)
+      .eq('user_id', userId);
 
   /// Owner deletes the whole space (cascade) — RLS `spaces_delete_owner`.
   Future<void> deleteSpace(String spaceId) =>

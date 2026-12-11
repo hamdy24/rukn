@@ -13,22 +13,25 @@ final categoriesRepositoryProvider = Provider<CategoriesRepository>((ref) {
 });
 
 /// Live category list for a space (seeded defaults + custom ones).
-final categoriesProvider =
-    StreamProvider.autoDispose.family<List<Category>, String>(
-  (ref, spaceId) {
-    if (spaceId.isEmpty || !AppConfig.hasSupabaseConfig) {
-      return const Stream.empty();
-    }
-    return ref.watch(categoriesRepositoryProvider).watchCategories(spaceId);
-  },
-);
+final categoriesProvider = StreamProvider.autoDispose
+    .family<List<Category>, String>((ref, spaceId) {
+      if (spaceId.isEmpty || !AppConfig.hasSupabaseConfig) {
+        return const Stream.empty();
+      }
+      return ref.watch(categoriesRepositoryProvider).watchCategories(spaceId);
+    });
 
 /// id → name lookup for rendering item group headers; unknown ids (and the
-/// null category of an uncategorized item) map to null → 'Uncategorized'.
-String categoryLabel(List<Category> categories, String? categoryId) {
-  if (categoryId == null) return 'Uncategorized';
+/// null category of an uncategorized item) map to [or] ('Uncategorized' —
+/// callers with l10n pass their localized string).
+String categoryLabel(
+  List<Category> categories,
+  String? categoryId, {
+  String or = 'Uncategorized',
+}) {
+  if (categoryId == null) return or;
   for (final c in categories) {
     if (c.id == categoryId) return c.name;
   }
-  return 'Uncategorized';
+  return or;
 }
