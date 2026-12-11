@@ -12,24 +12,30 @@ class ActivityEvent {
     required this.eventType,
     required this.createdAt,
     this.actorId,
+    this.itemId,
     this.payload = const {},
   });
 
   final String eventId;
   final String? actorId;
+
+  /// Item this event refers to (null for MEMBER_JOINED / deleted rows) —
+  /// the B7 feed uses it for the design's chevron navigation.
+  final String? itemId;
   final String spaceId;
   final String eventType;
   final Map<String, dynamic> payload;
   final DateTime createdAt;
 
   factory ActivityEvent.fromMap(Map<String, dynamic> m) => ActivityEvent(
-        eventId: m['event_id'] as String,
-        actorId: m['actor_id'] as String?,
-        spaceId: m['space_id'] as String,
-        eventType: m['event_type'] as String,
-        payload: (m['payload'] as Map?)?.cast<String, dynamic>() ?? const {},
-        createdAt: DateTime.parse(m['created_at'] as String),
-      );
+    eventId: m['event_id'] as String,
+    actorId: m['actor_id'] as String?,
+    itemId: m['item_id'] as String?,
+    spaceId: m['space_id'] as String,
+    eventType: m['event_type'] as String,
+    payload: (m['payload'] as Map?)?.cast<String, dynamic>() ?? const {},
+    createdAt: DateTime.parse(m['created_at'] as String),
+  );
 
   /// Human-readable line per FR-NOT-01 templates.
   String get message {
@@ -45,21 +51,19 @@ class ActivityEvent {
   }
 }
 
-final activityProvider =
-    StreamProvider.autoDispose.family<List<ActivityEvent>, String>(
-  (ref, spaceId) {
-    if (spaceId.isEmpty || !AppConfig.hasSupabaseConfig) {
-      return const Stream.empty();
-    }
-    return Supabase.instance.client
-        .from('activity_events')
-        .stream(primaryKey: ['event_id'])
-        .eq('space_id', spaceId)
-        .order('created_at', ascending: false)
-        .limit(50)
-        .map((rows) => rows.map(ActivityEvent.fromMap).toList());
-  },
-);
+final activityProvider = StreamProvider.autoDispose
+    .family<List<ActivityEvent>, String>((ref, spaceId) {
+      if (spaceId.isEmpty || !AppConfig.hasSupabaseConfig) {
+        return const Stream.empty();
+      }
+      return Supabase.instance.client
+          .from('activity_events')
+          .stream(primaryKey: ['event_id'])
+          .eq('space_id', spaceId)
+          .order('created_at', ascending: false)
+          .limit(50)
+          .map((rows) => rows.map(ActivityEvent.fromMap).toList());
+    });
 
 const _kMutedSpacesKey = 'muted_space_ids';
 const _kUrgentOnlyKey = 'notifications_urgent_only';
@@ -77,8 +81,7 @@ class NotificationPrefs {
   bool isMuted(String spaceId) => mutedSpaceIds.contains(spaceId);
 }
 
-class NotificationPrefsNotifier
-    extends AsyncNotifier<NotificationPrefs> {
+class NotificationPrefsNotifier extends AsyncNotifier<NotificationPrefs> {
   @override
   Future<NotificationPrefs> build() async {
     final prefs = await SharedPreferences.getInstance();
@@ -94,22 +97,27 @@ class NotificationPrefsNotifier
     final current = {...previous.mutedSpaceIds};
     current.contains(spaceId) ? current.remove(spaceId) : current.add(spaceId);
     await prefs.setStringList(_kMutedSpacesKey, current.toList());
-    state = AsyncData(NotificationPrefs(
-      mutedSpaceIds: current,
-      urgentOnly: previous.urgentOnly,
-    ));
+    state = AsyncData(
+      NotificationPrefs(
+        mutedSpaceIds: current,
+        urgentOnly: previous.urgentOnly,
+      ),
+    );
   }
 
   Future<void> setUrgentOnly(bool value) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setBool(_kUrgentOnlyKey, value);
-    state = AsyncData(NotificationPrefs(
-      mutedSpaceIds: (state.value ?? const NotificationPrefs()).mutedSpaceIds,
-      urgentOnly: value,
-    ));
+    state = AsyncData(
+      NotificationPrefs(
+        mutedSpaceIds: (state.value ?? const NotificationPrefs()).mutedSpaceIds,
+        urgentOnly: value,
+      ),
+    );
   }
 }
 
 final notificationPrefsProvider =
     AsyncNotifierProvider<NotificationPrefsNotifier, NotificationPrefs>(
-        NotificationPrefsNotifier.new);
+      NotificationPrefsNotifier.new,
+    );

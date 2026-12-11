@@ -21,6 +21,16 @@ final spacesProvider = StreamProvider<List<Space>>((ref) {
   return ref.watch(spacesRepositoryProvider).watchMySpaces();
 });
 
+/// Members of [spaceId] with basic profiles — the Home header's member
+/// count and Household Updates actor names (one fetch per space; the
+/// caller falls back gracefully while loading or offline).
+final spaceMembersProvider =
+    FutureProvider.autoDispose.family<List<SpaceMember>, String>(
+        (ref, spaceId) async {
+  if (spaceId.isEmpty || !AppConfig.hasSupabaseConfig) return const [];
+  return ref.watch(spacesRepositoryProvider).listMembers(spaceId);
+});
+
 /// Last active space, persisted across restarts (FR-SPC-04).
 final lastActiveSpaceIdProvider =
     AsyncNotifierProvider<LastActiveSpaceNotifier, String?>(
