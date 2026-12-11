@@ -6,53 +6,6 @@ import '../../l10n/generated/app_localizations.dart';
 import '../theme/app_theme.dart';
 import 'button.dart';
 
-/// Section heading — title-voice text in primary over a hairline rule.
-/// No kicker/eyebrow: hierarchy comes from weight, color and rule.
-class SectionHeading extends StatelessWidget {
-  const SectionHeading(
-    this.text, {
-    super.key,
-    this.trailing,
-    this.first = false,
-  });
-
-  final String text;
-  final Widget? trailing;
-
-  /// First heading on a screen needs less top space (more space above a
-  /// heading than below it still holds via the bottom gap).
-  final bool first;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Padding(
-      padding: EdgeInsets.fromLTRB(20, first ? 16 : 28, 20, 6),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Expanded(
-                child: Text(
-                  text,
-                  style: theme.textTheme.titleLarge?.copyWith(
-                    color: theme.colorScheme.primary,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-              ),
-              ?trailing,
-            ],
-          ),
-          const SizedBox(height: 6),
-          Container(height: 1, color: theme.colorScheme.outline),
-        ],
-      ),
-    );
-  }
-}
-
 /// Stamp-like state mark: squared, outline-only, letterpress feel.
 /// Filled variant is reserved for the committed/critical state (OUT).
 class StatusStamp extends StatelessWidget {

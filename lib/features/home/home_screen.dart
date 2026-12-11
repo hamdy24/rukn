@@ -375,10 +375,12 @@ class HomeScreen extends ConsumerWidget {
         l10n.remainingLeft(unit == null || unit.isEmpty ? n : '$n $unit'),
       );
     }
+    // Stage 8 copy pass: sentence-case priority prose in a subtitle
+    // (the uppercase keys are for badges/stamps).
     parts.add(switch (item.priority) {
-      Priority.urgent => l10n.priorityUrgent,
-      Priority.essential => l10n.priorityEssential,
-      Priority.optional => l10n.priorityOptional,
+      Priority.urgent => l10n.priorityUrgentLabel,
+      Priority.essential => l10n.priorityEssentialLabel,
+      Priority.optional => l10n.priorityOptionalLabel,
     });
     return parts.join(' · ');
   }

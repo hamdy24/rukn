@@ -17,14 +17,18 @@ String historyDate(DateTime dt, Locale locale) =>
 String historyChartDate(DateTime dt) =>
     DateFormat.MMMd('en_US').format(dt.toLocal());
 
-/// Card range label: `Sep – Dec 2026`, or `Dec 2025 – Feb 2026` when the
-/// ends fall in different years (design: `Sep – Dec 2026`).
+/// Card range label: EN `Sep – Dec 2026`, or `Dec 2025 – Feb 2026` when
+/// the ends fall in different years (design: `Sep – Dec 2026`). The AR
+/// design omits the year for a same-year range (`سبتمبر – ديسمبر`) — Stage 8
+/// copy pass follows the design; cross-year ranges keep both years.
 String historyMonthRange(DateTime first, DateTime last, Locale locale) {
   final l = locale.toString();
   final a = DateFormat.MMM(l).format(first.toLocal());
   final b = DateFormat.MMM(l).format(last.toLocal());
   if (first.year == last.year) {
-    return '$a – $b ${DateFormat.y(l).format(last.toLocal())}';
+    return locale.languageCode == 'ar'
+        ? '$a – $b'
+        : '$a – $b ${DateFormat.y(l).format(last.toLocal())}';
   }
   return '$a ${DateFormat.y(l).format(first.toLocal())} – '
       '$b ${DateFormat.y(l).format(last.toLocal())}';

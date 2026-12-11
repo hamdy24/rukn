@@ -1,232 +1,182 @@
 ---
 name: Rukn
-description: Household ledger on the calligrapher's mistara — ruled rows, rubricated headings, stamp-like state marks.
+description: Calm clinical luxury / editorial — warm oat ground, emerald accent, airy cards, tabular figures, bilingual EN/AR.
 colors:
-  rubric-carmine: "#A32B33"
-  rubric-carmine-dark: "#D98A90"
-  gold-leaf: "#A97C2F"
-  paper: "#F4F3F0"
-  paper-raised: "#ECEAE4"
-  paper-text: "#E8E6E0"
-  paper-text-soft: "#A3A5AF"
-  ink: "#20232B"
-  ink-soft: "#565A66"
-  ink-ground: "#17181C"
-  ink-ground-raised: "#212228"
-  rule: "#CFCCC4"
-  rule-dark: "#3A3B42"
-  stock-in: "#2E6B4F"
-  stock-low: "#8A6100"
-  stock-out: "#A32B33"
+  primary: "#1A6B51"
+  on-primary: "#FFFFFF"
+  primary-container: "#A6F2D1"
+  on-primary-container: "#002116"
+  secondary: "#994615"
+  secondary-container: "#FFDBCB"
+  tertiary: "#773632"
+  accent: "#C8703C"
+  success: "#1F6E4A"
+  warning: "#945408"
+  info: "#2A5C6B"
+  error: "#BA1A1A"
+  background: "#FCF9F3"
+  surface-container-lowest: "#FFFFFF"
+  surface-container-low: "#F6F3ED"
+  surface-container: "#F0EEE8"
+  surface-container-high: "#EBE8E2"
+  on-surface: "#1C1C18"
+  on-surface-variant: "#3F4944"
+  outline: "#6D7571"
+  outline-variant: "#BEC9C2"
+  dark-primary: "#8AD6B6"
+  dark-background: "#131410"
+  dark-surface-container-lowest: "#0E0E0B"
+  dark-on-surface: "#E5E2DC"
+  dark-on-surface-variant: "#BEC9C2"
 typography:
-  display:
-    fontFamily: "Amiri, serif"
-    fontSize: "36px"
-    fontWeight: 700
-    lineHeight: 1.2
-  heading:
-    fontFamily: "Amiri, serif"
-    fontSize: "22px"
-    fontWeight: 700
-    lineHeight: 1.3
-  title:
-    fontFamily: "Readex Pro, sans-serif"
-    fontSize: "16px"
-    fontWeight: 600
-    lineHeight: 1.4
-  body:
-    fontFamily: "Readex Pro, sans-serif"
-    fontSize: "14px"
-    fontWeight: 400
-    lineHeight: 1.5
-  label:
-    fontFamily: "Readex Pro, sans-serif"
-    fontSize: "12px"
-    fontWeight: 600
-    lineHeight: 1.3
-    letterSpacing: "0.2px"
-  caption:
-    fontFamily: "Readex Pro, sans-serif"
-    fontSize: "11px"
-    fontWeight: 500
-    lineHeight: 1.3
-    letterSpacing: "0.3px"
-rounded:
-  xs: "4px"
-  sm: "6px"
-  md: "10px"
-  lg: "14px"
-  xl: "16px"
-  sheet: "20px"
-spacing:
-  gutter: "20px"
-  section: "28px"
-  section-first: "16px"
-  row: "14px"
-  row-tight: "12px"
+  display: { fontFamily: "Outfit", fontSize: "34px", fontWeight: 600, lineHeight: "40px", letterSpacing: "-0.4px" }
+  display-mobile: { fontFamily: "Outfit", fontSize: "28px", fontWeight: 600, lineHeight: "34px", letterSpacing: "-0.3px" }
+  headline-lg: { fontFamily: "Outfit", fontSize: "22px", fontWeight: 600, lineHeight: "28px", letterSpacing: "-0.2px" }
+  headline-md: { fontFamily: "Outfit", fontSize: "18px", fontWeight: 600, lineHeight: "24px", letterSpacing: "-0.1px" }
+  title-md: { fontFamily: "DM Sans", fontSize: "16px", fontWeight: 600, lineHeight: "22px" }
+  body-md: { fontFamily: "DM Sans", fontSize: "14px", fontWeight: 400, lineHeight: "20px" }
+  body-sm: { fontFamily: "DM Sans", fontSize: "12px", fontWeight: 500, lineHeight: "16px" }
+  label-lg: { fontFamily: "DM Sans", fontSize: "14px", fontWeight: 600, lineHeight: "20px" }
+  label-sm: { fontFamily: "DM Sans", fontSize: "12px", fontWeight: 600, lineHeight: "16px", letterSpacing: "0.1px" }
+  mono-md: { fontFamily: "DM Mono", fontSize: "14px", fontWeight: 500, lineHeight: "20px" }
+  arabic: "Cairo (replaces Outfit / DM Sans in every role under ar)"
+rounded: { sm: "8px", DEFAULT: "12px", md: "16px", lg: "24px", full: "9999px" }
+spacing: { gutter-xs: "4px", gutter-sm: "8px", gutter-md: "12px", gutter-lg: "16px", gutter-xl: "24px", page-margin: "16px", section: "20px" }
+motion: { state-change: "160ms", surface-enter: "260ms", easing: "cubic-bezier(0.22, 1, 0.36, 1)" }
+elevation:
+  shadow-sm: "0 1px 2px rgba(0,0,0,.05), 0 1px 3px rgba(0,0,0,.10)"
+  shadow-md: "0 4px 6px -1px rgba(0,0,0,.10), 0 2px 4px -2px rgba(0,0,0,.10)"
 components:
-  button-primary:
-    backgroundColor: "{colors.rubric-carmine}"
-    textColor: "#FFFFFF"
-    rounded: "{rounded.md}"
-    height: "52px"
-    typography: "{typography.label}"
-  button-outlined:
-    textColor: "{colors.ink}"
-    rounded: "{rounded.md}"
-    height: "52px"
-    typography: "{typography.label}"
-  input-ruled:
-    textColor: "{colors.ink}"
-    padding: "14px 0"
-    typography: "{typography.title}"
-  chip-status-stamp:
-    textColor: "{colors.stock-low}"
-    rounded: "{rounded.xs}"
-    padding: "3px 9px"
-    typography: "{typography.caption}"
-  nav-bottom:
-    backgroundColor: "{colors.paper}"
-    height: "68px"
-    typography: "{typography.caption}"
-  heading-rubricated:
-    textColor: "{colors.rubric-carmine}"
-    typography: "{typography.heading}"
-  dialog-modal:
-    backgroundColor: "{colors.paper-raised}"
-    rounded: "{rounded.xl}"
-    padding: "24px"
-    typography: "{typography.body}"
+  button-primary: { background: "{colors.primary}", text: "{colors.on-primary}", radius: "{rounded.full}", min-height: "44px", typography: "{typography.label-lg}", shadow: "{elevation.shadow-sm}" }
+  card-surface: { background: "{colors.surface-container-lowest}", radius: "{rounded.md}", padding: "{spacing.gutter-lg}", shadow: "{elevation.shadow-sm}" }
+  chip-filter: { selected: "{colors.primary}", unselected: "{colors.surface-container-lowest}", radius: "{rounded.full}", min-height: "36px", typography: "{typography.label-sm}" }
+  status-pill: { in-stock: "{colors.primary-container}", low-stock: "{colors.secondary-container}", out-of-stock: "{colors.error-container}", radius: "{rounded.full}", typography: "{typography.label-sm}" }
+  input-field: { background: "{colors.surface-container-low}", border: "{colors.outline-variant}", radius: "{rounded.DEFAULT}", min-height: "48px", label: "{typography.label-sm}", text: "{typography.body-md}" }
+  nav-dock: { background: "{colors.surface-container-lowest}", radius: "{rounded.full}", max-width: "358px", bottom-inset: "16px", shadow: "{elevation.shadow-md}" }
 ---
 
-# Design System: Rukn
+# Design System: Rukn — Official Design System
 
 ## Overview
 
-**Creative North Star: "The Household Ledger on the Calligrapher's Mistara"**
+**Creative North Star: calm clinical luxury with an editorial hand.** Rukn is a
+household inventory, price-tracking and shared-shopping app used one-handed in a
+supermarket aisle. The Official Design System replaces the earlier "khatt &
+mistara" world wholesale: warm oat ground (`#FCF9F3`), deep emerald primary
+(`#1A6B51`), airy white cards with `shadow-sm`, generous 16px page margins and
+a strict 4/8/12/16/24 spacing scale. Nothing shouts; hierarchy comes from
+type role, tonal containers and whitespace.
 
-Rukn is a household ledger written on the calligrapher's mistara — the ruled board that keeps lines straight before ink touches paper. Every screen is organized by parallel hairline rules instead of floating cards; structure is drawn, not stacked. The personality is calm and exact, warm the way pressed paper is warm: a tool used a hundred times a month, one-handed, in a supermarket aisle with weak signal. Material 3 governs structure, navigation and components — the world shows through color roles, type, shape and motion, never through off-spec controls.
+Token values are byte-verified from the per-screen Tailwind config
+(md5 `295F81E9F080364793355B1673D84564`, identical across Batches 1–8) and the
+Official DS manifest. `lib/core/theme/app_theme.dart` is the Dart source of
+truth; this file and `.impeccable/design.json` are its documentation mirrors.
 
-The palette is a small committed set: cool stone paper ground, iron-gall blue-black text (never pure black), one rubric-carmine accent carrying headings, primary actions and active navigation, gold-leaf hairlines reserved for owner/star moments, and semantic traffic colors used only for stock status. Typography pairs Amiri (Bulaq-press naskh warmth, both scripts) over Readex Pro (bilingual UI, both scripts) — Arabic is first-class, not a translation layer: layouts mirror, numbers localize, charts and codes stay pinned left-to-right.
+**Key characteristics**
 
-The world explicitly rejects the inventory category's defaults: the rounded-card dashboard, elevation-as-hierarchy, and font-size sprawl. Hierarchy comes from weight, case, color and rules. The memorable moment is the first-run walkthrough, where an invisible reed pen draws ركن in one continuous stroke and the mistara rules unfurl into the live ledger.
-
-**Key Characteristics:**
-- Ruled rows, not cards — 1px hairlines carry all structure, edge to edge
-- Rubricated hierarchy — Amiri carmine section headings; weight/case/rule over size
-- Stamp-like state marks — squared, outline-first, filled only for the committed OUT state
-- Bilingual-first — full RTL mirroring, Arabic-Indic digits, fonts that carry both scripts in one voice
-- Flat by default — zero elevation; tonal steps and hairlines do the work of depth
-- Authored motion — pen-nib ink reveal, eased page slides, Predictive Back honored
+- Emerald primary + oat ground in light; warm charcoal + lifted mint in dark.
+- Outfit headlines, DM Sans UI, DM Mono figures; Cairo replaces both Latin
+  faces under `ar` (RTL mirrors the whole layout).
+- Rounded surfaces: 8 / 12 / 16 / 24 / full — cards use 12 or 24, chips and
+  buttons are pills.
+- Elevation is restrained: `shadow-sm` on cards/buttons, `shadow-md` only on
+  the floating nav dock and confirmation surfaces.
+- Motion is cushioned: 160 ms state changes, 260 ms surface entry,
+  `cubic-bezier(0.22, 1, 0.36, 1)` — never bouncy.
+- **Western digits everywhere** (`0-9`) in both locales for money, quantities,
+  dates and invite codes; money always renders `<number> <CODE>` with the
+  explicit per-Space currency.
 
 ## Colors
 
-The palette reads as one material — paper, ink, one committed rubric accent, a whisper of gold — with semantic traffic colors appearing only on stock stamps.
+Light roles: primary `#1A6B51`, secondary `#994615`, tertiary `#773632`,
+accent `#C8703C`, success `#1F6E4A`, warning `#945408`, info `#2A5C6B`,
+error `#BA1A1A`. Neutrals climb from the oat background `#FCF9F3` through
+`#F6F3ED` / `#F0EEE8` / `#EBE8E2` to pure white surface-container-lowest;
+text is `#1C1C18` with `#3F4944` for secondary copy, outlines `#6D7571` /
+`#BEC9C2`.
 
-### Primary
-- **Rubric Carmine** (#A32B33): the single committed accent — rubricated section headings, filled primary buttons, active bottom-nav icon/label, focused input rule, the OUT status stamp. Dark mode lifts it to **Rubric Lifted** (#D98A90) for contrast on the ink ground.
-- **Stock Out** (#A32B33): OUT aliases the rubric on purpose — "needed now" and "committed accent" are the same urgency.
+Dark roles invert: primary `#8AD6B6`, background `#131410`, lowest surface
+`#0E0E0B`, text `#E5E2DC` / `#BEC9C2`. Status pills are tonal containers:
+primary-container for IN STOCK, secondary-container for LOW STOCK,
+error-container for OUT OF STOCK; priority uses solid secondary for URGENT,
+surface-container for ESSENTIAL, quiet surface-container-low for OPTIONAL.
 
-### Secondary
-- **Gold Leaf** (#A97C2F): owner/star moments only — the invite stamp border, owner marks. It never appears as generic chrome.
+**Named rules**
 
-### Neutral
-- **Cool Stone Paper** (#F4F3F0) with **Paper Raised** (#ECEAE4): light ground and raised surfaces (dialogs, sheets, nav bar).
-- **Iron-Gall Ink** (#20232B) with **Soft Ink** (#565A66): primary and secondary text on paper.
-- **Mistara Rule** (#CFCCC4): every hairline — dividers, input underlines, row separators, the nav's top rule.
-- Dark mode inverts the material: **Ink Ground** (#17181C / raised #212228), **Paper Text** (#E8E6E0 / soft #A3A5AF), **Rule Dark** (#3A3B42).
-- **Ledger Green** (#2E6B4F) and **Ledger Amber** (#8A6100): IN and LOW stamps only.
-
-### Named Rules
-**The Rubric Rule.** Carmine marks what is committed: headings, primary actions, active nav, focus, OUT. If carmine appears on inert chrome, it is a bug.
-**The Gold Rule.** Gold appears only on owner/star moments — the invite stamp and owner marks. Never on buttons, links, or navigation.
-**The Never-Black Rule.** Grounds and text are paper and iron-gall ink (or their dark-mode pair). Pure #000000 and #FFFFFF never appear as ground or text.
+- **The Emerald Rule.** Emerald marks committed actions and active navigation;
+  it never becomes decoration on inert chrome.
+- **The Tonal Rule.** State is a container fill + matching on-color, never a
+  bare outline or a saturated border.
+- **The Digit Rule.** Western digits + explicit currency code in both locales;
+  use `formatMoney` / `moneyDigits` / `AppTheme.tabular` rather than `toString()`.
 
 ## Typography
 
-**Display Font:** Amiri (Regular/Bold, OFL, `assets/fonts/`)
-**Body Font:** Readex Pro (variable, OFL, `assets/fonts/`)
-**Both scripts:** each face carries Arabic and Latin — one voice in AR and EN.
+Ten roles map onto the Material `TextTheme` by name (see `AppTheme`'s header
+table): display-lg 34/40 → `displayLarge`, display-lg-mobile 28/34 →
+`displayMedium/Small`, headline-lg 22/28 → `headlineLarge`, headline-md 18/24 →
+`headlineMedium/Small`, title-md 16/22 → `titleLarge/Medium`, mono-md 14/20 →
+`titleSmall` (read through `AppTheme.monoMdOf`), body-md 14/20 →
+`bodyLarge/Medium`, body-sm 12/16 → `bodySmall`, label-lg 14/20 → `labelLarge`,
+label-sm 12/16 → `labelMedium/Small`. Outfit carries display/headline, DM Sans
+title/body/label, DM Mono figures. Arabic uses Cairo in every role except mono.
 
-**Character:** Bulaq-press naskh warmth for anything that speaks (titles, headings, the brand word) over a precise geometric UI sans for anything that works (rows, labels, numbers). The pairing feels printed rather than rendered.
-
-### Hierarchy
-- **Display** (Amiri, w700, 36–57px, 1.15–1.2): the walkthrough brand word and screen-defining moments.
-- **Headline** (Amiri, w700/w400, 24–32px, 1.25–1.3): dialog and empty-state titles.
-- **Title** (heading: Amiri w700 22px; UI title: Readex w600 16/14px): rubricated section headings in carmine; row titles and link labels.
-- **Body** (Readex, w400, 14–16px, 1.5): everything read — row copy, hints, dialogs, walkthrough prose.
-- **Label** (Readex, w500–w600, 11–14px, +0.2–0.3px tracking): buttons, nav labels, captions; stamps go w700 with +0.6px tracking, uppercase.
-
-### Named Rules
-**The Rule-Over-Size Rule.** Hierarchy is built from weight, case, color and hairline rules — not from inventing font sizes. Screens stay inside this tight scale; a new size needs a new reason.
+**Named rule:** use the role, not a one-off `fontSize`. A new size needs a new
+design token.
 
 ## Layout
 
-The mistara board is full-bleed: 1px hairlines run edge to edge within a 20px horizontal gutter, and rows — not cards — are the unit of content. Rows carry 12–14px vertical padding (56px minimum tile height); a section opens with 28px above its rubricated heading (16px when it is the first on screen) and 6px between heading and rule.
+390 px is the design canvas but the app is constraint-based, never fixed-width:
+16 px page margins, 12 px gutters between controls, 20 px section spacing.
+Touch targets are 44–48 px minimum. Four ledger destinations live in one
+floating pill dock (`max-width: 358px`, `bottom: 16px` + SafeArea); every
+scrollable page adds `NavDock.clearanceOf(context)` bottom padding so the last
+row clears it. Sub-surfaces (settings, detail, checkout) are pushed over the
+shell and use a back circle instead of the dock. Arabic mirrors rows, chips and
+chevrons; charts, money and codes stay LTR-pinned.
 
-The masthead is a plain app bar (Amiri title, no elevation, no centering) whose rules do the hierarchy; the space name and currency stamp sit in one ruled row. The bottom navigation is a fixed 68px Material bar with always-visible labels, preceded by the board's bottom hairline. Screens mirror completely in RTL — rows, nav order, chevrons flip automatically (directional icons must never be hand-flipped); charts and invite codes pin left-to-right in both locales. Phone-first compact width is the shipped class; expanded widths step to a Material navigation rail (tablet layout untested).
+## Elevation & Shapes
 
-## Elevation & Depth
-
-There are no shadows in this system except the single FAB (elevation 2): `surfaceTint` is transparent, and app bars, dialogs, sheets and lists all sit at elevation 0. Depth is conveyed by hairlines plus one tonal step (paper → paper-raised; ink ground → ink ground raised) — the way ink sits on a ruled board, not the way cards hover over a feed.
-
-### Named Rules
-**The Flat-By-Default Rule.** Surfaces are flat at rest. If something appears to float, it must justify it — only the FAB does.
-
-## Shapes
-
-Marks are squared; surfaces soften with size. Status stamps are near-square (4px), chips 6px, buttons and snackbars 10px, the FAB 14px, dialogs 16px (wearing a hairline border), bottom sheets 20px on top. Borders are always 1px hairlines in the rule color — there are no thick outlines, no gradients, no drop shadows.
-
-### Named Rules
-**The Radius-Grows-With-Surface Rule.** The larger the container, the softer its corner; anything pressed as a mark (stamps, chips) stays near-square so state reads like letterpress.
+`shadow-sm` = two 1–3 px black shadows at 5–10% alpha; `shadow-md` = the Tailwind
+default used only on the dock and confirmation bars. Radius grows with surface:
+8 (small marks), 12 (design `DEFAULT`: item cards, chips, banners), 16
+(`rounded-md` in code: cards, dialogs), 24 (`rounded-lg`: hero/empty cards),
+full (buttons, pills, avatars). Borders are 1 px hairlines in
+`outlineVariant`, never gradients.
 
 ## Components
 
-### Buttons
-- **Shape:** gently squared (10px radius), minimum 64×52px — one-hand friendly.
-- **Primary:** carmine fill, white label (Readex w600 14px); used for the one committed action per view.
-- **Outlined:** hairline border, ink label — secondary actions (Cancel, Join).
-- **Text/ghost:** carmine label, no border.
-- **States:** Material ink splash (InkSparkle); focus reads through the carmine rule/fill, no glow rings.
-
-### Status Stamps (signature)
-Squared outline marks (4px radius, 1px semantic border, transparent fill) carrying an uppercase w700 label with +0.6px tracking — IN green, LOW amber, OUT carmine with a 12%-tint fill reserved for the committed state. Currency badges and priority notes reuse the same mark grammar.
-
-### Rubricated Section Heading (signature)
-Amiri w700 22px in carmine, followed immediately by a full-width 1px hairline — the heading is a rubric line on the ruled board, not a font-size jump.
-
-### Inputs / Fields
-Ruled underline rows, never boxes: no fill, no side borders; hairline underline at rest, 1.5px carmine when focused; 14px vertical padding; labels and hints in soft ink (Readex). Dialog fields follow the same ruling.
-
-### Hints (signature)
-`DismissibleHint` — a full-bleed ruled band under a section heading: body copy plus a 48px close target. Dismissal persists per hint flag; a hint never shows twice.
-
-### Navigation
-Material 3 bottom bar, 68px, always-show labels, carmine selected state (icon + label + 14%-tint indicator pill), hairline top border, labels localized per locale. Four destinations: Home, Inventory, Shopping, History.
-
-### Dialogs & Sheets
-Dialogs sit on paper-raised with a 16px corner and a 1px hairline border, elevation 0, Amiri headline title. Bottom sheets are paper-raised with a 20px top corner and a drag handle. One primary carmine action per dialog.
-
-### Empty States (signature)
-`EmptyLedger` — authored ledger linework illustration, Amiri headline, soft-ink body, one primary action; centered with generous 28px padding so an empty screen still feels composed, not broken.
-
-### FlowChevron
-Row-end chevron that inherits `matchTextDirection` — it mirrors itself in RTL. Never hand-flip directional icons.
+- **PillButton** — 44 px min, pill radius, four variants: primary (solid +
+  shadow-sm), secondary (primary-container), tertiary (surface-container),
+  destructive (error). Disabled = surface-container-high at 60%.
+- **PillChip** — 36 px min; selected solid primary/secondary, unselected quiet
+  low surface with (or without) shadow-sm.
+- **LedgerCard** — white surface, radius 24, padding 16, gap 8, shadow-sm.
+- **InputField** — persistent label above, 48 px field on `surfaceContainerLow`,
+  12 px radius, error recolors label/border; `suffixIcon` carries currency.
+- **StatusPill / PriorityBadge** — tonal fills + 14/12 px icons, uppercase
+  status words (Cairo unaffected by `toUpperCase`).
+- **Banners** — success / offline / error tonal containers, 12 px radius,
+  leading icon + body-sm copy.
+- **NavDock** — floating four-item pill, active item expands to icon + label.
+- **EmptyLedger / CornerArt** — centered linework + headline-md + body + one
+  pill action.
+- **DismissibleHint** — contextual hint band with persistent per-flag dismissal.
+- **Checkout sheet** — drag handle, item header, inline price/qty validation,
+  resulting-status preview, Cancel / Confirm; lifted above the dock slot.
 
 ## Do's and Don'ts
 
-### Do:
-- **Do** separate content with full-width 1px hairlines in the rule color — rows and rules are the layout.
-- **Do** set section titles in Amiri carmine over their rule; let weight and case do the hierarchy.
-- **Do** keep stamps squared and outline-first; fill only the OUT/committed state.
-- **Do** mirror the whole layout in RTL, and pin charts, prices and invite codes left-to-right in both locales.
-- **Do** format numbers per locale (Arabic-Indic digits under `ar`) and money per Space currency.
-- **Do** keep every surface at elevation 0 (FAB excepted) and let one tonal step separate a dialog from the page.
+**Do** read tokens from `AppTheme` / ARB, keep every state inside the design's
+component set, mirror in RTL, and format all figures with the digit rule.
 
-### Don't:
-- **Don't** wrap list content in rounded cards or elevated panels — that is the off-world default this design refuses.
-- **Don't** introduce new font sizes to create hierarchy; use weight, case, color or a rule instead.
-- **Don't** use pure black or pure white as ground or text, and don't add drop shadows to dialogs, sheets or rows.
-- **Don't** hand-flip directional icons (chevrons, arrows) — let `matchTextDirection` do it once.
-- **Don't** spend carmine on inert chrome or gold on anything but owner/star moments.
-- **Don't** ship untranslated labels: every user-facing string lives in the ARB files, EN and AR together.
+**Don't** reintroduce the carmine/ink/gold palette, Arabic-Indic digits,
+fixed 390 px widths, one-off font sizes, heavy borders, or hand-flipped
+chevrons. Don't ship a user-facing string that exists only in one locale.
+
+## Status
+
+Stages 1–8 of the approved UI migration are implemented. Repository docs
+(`DECISIONS.md`, `extras/`) are the scope/progress source of truth; design
+deviations deferred at earlier stages are listed in `extras/STAGE_BREAKDOWN.md`.
