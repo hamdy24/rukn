@@ -1367,4 +1367,127 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get save => 'حفظ';
+
+  @override
+  String get shopTitle => 'قائمة التسوق';
+
+  @override
+  String shopSubtitle(String space) {
+    return '$space · مشتقة تلقائياً';
+  }
+
+  @override
+  String get derivedBadge => 'تلقائي';
+
+  @override
+  String shopUrgentCount(int count) {
+    return 'عاجل ($count)';
+  }
+
+  @override
+  String get tapAnyItem => 'اضغط لأتمام الشراء';
+
+  @override
+  String shopAllChip(int count) {
+    return 'الكل ($count)';
+  }
+
+  @override
+  String shopUrgentChip(int count) {
+    return 'عاجل ($count)';
+  }
+
+  @override
+  String shopOutChip(int count) {
+    return 'نفد ($count)';
+  }
+
+  @override
+  String shopLowChip(int count) {
+    return 'منخفض ($count)';
+  }
+
+  @override
+  String shopCardMeta(String remaining, String why) {
+    return 'المتبقي: $remaining · السبب: $why';
+  }
+
+  @override
+  String shopQueuedSync(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count مشترى في انتظار المزامنة',
+      many: '$count مشترى في انتظار المزامنة',
+      few: '$count مشتريات في انتظار المزامنة',
+      two: 'مشتريان في انتظار المزامنة',
+      one: 'مشترى واحد في انتظار المزامنة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get shopEmptyTitle => 'المخزون مكتمل بالكامل';
+
+  @override
+  String get shopEmptyBody =>
+      'تظهر الأصناف هنا تلقائياً عند تحول حالتها في المخزون إلى منخفض أو نفد.';
+
+  @override
+  String get reviewInventory => 'مراجعة المخزون';
+
+  @override
+  String get checkoutItemLabel => 'تسجيل شراء';
+
+  @override
+  String checkoutMeta(String category, String current) {
+    return '$category · الحالي: $current';
+  }
+
+  @override
+  String get actualPurchasePrice => 'سعر الشراء الفعلي';
+
+  @override
+  String get priceInvalid => 'أدخل سعر شراء صحيحاً أكبر من 0.';
+
+  @override
+  String qtyBoughtWithUnit(String unit) {
+    return 'الكمية المشتراة ($unit)';
+  }
+
+  @override
+  String updatedQtyWithUnit(String unit) {
+    return 'الرصيد المحدث ($unit)';
+  }
+
+  @override
+  String get qtyInvalid => 'أدخل كمية أكبر من 0.';
+
+  @override
+  String get resultingStatus => 'الحالة الناتجة للمخزون';
+
+  @override
+  String get leavesShoppingList => 'يُزال من التسوق';
+
+  @override
+  String get confirmPurchase => 'تأكيد الشراء';
+
+  @override
+  String get checkoutOfflineBanner =>
+      'الشبكة غير متاحة. سيُحفظ الشراء محلياً ويُزامن تلقائياً.';
+
+  @override
+  String get checkoutFailBanner =>
+      'تعذّر تسجيل الشراء. يرجى المحاولة مرة أخرى.';
+
+  @override
+  String purchasedSnackbar(String name) {
+    return 'تم شراء $name';
+  }
+
+  @override
+  String get arrangeByCategory => 'تجميع حسب التصنيف';
+
+  @override
+  String get arrangeByPriority => 'ترتيب حسب الأولوية';
 }

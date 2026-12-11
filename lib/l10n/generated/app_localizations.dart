@@ -2323,6 +2323,180 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Save'**
   String get save;
+
+  /// No description provided for @shopTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Shopping List'**
+  String get shopTitle;
+
+  /// B5 list header subtitle under the title
+  ///
+  /// In en, this message translates to:
+  /// **'{space} · Auto-derived'**
+  String shopSubtitle(String space);
+
+  /// No description provided for @derivedBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Derived'**
+  String get derivedBadge;
+
+  /// Summary-card sub-line urgent count
+  ///
+  /// In en, this message translates to:
+  /// **'{count,plural, =1{1 Urgent} other{{count} Urgent}}'**
+  String shopUrgentCount(int count);
+
+  /// No description provided for @tapAnyItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap any item to checkout'**
+  String get tapAnyItem;
+
+  /// B5 shopping filter chip
+  ///
+  /// In en, this message translates to:
+  /// **'All ({count})'**
+  String shopAllChip(int count);
+
+  /// B5 shopping filter chip
+  ///
+  /// In en, this message translates to:
+  /// **'Urgent ({count})'**
+  String shopUrgentChip(int count);
+
+  /// B5 shopping filter chip
+  ///
+  /// In en, this message translates to:
+  /// **'Out of Stock ({count})'**
+  String shopOutChip(int count);
+
+  /// B5 shopping filter chip
+  ///
+  /// In en, this message translates to:
+  /// **'Low Stock ({count})'**
+  String shopLowChip(int count);
+
+  /// B5 item-card meta line; design's numeric threshold omitted (no column)
+  ///
+  /// In en, this message translates to:
+  /// **'Remaining: {remaining} · Why: {why}'**
+  String shopCardMeta(String remaining, String why);
+
+  /// B5 pending-sync banner (queue count)
+  ///
+  /// In en, this message translates to:
+  /// **'{count,plural, =1{1 purchase queued for sync} other{{count} purchases queued for sync}}'**
+  String shopQueuedSync(int count);
+
+  /// No description provided for @shopEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything is stocked'**
+  String get shopEmptyTitle;
+
+  /// No description provided for @shopEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Items appear here automatically when their inventory status becomes LOW STOCK or OUT OF STOCK.'**
+  String get shopEmptyBody;
+
+  /// No description provided for @reviewInventory.
+  ///
+  /// In en, this message translates to:
+  /// **'Review Inventory'**
+  String get reviewInventory;
+
+  /// No description provided for @checkoutItemLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Checkout Item'**
+  String get checkoutItemLabel;
+
+  /// Checkout sheet item meta; design's threshold omitted (no column)
+  ///
+  /// In en, this message translates to:
+  /// **'{category} · Current: {current}'**
+  String checkoutMeta(String category, String current);
+
+  /// No description provided for @actualPurchasePrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Actual Purchase Price'**
+  String get actualPurchasePrice;
+
+  /// No description provided for @priceInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid purchase price greater than 0.'**
+  String get priceInvalid;
+
+  /// Checkout sheet quantity-bought label
+  ///
+  /// In en, this message translates to:
+  /// **'Qty Bought ({unit})'**
+  String qtyBoughtWithUnit(String unit);
+
+  /// Checkout sheet updated remaining-quantity label
+  ///
+  /// In en, this message translates to:
+  /// **'Updated Qty ({unit})'**
+  String updatedQtyWithUnit(String unit);
+
+  /// No description provided for @qtyInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter qty > 0.'**
+  String get qtyInvalid;
+
+  /// No description provided for @resultingStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Resulting Inventory Status'**
+  String get resultingStatus;
+
+  /// No description provided for @leavesShoppingList.
+  ///
+  /// In en, this message translates to:
+  /// **'Leaves Shopping List'**
+  String get leavesShoppingList;
+
+  /// No description provided for @confirmPurchase.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm Purchase'**
+  String get confirmPurchase;
+
+  /// No description provided for @checkoutOfflineBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Network unavailable. Purchase will save locally and sync automatically.'**
+  String get checkoutOfflineBanner;
+
+  /// No description provided for @checkoutFailBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not record purchase. Please try again.'**
+  String get checkoutFailBanner;
+
+  /// Post-checkout confirmation (no B5 purchase-summary screen in approved scope)
+  ///
+  /// In en, this message translates to:
+  /// **'{name} purchased'**
+  String purchasedSnackbar(String name);
+
+  /// No description provided for @arrangeByCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Group by category'**
+  String get arrangeByCategory;
+
+  /// No description provided for @arrangeByPriority.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort by priority'**
+  String get arrangeByPriority;
 }
 
 class _AppLocalizationsDelegate

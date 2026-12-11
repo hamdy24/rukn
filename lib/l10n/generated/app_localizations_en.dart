@@ -1337,4 +1337,130 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get save => 'Save';
+
+  @override
+  String get shopTitle => 'Shopping List';
+
+  @override
+  String shopSubtitle(String space) {
+    return '$space · Auto-derived';
+  }
+
+  @override
+  String get derivedBadge => 'Derived';
+
+  @override
+  String shopUrgentCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Urgent',
+      one: '1 Urgent',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get tapAnyItem => 'Tap any item to checkout';
+
+  @override
+  String shopAllChip(int count) {
+    return 'All ($count)';
+  }
+
+  @override
+  String shopUrgentChip(int count) {
+    return 'Urgent ($count)';
+  }
+
+  @override
+  String shopOutChip(int count) {
+    return 'Out of Stock ($count)';
+  }
+
+  @override
+  String shopLowChip(int count) {
+    return 'Low Stock ($count)';
+  }
+
+  @override
+  String shopCardMeta(String remaining, String why) {
+    return 'Remaining: $remaining · Why: $why';
+  }
+
+  @override
+  String shopQueuedSync(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count purchases queued for sync',
+      one: '1 purchase queued for sync',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get shopEmptyTitle => 'Everything is stocked';
+
+  @override
+  String get shopEmptyBody =>
+      'Items appear here automatically when their inventory status becomes LOW STOCK or OUT OF STOCK.';
+
+  @override
+  String get reviewInventory => 'Review Inventory';
+
+  @override
+  String get checkoutItemLabel => 'Checkout Item';
+
+  @override
+  String checkoutMeta(String category, String current) {
+    return '$category · Current: $current';
+  }
+
+  @override
+  String get actualPurchasePrice => 'Actual Purchase Price';
+
+  @override
+  String get priceInvalid => 'Enter a valid purchase price greater than 0.';
+
+  @override
+  String qtyBoughtWithUnit(String unit) {
+    return 'Qty Bought ($unit)';
+  }
+
+  @override
+  String updatedQtyWithUnit(String unit) {
+    return 'Updated Qty ($unit)';
+  }
+
+  @override
+  String get qtyInvalid => 'Enter qty > 0.';
+
+  @override
+  String get resultingStatus => 'Resulting Inventory Status';
+
+  @override
+  String get leavesShoppingList => 'Leaves Shopping List';
+
+  @override
+  String get confirmPurchase => 'Confirm Purchase';
+
+  @override
+  String get checkoutOfflineBanner =>
+      'Network unavailable. Purchase will save locally and sync automatically.';
+
+  @override
+  String get checkoutFailBanner =>
+      'Could not record purchase. Please try again.';
+
+  @override
+  String purchasedSnackbar(String name) {
+    return '$name purchased';
+  }
+
+  @override
+  String get arrangeByCategory => 'Group by category';
+
+  @override
+  String get arrangeByPriority => 'Sort by priority';
 }

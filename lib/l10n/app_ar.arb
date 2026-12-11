@@ -489,5 +489,88 @@
   "catDeleteEmptyBody": "لا توجد أصناف تستخدم هذا التصنيف. حذفه سيزيله من مساحتك.",
   "deleteCategoryAction": "حذف التصنيف",
   "offlineQueuedSnackbar": "بدون اتصال — ستتم المزامنة عند عودة الاتصال",
-  "save": "حفظ"
+  "save": "حفظ",
+"shopTitle": "قائمة التسوق",
+  "shopSubtitle": "{space} · مشتقة تلقائياً",
+  "@shopSubtitle": {
+    "description": "B5 list header subtitle under the title",
+    "placeholders": { "space": { "type": "String" } }
+  },
+  "derivedBadge": "تلقائي",
+  "shopUrgentCount": "عاجل ({count})",
+  "@shopUrgentCount": {
+    "description": "Summary-card sub-line urgent count (official AR design copy)",
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "tapAnyItem": "اضغط لأتمام الشراء",
+  "shopAllChip": "الكل ({count})",
+  "@shopAllChip": {
+    "description": "B5 shopping filter chip",
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "shopUrgentChip": "عاجل ({count})",
+  "@shopUrgentChip": {
+    "description": "B5 shopping filter chip",
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "shopOutChip": "نفد ({count})",
+  "@shopOutChip": {
+    "description": "B5 shopping filter chip",
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "shopLowChip": "منخفض ({count})",
+  "@shopLowChip": {
+    "description": "B5 shopping filter chip",
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "shopCardMeta": "المتبقي: {remaining} · السبب: {why}",
+  "@shopCardMeta": {
+    "description": "B5 item-card meta line; design's numeric threshold omitted (no column)",
+    "placeholders": {
+      "remaining": { "type": "String" },
+      "why": { "type": "String" }
+    }
+  },
+  "shopQueuedSync": "{count,plural, one{مشترى واحد في انتظار المزامنة} two{مشتريان في انتظار المزامنة} few{{count} مشتريات في انتظار المزامنة} many{{count} مشترى في انتظار المزامنة} other{{count} مشترى في انتظار المزامنة}}",
+  "@shopQueuedSync": {
+    "description": "B5 pending-sync banner (queue count)",
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "shopEmptyTitle": "المخزون مكتمل بالكامل",
+  "shopEmptyBody": "تظهر الأصناف هنا تلقائياً عند تحول حالتها في المخزون إلى منخفض أو نفد.",
+  "reviewInventory": "مراجعة المخزون",
+  "checkoutItemLabel": "تسجيل شراء",
+  "checkoutMeta": "{category} · الحالي: {current}",
+  "@checkoutMeta": {
+    "description": "Checkout sheet item meta; design's threshold omitted (no column)",
+    "placeholders": {
+      "category": { "type": "String" },
+      "current": { "type": "String" }
+    }
+  },
+  "actualPurchasePrice": "سعر الشراء الفعلي",
+  "priceInvalid": "أدخل سعر شراء صحيحاً أكبر من 0.",
+  "qtyBoughtWithUnit": "الكمية المشتراة ({unit})",
+  "@qtyBoughtWithUnit": {
+    "description": "Checkout sheet quantity-bought label",
+    "placeholders": { "unit": { "type": "String" } }
+  },
+  "updatedQtyWithUnit": "الرصيد المحدث ({unit})",
+  "@updatedQtyWithUnit": {
+    "description": "Checkout sheet updated remaining-quantity label",
+    "placeholders": { "unit": { "type": "String" } }
+  },
+  "qtyInvalid": "أدخل كمية أكبر من 0.",
+  "resultingStatus": "الحالة الناتجة للمخزون",
+  "leavesShoppingList": "يُزال من التسوق",
+  "confirmPurchase": "تأكيد الشراء",
+  "checkoutOfflineBanner": "الشبكة غير متاحة. سيُحفظ الشراء محلياً ويُزامن تلقائياً.",
+  "checkoutFailBanner": "تعذّر تسجيل الشراء. يرجى المحاولة مرة أخرى.",
+  "purchasedSnackbar": "تم شراء {name}",
+  "@purchasedSnackbar": {
+    "description": "Post-checkout confirmation (no B5 purchase-summary screen in approved scope)",
+    "placeholders": { "name": { "type": "String" } }
+  },
+"arrangeByCategory": "تجميع حسب التصنيف",
+  "arrangeByPriority": "ترتيب حسب الأولوية"
 }

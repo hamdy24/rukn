@@ -680,5 +680,88 @@
   "catDeleteEmptyBody": "No items use this category. Deleting it will remove it from your Space.",
   "deleteCategoryAction": "Delete Category",
   "offlineQueuedSnackbar": "Offline — will sync when back online",
-  "save": "Save"
+  "save": "Save",
+"shopTitle": "Shopping List",
+  "shopSubtitle": "{space} · Auto-derived",
+  "@shopSubtitle": {
+    "description": "B5 list header subtitle under the title",
+    "placeholders": { "space": { "type": "String" } }
+  },
+  "derivedBadge": "Derived",
+  "shopUrgentCount": "{count,plural, =1{1 Urgent} other{{count} Urgent}}",
+  "@shopUrgentCount": {
+    "description": "Summary-card sub-line urgent count",
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "tapAnyItem": "Tap any item to checkout",
+  "shopAllChip": "All ({count})",
+  "@shopAllChip": {
+    "description": "B5 shopping filter chip",
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "shopUrgentChip": "Urgent ({count})",
+  "@shopUrgentChip": {
+    "description": "B5 shopping filter chip",
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "shopOutChip": "Out of Stock ({count})",
+  "@shopOutChip": {
+    "description": "B5 shopping filter chip",
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "shopLowChip": "Low Stock ({count})",
+  "@shopLowChip": {
+    "description": "B5 shopping filter chip",
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "shopCardMeta": "Remaining: {remaining} · Why: {why}",
+  "@shopCardMeta": {
+    "description": "B5 item-card meta line; design's numeric threshold omitted (no column)",
+    "placeholders": {
+      "remaining": { "type": "String" },
+      "why": { "type": "String" }
+    }
+  },
+  "shopQueuedSync": "{count,plural, =1{1 purchase queued for sync} other{{count} purchases queued for sync}}",
+  "@shopQueuedSync": {
+    "description": "B5 pending-sync banner (queue count)",
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "shopEmptyTitle": "Everything is stocked",
+  "shopEmptyBody": "Items appear here automatically when their inventory status becomes LOW STOCK or OUT OF STOCK.",
+  "reviewInventory": "Review Inventory",
+  "checkoutItemLabel": "Checkout Item",
+  "checkoutMeta": "{category} · Current: {current}",
+  "@checkoutMeta": {
+    "description": "Checkout sheet item meta; design's threshold omitted (no column)",
+    "placeholders": {
+      "category": { "type": "String" },
+      "current": { "type": "String" }
+    }
+  },
+  "actualPurchasePrice": "Actual Purchase Price",
+  "priceInvalid": "Enter a valid purchase price greater than 0.",
+  "qtyBoughtWithUnit": "Qty Bought ({unit})",
+  "@qtyBoughtWithUnit": {
+    "description": "Checkout sheet quantity-bought label",
+    "placeholders": { "unit": { "type": "String" } }
+  },
+  "updatedQtyWithUnit": "Updated Qty ({unit})",
+  "@updatedQtyWithUnit": {
+    "description": "Checkout sheet updated remaining-quantity label",
+    "placeholders": { "unit": { "type": "String" } }
+  },
+  "qtyInvalid": "Enter qty > 0.",
+  "resultingStatus": "Resulting Inventory Status",
+  "leavesShoppingList": "Leaves Shopping List",
+  "confirmPurchase": "Confirm Purchase",
+  "checkoutOfflineBanner": "Network unavailable. Purchase will save locally and sync automatically.",
+  "checkoutFailBanner": "Could not record purchase. Please try again.",
+  "purchasedSnackbar": "{name} purchased",
+  "@purchasedSnackbar": {
+    "description": "Post-checkout confirmation (no B5 purchase-summary screen in approved scope)",
+    "placeholders": { "name": { "type": "String" } }
+  },
+"arrangeByCategory": "Group by category",
+  "arrangeByPriority": "Sort by priority"
 }
