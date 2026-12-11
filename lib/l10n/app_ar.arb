@@ -6,25 +6,108 @@
 
   "walkSkip": "تخطي",
   "walkNext": "التالي",
-  "walkOpenHome": "افتح منزلي",
-  "walk1Title": "ركن منزلك",
-  "walk1Body": "يحفظ ركن ما لديك وما تحتاجه وكم سعر كل شيء — دفتر واحد تثقان به معًا.",
+  "walkGetStarted": "ابدأ الآن",
+  "walkStep": "الخطوة {n} من 4",
+  "walk1Title": "مرحباً بك في ركن",
+  "walk1Body": "سجل مشترك وهادئ لما في المنزل، وما يحتاج للشراء، وما تم دفعه—مصمم للأزواج والعائلات والسكن المشترك.",
   "walk2Title": "القائمة تكتب نفسها",
-  "walk2Body": "كل ما نفد أو يوشك على النفاد ينتقل إلى قائمة التسوق تلقائيًا. بلا مفاوضات في المحادثات.",
-  "walk3Title": "الدفتر لا ينسى",
-  "walk3Body": "كل عملية شراء تسجّل السعر الحقيقي الذي دفعته — تُبنى المجاميع على ما دفعته فعلًا.",
-  "walk4Title": "شارك الركن",
-  "walk4Body": "أرسل رمز الدعوة. ينضم شريكك وتتسوقان معًا من القائمة ذاتها. مجاني إلى الأبد.",
+  "walk2Body": "عند تحديد أي صنف كـ منخفض أو نفد، يظهر تلقائياً في قائمة التسوق—حتى بدون اتصال بالإنترنت.",
+  "walk3Title": "سجل أسعار لا ينسى",
+  "walk3Body": "سجل الأسعار الفعلية عند الدفع لبناء سجل مشتريات دائم ومتابعة تغير الأسعار بمرور الوقت.",
+  "walk4Title": "شارك منزلك مع عائلتك",
+  "walk4Body": "أنشئ مساحة لمنزلك، وادعُ أفراد الأسرة أو شركاء السكن، ونسّق التسوق بصلاحيات متساوية للجميع.",
 
-  "demoInventory": "المخزون",
-  "demoShoppingDerived": "التسوق — تلقائي",
-  "demoBread": "خبز",
-  "demoMilk": "حليب",
-  "demoDetergent": "مسحوق غسيل",
-  "demoChartCaption": "حليب — آخر 5 عمليات شراء",
-  "demoThisMonth": "هذا الشهر",
-  "demoInviteCode": "رمز الدعوة",
-  "demoPartnerJoins": "ينضم شريكك بهذا الرمز",
+  "walkMockSharedHome": "بيت مشترك",
+  "walkMockMembers": "٣ أفراد",
+  "walkMockPantry": "المخزن",
+  "walkMockMarket": "التسوق",
+  "walkMockLedger": "السجل",
+  "walkMockMilk": "حليب كامل الدسم · ٢ لتر",
+  "walkMockDairyPantry": "ألبان · المخزن",
+  "walkMockOutOfStock": "نفد",
+  "walkMockOliveOil": "زيت زيتون · ١ لتر",
+  "walkMockLowLeft": "المخزن · ٠٫٢ لتر متبقي",
+  "walkMockLowStock": "منخفض",
+  "walkMockListReady": "قائمة التسوق · ٢ أصناف جاهزة",
+  "walkMockAuto": "تلقائي",
+  "walkMockPaid": "عند الدفع",
+  "walkMockSpaceName": "منزل المنصور",
+  "walkMockSpaceLine": "مساحة منزلية · EGP",
+  "walkMockEqual": "صلاحيات متساوية",
+  "walkMockInvite": "+ دعوة عضو",
+
+  "authBack": "رجوع",
+  "showPassword": "إظهار كلمة المرور",
+  "hidePassword": "إخفاء كلمة المرور",
+  "authOr": "أو",
+  "authComingSoon": "قريباً",
+  "authGoogleSignIn": "المتابعة عبر Google",
+  "authGoogleSignUp": "المتابعة عبر Google",
+  "authErrTitle": "حدث خطأ ما",
+  "authErrBody": "حاول مرة أخرى بعد قليل.",
+
+  "authSignInHead": "مرحباً بعودتك",
+  "authSignInSub": "سجّل الدخول لفتح مساحة منزلك المشتركة.",
+  "authSignInAction": "تسجيل الدخول",
+  "authSignInBusy": "جاري الدخول…",
+  "authEmailLabel": "البريد الإلكتروني",
+  "authEmailHint": "omar@almansour.home",
+  "authPwLabel": "كلمة المرور",
+  "authPwHint": "••••••••",
+  "authForgotLink": "نسيت كلمة المرور؟",
+  "authErrEmailInvalid": "أدخل بريداً إلكترونياً صحيحاً.",
+  "authErrEmailRequired": "البريد الإلكتروني مطلوب.",
+  "authErrPwRequired": "كلمة المرور مطلوبة.",
+  "authWrongCreds": "البريد أو كلمة المرور غير صحيحة",
+  "authWrongCredsBody": "تأكد من بياناتك أو أعد تعيين كلمة المرور.",
+  "authFailTitle": "تعذّر تسجيل الدخول الآن",
+  "authFailBody": "انقطعت محاولة تسجيل الدخول. حاول مرة أخرى بعد قليل.",
+  "authOfflineTitle": "لا يوجد اتصال بالإنترنت",
+  "authOfflineSignIn": "يتطلب تسجيل الدخول اتصالاً مرة واحدة، وبعدها يعمل ركن دون إنترنت.",
+  "authNewHere": "مستخدم جديد؟",
+  "authCreateAccountLink": "إنشاء حساب",
+
+  "authSignUpTitle": "إنشاء حساب",
+  "authSignUpHead": "انضم إلى منزلك",
+  "authSignUpSub": "أنشئ حسابك لبدء مساحة منزلية مشتركة أو الانضمام إليها.",
+  "authFullNameLabel": "الاسم الكامل",
+  "authFullNameHint": "ليلى المنصور",
+  "authRegEmailHint": "layla@almansour.home",
+  "authRegPwHint": "٨ أحرف على الأقل",
+  "authPw2Label": "تأكيد كلمة المرور",
+  "authPw2Hint": "أعد إدخال كلمة المرور",
+  "authSignUpAction": "إنشاء الحساب",
+  "authSignUpBusy": "جاري إنشاء الحساب…",
+  "authErrEmailShort": "أدخل بريداً إلكترونياً صحيحاً.",
+  "authErrWeakPw": "استخدم ٨ أحرف على الأقل مع أرقام وحروف.",
+  "authErrMismatch": "كلمتا المرور غير متطابقتين.",
+  "authCreatedTitle": "تم إنشاء الحساب!",
+  "authCreatedBody": "الخطوة التالية: أكّد بريدك الإلكتروني لفتح مساحة منزلك.",
+  "authOpenConfirmation": "فتح تأكيد البريد",
+  "authOfflineSignUpTitle": "الشبكة غير متاحة",
+  "authOfflineSignUp": "اتصل بالإنترنت لإنشاء حسابك.",
+  "authHasAccount": "لديك حساب بالفعل؟",
+  "authSignInLink": "تسجيل الدخول",
+
+  "authForgotTitle": "استعادة كلمة المرور",
+  "authForgotHead": "أعد تعيين كلمة المرور",
+  "authForgotSub": "أدخل البريد الإلكتروني المرتبط بحسابك وسنرسل رابط إعادة التعيين.",
+  "authSendReset": "إرسال رابط الاستعادة",
+  "authSending": "جارٍ الإرسال…",
+  "authResetSentTitle": "تم إرسال رابط إعادة التعيين",
+  "authResetSentPrefix": "أرسلنا رابط استعادة كلمة المرور إلى",
+  "authResendReset": "إعادة إرسال البريد",
+  "authBackToSignIn": "العودة لتسجيل الدخول",
+  "authResetResent": "تمت إعادة إرسال البريد. تحقق من صندوق الوارد.",
+  "authOfflineForgot": "لا يوجد اتصال بالإنترنت. اتصل بالإنترنت لإرسال البريد.",
+
+  "authConfirmTitle": "تأكيد البريد الإلكتروني",
+  "authConfirmHead": "تحقق من بريدك الإلكتروني",
+  "authConfirmPrefix": "أرسلنا رابط التفعيل إلى",
+  "authConfirmSuffix": " لتفعيل حسابك.",
+  "authResendConfirm": "إعادة إرسال البريد",
+  "authConfirmResent": "تمت إعادة إرسال البريد. تحقق من صندوق الوارد أو الرسائل غير المرغوب فيها.",
+  "authConfirmResendErr": "تعذّرت إعادة الإرسال الآن. تحقق من اتصالك وحاول مرة أخرى.",
 
   "stampIn": "متوفر",
   "stampLow": "قليل",
@@ -47,7 +130,7 @@
   "createOrJoinSpace": "أنشئ مساحة أو انضم إلى واحدة",
   "aroundTheHome": "في المنزل",
   "spacesTitle": "المساحات",
-  "spacesSubtitle": "بدّل أو أنشئ أو انضم إلى مساحة مشتركة",
+  "spacesSubtitle": "الإعدادات · المنازل المشتركة",
   "activityTitle": "النشاط",
   "activitySubtitle": "تغييرات وتنبيهات الجميع",
   "replayTitle": "إعادة المقدمة",
@@ -58,5 +141,436 @@
   "navInventory": "المخزون",
   "navShopping": "التسوق",
   "navHistory": "السجل",
-  "shoppingLastPrice": "آخر {price}"
+  "shoppingLastPrice": "آخر {price}",
+
+  "synced": "متزامن",
+  "syncQueued": "{count} في الانتظار",
+  "derivedFromLowOut": "مشتق من الأصناف المنخفضة والنافدة",
+  "itemsReadyForShopping": "{count,plural, zero{{count} أصناف جاهزة للتسوق} one{{count} صنف جاهز للتسوق} two{{count} صنفان جاهزان للتسوق} few{{count} أصناف جاهزة للتسوق} many{{count} صنفًا جاهزًا للتسوق} other{{count} صنف جاهز للتسوق}}",
+  "openList": "عرض القائمة",
+  "recentlyUpdated": "المحدثة مؤخراً",
+  "viewAllCount": "عرض الكل ({count})",
+  "householdUpdates": "تحديثات المنزل",
+  "statInStock": "متوفر",
+  "statLowStock": "منخفض",
+  "statOutOfStock": "نفد",
+  "badgeInStock": "متوفر",
+  "badgeLowStock": "منخفض",
+  "badgeOutOfStock": "نفد",
+  "membersCount": "{count,plural, zero{{count} أفراد} one{عضو واحد} two{عضوان} few{{count} أفراد} many{{count} فردًا} other{{count} فرد}}",
+  "timeAgoJustNow": "الآن",
+  "timeAgoMinutes": "{count,plural, zero{منذ {count} دقيقة} one{منذ دقيقة} two{منذ دقيقتين} few{منذ {count} دقائق} many{منذ {count} دقيقة} other{منذ {count} دقيقة}}",
+  "timeAgoHours": "{count,plural, zero{منذ {count} ساعة} one{منذ ساعة} two{منذ ساعتين} few{منذ {count} ساعات} many{منذ {count} ساعة} other{منذ {count} ساعة}}",
+  "timeAgoDays": "{count,plural, zero{منذ {count} يوم} one{أمس} two{منذ يومين} few{منذ {count} أيام} many{منذ {count} يوم} other{منذ {count} يومًا}}",
+  "remainingLeft": "متبقي {qty}",
+
+  "historyTitle": "سجل المشتريات",
+  "appendOnly": "سجل غير قابل للتعديل",
+  "trends": "المؤشرات",
+  "totalSpending": "إجمالي الإنفاق",
+  "periodAllTime": "كل الأوقات",
+  "periodThisMonth": "هذا الشهر",
+  "periodLastMonth": "الشهر الماضي",
+  "purchasesFromCheckout": "{count,plural, zero{{count} عمليات شراء · مسجلة عند الدفع} one{عملية شراء واحدة · مسجلة عند الدفع} two{عمليتا شراء · مسجلة عند الدفع} few{{count} عمليات شراء · مسجلة عند الدفع} many{{count} عملية شراء · مسجلة عند الدفع} other{{count} عملية شراء · مسجلة عند الدفع}}",
+  "immutableBadge": "ثابت",
+  "spendingEmptyTitle": "لا يوجد إنفاق في هذا العرض",
+  "spendingEmptyBody": "تظهر مجاميع التصنيفات وملخصات الإنفاق بمجرد وجود مشتريات مطابقة.",
+  "filterCustom": "مخصص",
+  "filterFrom": "من",
+  "filterTo": "إلى",
+  "applyRange": "تطبيق النطاق",
+  "dateRangeError": "يجب أن يكون تاريخ البداية قبل تاريخ النهاية أو مساويًا له، وكلا التاريخين مطلوب.",
+  "allCategories": "كل التصنيفات",
+  "recordedPurchases": "المشتريات المسجلة",
+  "recordsCount": "{count,plural, zero{{count} سجلات} one{{count} سجل} two{{count} سجلان} few{{count} سجلات} many{{count} سجلًا} other{{count} سجل}}",
+  "qtyUnit": "الكمية {qty} {unit}",
+  "qtyBare": "الكمية {qty}",
+  "noResultsTitle": "لا توجد مشتريات مطابقة للمرشحات",
+  "noResultsBody": "جرّب مسح نطاق التاريخ أو مرشح التصنيف لعرض جميع المشتريات المسجلة.",
+  "resetFilters": "إعادة تعيين المرشحات",
+  "emptyHistoryTitle": "لا توجد مشتريات مسجلة بعد",
+  "emptyHistoryBody": "تُسجَّل المشتريات تلقائياً عند إتمام الشراء من قائمة التسوق.",
+  "goToShoppingList": "الذهاب لقائمة التسوق",
+
+  "purchaseDetails": "تفاصيل الشراء",
+  "checkoutPill": "الدفع",
+  "actualRecordedPrice": "السعر الفعلي المسجَّل",
+  "unitPrice": "سعر الوحدة",
+  "purchaseDate": "تاريخ الشراء",
+  "quantityBought": "الكمية المشتراة",
+  "currencyAtCheckout": "العملة عند الشراء",
+  "recordedBy": "سُجّل بواسطة",
+  "recordImmutableNotice": "سجل الشراء هذا غير قابل للتعديل أو الحذف، مما يحافظ على دقة إنفاق المنزل وتاريخ الأسعار.",
+  "viewPriceHistory": "عرض تاريخ أسعار العنصر",
+  "openInInventory": "فتح {name} في المخزون",
+  "recordNotFoundTitle": "السجل غير موجود",
+  "recordNotFoundBody": "سجل الشراء هذا لم يعد متاحًا.",
+  "goBackHistory": "العودة إلى سجل المشتريات",
+
+  "priceHistory": "تاريخ الأسعار",
+  "latestUnitPrice": "آخر سعر للوحدة · {date}",
+  "lowest": "الأدنى",
+  "highest": "الأعلى",
+  "recordsLabel": "السجلات",
+  "priceTrend": "مؤشر تغير السعر ({currency} / {unit})",
+  "priceTrendBare": "مؤشر تغير السعر ({currency})",
+  "chartCurrencyNote": "تُعرض جميع الأسعار بعملتها الأصلية المسجلة وقت الشراء ({currency}) دون تحويل.",
+  "recordedPrices": "سجل الأسعار",
+  "qtyTotal": "الكمية: {qty} · الإجمالي {total}",
+  "singlePurchase": "عملية شراء واحدة مسجلة",
+  "recordedOn": "سُجّلت في {date} (الكمية {qty} · الإجمالي {total}).",
+  "trendNote": "يظهر خط تغير السعر تلقائيًا بمجرد تسجيل عمليتي شراء أو أكثر بالعملة نفسها.",
+  "noPriceHistoryTitle": "لا يوجد تاريخ أسعار بعد",
+  "noPriceHistoryBody": "تُسجَّل الأسعار الفعلية تلقائيًا عند إتمام شراء هذا العنصر من قائمة التسوق.",
+  "openShoppingList": "فتح قائمة التسوق",
+
+  "signedInAs": "مسجّل الدخول باسم {email}",
+  "spacesEmptyTitle": "لا توجد مساحات بعد",
+  "spacesEmptyBody": "أنشئ مساحة جديدة لمنزلك أو أدخل رمز الانضمام المكوّن من 6 أحرف.",
+  "spacesErrorTitle": "تعذّر تحميل المساحات",
+  "spacesErrorBody": "تحقق من اتصالك بالإنترنت وحاول مرة أخرى.",
+  "retry": "إعادة المحاولة",
+  "activeBadge": "نشطة",
+  "currencyPrefix": "العملة:",
+  "codeLabel": "الرمز:",
+  "inviteAction": "دعوة",
+  "switchAction": "تبديل",
+  "switchSpaceTitle": "تبديل المساحة",
+  "switchSpaceSubtitle": "اضغط على منزل لجعله نشطاً",
+  "manageAll": "إدارة الكل",
+  "joinWithCode": "انضمام برمز",
+  "createSpace": "إنشاء مساحة",
+  "joinSpace": "انضمام للمساحة",
+  "joinSpaceTitle": "الانضمام برمز الدعوة",
+  "startHousehold": "إنشاء مساحة منزلية",
+  "startHouseholdBody": "اختر اسماً لمنزلك وحدد عملة المشتريات الجديدة.",
+  "spaceNameLabel": "اسم المساحة",
+  "spaceNameError": "أدخل اسماً للمساحة (حرفان على الأقل).",
+  "spaceNameEmpty": "لا يمكن أن يكون اسم المساحة فارغاً.",
+  "currencyLabel": "العملة",
+  "currencyEgpName": "جنيه مصري",
+  "currencySarName": "ريال سعودي",
+  "currencyUsdName": "دولار أمريكي",
+  "editSpace": "تعديل المساحة",
+  "editAction": "تعديل",
+  "saveChanges": "حفظ التغييرات",
+  "currencyChangeNote": "تغيير العملة يُطبَّق على المشتريات الجديدة فقط.",
+  "editSpaceSaved": "تم تحديث بيانات المساحة.",
+  "currencyChangeDialogTitle": "هل تريد تغيير عملة المساحة إلى {currency}؟",
+  "@currencyChangeDialogTitle": {
+    "description": "Edit Space currency-change confirmation dialog title",
+    "placeholders": {
+      "currency": { "type": "String" }
+    }
+  },
+  "currencyDlgBefore": "ستظل المشتريات السابقة مسجّلة بعملة ",
+  "currencyDlgMiddle": " ولن تُحوَّل أو تُعاد كتابتها. وسيُستعمل الدفع الجديد بعملة ",
+  "currencyDlgAfter": ".",
+  "currencyChangeConfirm": "تأكيد التغيير",
+  "spaceReady": "{name} جاهزة",
+  "spaceReadyBody": "أصبحت مساحتك النشطة. دعُ أفراد المنزل في أي وقت باستخدام رمزها المكوّن من 6 أحرف.",
+  "openSpaceHome": "فتح الرئيسية",
+  "inviteMembers": "دعوة الأعضاء",
+  "enterJoinCode": "أدخل رمز الانضمام",
+  "enterJoinCodeBody": "اطلب من أحد أفراد المنزل رمز المساحة المكوّن من 6 أحرف.",
+  "codeFieldLabel": "رمز من 6 أحرف",
+  "joinCodeHint": "MK8R4P",
+  "joinInvalid": "الرمز غير صحيح أو منتهي الصلاحية.",
+  "joinOffline": "لا يوجد اتصال بالإنترنت. يتطلب الانضمام إلى مساحة اتصالاً نشطاً.",
+  "joinedSpace": "انضممت إلى {name}",
+  "joinedSpaceGeneric": "تم الانضمام إلى المساحة",
+  "joinedSpaceBody": "أصبحت الآن تشترك في نفس المخزون وقائمة التسوق وسجل المشتريات — بصلاحيات متساوية.",
+  "spaceDetails": "إدارة المساحة",
+  "activeSpace": "المساحة النشطة",
+  "householdMembers": "أفراد المنزل ({count})",
+  "membersEqual": "جميع أفراد المنزل لديهم صلاحيات متساوية",
+  "memberEqualAccess": "عضو",
+  "memberYou": "{name} (أنت)",
+  "leaveOrDelete": "مغادرة أو حذف المساحة",
+  "membershipTitle": "العضوية والحذف",
+  "leaveSpaceCard": "مغادرة {name}",
+  "leaveSpaceCardBody": "يزيلك أنت فقط. يحتفظ بقية الأعضاء بكل الأصناف والسجل.",
+  "leaveSpaceAction": "مغادرة المساحة",
+  "deleteSpaceCard": "حذف المساحة نهائياً",
+  "deleteSpaceCardBody": "يزيل المخزون وقائمة التسوق وسجل المشتريات لجميع الأعضاء.",
+  "deleteSpaceAction": "حذف المساحة",
+  "leaveSpaceDisabledCaption": "يقوم المالك بحذف المساحة بدلًا من مغادرتها.",
+  "deleteSpaceDisabledCaption": "حذف هذه المساحة متاح للمالك فقط.",
+  "leaveConfirmTitle": "مغادرة {name}؟",
+  "leaveConfirmBody": "لن تعود لرؤية مخزون وسجل هذه المساحة. يمكنك الانضمام مجدداً لاحقاً برمز دعوة.",
+  "deleteConfirmTitle": "حذف {name}؟",
+  "deleteConfirmBody": "سيتم حذف المخزون وقائمة التسوق وسجل الأسعار لجميع الأعضاء. لمغادرة المساحة فقط دون حذفها، اختر «مغادرة المساحة».",
+  "deleteForever": "حذف نهائي",
+  "cancel": "إلغاء",
+  "invitationCode": "رمز الدعوة (6 أحرف)",
+  "inviteBodyBefore": "شارك هذا الرمز المكوّن من 6 أحرف مع أي شخص في منزلك. يمكنه إدخاله عبر ",
+  "inviteBodyAfter": " في ركن.",
+  "copyCode": "نسخ الرمز",
+  "codeCopied": "تم نسخ رمز الدعوة",
+  "shareInvitation": "مشاركة الدعوة",
+  "shareInviteText": "انضم إلى مساحتي في Rukn: {name}! استخدم رمز الدعوة {code} من «انضمام للمساحة» داخل Rukn.",
+  "@shareInviteText": {
+    "description": "Text handed to share_plus from Invite Members",
+    "placeholders": {
+      "name": { "type": "String" },
+      "code": { "type": "String" }
+    }
+  },
+  "spaceNotFoundTitle": "المساحة غير موجودة",
+  "spaceNotFoundBody": "ربما حُذفت هذه المساحة أو غادرتها.",
+  "removeMemberTitle": "إزالة {name}؟",
+  "removeMemberBody": "سيفقد الوصول إلى مخزون وقائمة التسوق وسجل هذه المساحة. يمكنك دعوته مجدداً لاحقاً.",
+  "removeMemberAction": "إزالة",
+  "noInviteCodeTitle": "لا يوجد رمز دعوة",
+  "noInviteCodeBody": "لا يتوفر رمز دعوة لهذه المساحة للمشاركة الآن.",
+  "invTitle": "المخزون",
+  "invSubtitle": "{space} · {count,plural, one{{count} صنف} two{{count} صنفان} few{{count} أصناف} many{{count} صنفاً} other{{count} صنف}}",
+  "@invSubtitle": {
+    "description": "Inventory header subtitle: space name + total item count",
+    "placeholders": {
+      "space": { "type": "String" },
+      "count": { "type": "int" }
+    }
+  },
+  "invAdd": "إضافة",
+  "invCategories": "التصنيفات",
+  "invSearchHint": "ابحث عن صنف...",
+  "invSortStatus": "الحالة",
+  "invAllChip": "الكل ({count})",
+  "@invAllChip": {
+    "description": "First category filter chip on Inventory",
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "invQueuedSync": "{count,plural, one{{count} تغيير في انتظار المزامنة} two{تغييران في انتظار المزامنة} few{{count} تغييرات في انتظار المزامنة} many{{count} تغييراً في انتظار المزامنة} other{{count} تغييراً في انتظار المزامنة}}",
+  "@invQueuedSync": {
+    "description": "Pending-sync banner on Inventory (offline queue depth)",
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "offlineOk": "يعمل دون اتصال",
+  "statusInStock": "متوفر",
+  "statusLowStock": "منخفض",
+  "statusOutOfStock": "نفد",
+  "onShoppingList": "مضاف للتسوق",
+  "notOnShopping": "غير مضاف للتسوق",
+  "invQtyPart": "{qty} {unit}",
+  "@invQtyPart": {
+    "description": "Item row subtitle segment when a unit is set (AR design drops the Qty label)",
+    "placeholders": {
+      "qty": { "type": "String" },
+      "unit": { "type": "String" }
+    }
+  },
+  "invQtyPartBare": "{qty}",
+  "@invQtyPartBare": {
+    "description": "Item row subtitle segment without a unit",
+    "placeholders": {
+      "qty": { "type": "String" }
+    }
+  },
+  "invEmptyTitle": "مخزونك فارغ",
+  "invEmptyBody": "أضف أصناف المنزل لتبدأ تتبع المخزون وبناء قائمة التسوق تلقائياً.",
+  "invNoSearchTitle": "لا توجد أصناف مطابقة",
+  "invNoSearchBody": "جرّب اسم صنف آخر أو امسح بحثك.",
+  "invNoCatTitle": "لا توجد أصناف في {name}",
+  "@invNoCatTitle": {
+    "description": "Empty state when the selected category has no items",
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "invNoCatBody": "الأصناف المخصصة لـ{name} ستظهر هنا.",
+  "@invNoCatBody": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "addFirstItem": "أضف أول صنف",
+  "hintInvToggle": "اضغط زر الحالة للتبديل بين نفد وقليل ومتوفر — أي صنف غير متوفر يظهر في قائمة التسوق. اضغط الصف لعرض تفاصيل الصنف.",
+  "uncategorized": "بلا تصنيف",
+  "addTitle": "إضافة أو تعديل صنف",
+  "editTitle": "إضافة أو تعديل صنف",
+  "itemDetailsTitle": "تفاصيل الصنف والتصنيفات",
+  "itemNameLabel": "اسم الصنف",
+  "itemNameHint": "مثال: زبادي يوناني",
+  "itemNameRequired": "اسم الصنف مطلوب.",
+  "itemNameEmpty": "لا يمكن أن يكون اسم الصنف فارغاً.",
+  "categoryFieldLabel": "التصنيف",
+  "manageAction": "إدارة",
+  "quantityLabel": "الكمية",
+  "unitLabel": "الوحدة",
+  "thresholdLabel": "عتبة انخفاض المخزون",
+  "thresholdHelper": "عند {qty} {unit} أو أقل، ينتقل الصنف إلى مخزون منخفض وقائمة التسوق.",
+  "@thresholdHelper": {
+    "description": "Helper under the threshold field (echoes the entered qty/unit)",
+    "placeholders": {
+      "qty": { "type": "String" },
+      "unit": { "type": "String" }
+    }
+  },
+  "priorityFieldLabel": "الأولوية",
+  "priorityUrgentLabel": "عاجل",
+  "priorityEssentialLabel": "أساسي",
+  "priorityOptionalLabel": "اختياري",
+  "saveItem": "حفظ الصنف",
+  "itemSavedTo": "تم حفظ {name} في {category}.",
+  "@itemSavedTo": {
+    "description": "Add-item success banner when a category was picked",
+    "placeholders": {
+      "name": { "type": "String" },
+      "category": { "type": "String" }
+    }
+  },
+  "itemSaved": "تم حفظ {name}.",
+  "@itemSaved": {
+    "description": "Add-item success banner without a category",
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "savedOffline": "تم الحفظ محلياً. ستتم المزامنة عند عودة الاتصال.",
+  "saveItemFailed": "تعذّر حفظ الصنف الآن. حاول مجدداً.",
+  "saveChangesFailed": "تعذّر حفظ التغييرات. حاول مجدداً.",
+  "changesSaved": "تم حفظ التغييرات.",
+  "editAction": "تعديل",
+  "currentQtyLabel": "الكمية الحالية",
+  "decreaseQty": "إنقاص الكمية",
+  "increaseQty": "زيادة الكمية",
+  "shoppingNoticeA": "يُضاف تلقائياً إلى قائمة التسوق عندما تكون الحالة ",
+  "shoppingNoticeB": " أو ",
+  "lastPurchaseLabel": "آخر شراء",
+  "deleteItemAction": "حذف الصنف",
+  "deleteItemBody": "يزيل هذا الصنف من مخزون {space}. سجلات الشراء السابقة تبقى في السجل.",
+  "@deleteItemBody": {
+    "description": "In-page delete confirmation body on Item Details",
+    "placeholders": {
+      "space": { "type": "String" }
+    }
+  },
+  "deleteAction": "حذف",
+  "itemNotFoundTitle": "الصنف غير موجود",
+  "itemNotFoundBody": "ربما تم حذف هذا الصنف أو لم يعد تابعاً لهذه المساحة.",
+  "goBackInventory": "رجوع إلى المخزون",
+  "newAction": "جديد",
+  "categoriesTitle": "إدارة التصنيفات",
+  "catItemsCount": "{count,plural, one{{count} صنف} two{{count} صنفان} few{{count} أصناف} many{{count} صنفاً} other{{count} صنف}}",
+  "@catItemsCount": {
+    "description": "Category card item count",
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "editCategoryTooltip": "تعديل {name}",
+  "@editCategoryTooltip": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "deleteCategoryTooltip": "حذف {name}",
+  "@deleteCategoryTooltip": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "addEditCategory": "إضافة أو تعديل تصنيف",
+  "categoryNameLabel": "اسم التصنيف",
+  "iconColorLabel": "الأيقونة واللون",
+  "categoryNameRequired": "اسم التصنيف مطلوب.",
+  "catDeleteUsedBody": "{count,plural, one{{count} صنف يستخدم هذا التصنيف حالياً. انقل أو عدّل ذلك الصنف أولاً، أو أكّد إن أردت إزالة تصنيفه.} few{{count} أصناف تستخدم هذا التصنيف حالياً. انقل أو عدّل تلك الأصناف أولاً، أو أكّد إن أردت إزالة تصنيفه.} other{{count} صنفاً يستخدم هذا التصنيف حالياً. انقل أو عدّل تلك الأصناف أولاً، أو أكّد إن أردت إزالة تصنيفه.}}",
+  "@catDeleteUsedBody": {
+    "description": "Delete confirmation body when items still use the category",
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "catDeleteEmptyBody": "لا توجد أصناف تستخدم هذا التصنيف. حذفه سيزيله من مساحتك.",
+  "deleteCategoryAction": "حذف التصنيف",
+  "offlineQueuedSnackbar": "بدون اتصال — ستتم المزامنة عند عودة الاتصال",
+  "save": "حفظ",
+"shopTitle": "قائمة التسوق",
+  "shopSubtitle": "{space} · مشتقة تلقائياً",
+  "@shopSubtitle": {
+    "description": "B5 list header subtitle under the title",
+    "placeholders": { "space": { "type": "String" } }
+  },
+  "derivedBadge": "تلقائي",
+  "shopUrgentCount": "عاجل ({count})",
+  "@shopUrgentCount": {
+    "description": "Summary-card sub-line urgent count (official AR design copy)",
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "tapAnyItem": "اضغط لأتمام الشراء",
+  "shopAllChip": "الكل ({count})",
+  "@shopAllChip": {
+    "description": "B5 shopping filter chip",
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "shopUrgentChip": "عاجل ({count})",
+  "@shopUrgentChip": {
+    "description": "B5 shopping filter chip",
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "shopOutChip": "نفد ({count})",
+  "@shopOutChip": {
+    "description": "B5 shopping filter chip",
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "shopLowChip": "منخفض ({count})",
+  "@shopLowChip": {
+    "description": "B5 shopping filter chip",
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "shopCardMeta": "المتبقي: {remaining} · السبب: {why}",
+  "@shopCardMeta": {
+    "description": "B5 item-card meta line; design's numeric threshold omitted (no column)",
+    "placeholders": {
+      "remaining": { "type": "String" },
+      "why": { "type": "String" }
+    }
+  },
+  "shopQueuedSync": "{count,plural, one{مشترى واحد في انتظار المزامنة} two{مشتريان في انتظار المزامنة} few{{count} مشتريات في انتظار المزامنة} many{{count} مشترى في انتظار المزامنة} other{{count} مشترى في انتظار المزامنة}}",
+  "@shopQueuedSync": {
+    "description": "B5 pending-sync banner (queue count)",
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "shopEmptyTitle": "المخزون مكتمل بالكامل",
+  "shopEmptyBody": "تظهر الأصناف هنا تلقائياً عند تحول حالتها في المخزون إلى منخفض أو نفد.",
+  "reviewInventory": "مراجعة المخزون",
+  "checkoutItemLabel": "تسجيل شراء",
+  "checkoutMeta": "{category} · الحالي: {current}",
+  "@checkoutMeta": {
+    "description": "Checkout sheet item meta; design's threshold omitted (no column)",
+    "placeholders": {
+      "category": { "type": "String" },
+      "current": { "type": "String" }
+    }
+  },
+  "actualPurchasePrice": "سعر الشراء الفعلي",
+  "priceInvalid": "أدخل سعر شراء صحيحاً أكبر من 0.",
+  "qtyBoughtWithUnit": "الكمية المشتراة ({unit})",
+  "@qtyBoughtWithUnit": {
+    "description": "Checkout sheet quantity-bought label",
+    "placeholders": { "unit": { "type": "String" } }
+  },
+  "updatedQtyWithUnit": "الرصيد المحدث ({unit})",
+  "@updatedQtyWithUnit": {
+    "description": "Checkout sheet updated remaining-quantity label",
+    "placeholders": { "unit": { "type": "String" } }
+  },
+  "qtyInvalid": "أدخل كمية أكبر من 0.",
+  "resultingStatus": "الحالة الناتجة للمخزون",
+  "leavesShoppingList": "يُزال من التسوق",
+  "confirmPurchase": "تأكيد الشراء",
+  "checkoutOfflineBanner": "الشبكة غير متاحة. سيُحفظ الشراء محلياً ويُزامن تلقائياً.",
+  "checkoutFailBanner": "تعذّر تسجيل الشراء. يرجى المحاولة مرة أخرى.",
+  "purchasedSnackbar": "تم شراء {name}",
+  "@purchasedSnackbar": {
+    "description": "Post-checkout confirmation (no B5 purchase-summary screen in approved scope)",
+    "placeholders": { "name": { "type": "String" } }
+  },
+"arrangeByCategory": "تجميع حسب التصنيف",
+  "arrangeByPriority": "ترتيب حسب الأولوية"
 }

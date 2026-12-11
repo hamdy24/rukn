@@ -1,17 +1,23 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart' as intl;
 
 import '../../core/theme/app_theme.dart';
-import '../../core/utils/currency.dart';
+import '../../core/widgets/badge.dart';
+import '../../core/widgets/button.dart';
 import '../../core/widgets/ledger_art.dart';
-import '../../core/widgets/mistara.dart';
 import '../../l10n/generated/app_localizations.dart';
 import 'walkthrough_providers.dart';
 
-/// First-run walkthrough: tells the story of the app in four ruled pages,
-/// anchored by the authored brand moment (ركن drawn in ink). Skippable,
-/// replayable, seen-flag persisted — never forced twice.
+/// B2 "Walkthrough" — four ruled pages: brand header + Skip, the
+/// design's static mock card per page, dot indicators, and a directional
+/// Next / Get Started pill (FR: first-run intro, replayable).
+///
+/// Stage 4b restyle: layout and copy follow the Batch-2 designs (the
+/// interim animated demos — ink reveal, derive/price/invite sketches —
+/// are replaced by the design's mock cards). Logic is preserved:
+/// seen-flag, skip, replay, and direct dot jumps.
 class WalkthroughScreen extends ConsumerStatefulWidget {
   const WalkthroughScreen({super.key});
 
@@ -48,6 +54,7 @@ class _WalkthroughScreenState extends ConsumerState<WalkthroughScreen> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
     final l10n = AppLocalizations.of(context);
     final titles = [
       l10n.walk1Title,
@@ -62,16 +69,45 @@ class _WalkthroughScreenState extends ConsumerState<WalkthroughScreen> {
       l10n.walk4Body,
     ];
     final last = _index == 3;
+    // Forward arrow flips with direction (design AR shows `arrow_back`).
+    final forward = Directionality.of(context) == TextDirection.ltr
+        ? Icons.arrow_forward
+        : Icons.arrow_back;
 
     return Scaffold(
       body: SafeArea(
         child: Column(
           children: [
-            Align(
-              alignment: AlignmentDirectional.centerEnd,
-              child: TextButton(
-                onPressed: _finish,
-                child: Text(l10n.walkSkip),
+            // Header: brand disc + wordmark | Skip.
+            Padding(
+              padding: const EdgeInsets.fromLTRB(
+                AppTheme.pageMargin,
+                AppTheme.gutterXs,
+                AppTheme.pageMargin,
+                0,
+              ),
+              child: Row(
+                children: [
+                  const RuknBrandDisc(size: 36),
+                  const SizedBox(width: AppTheme.gutterSm),
+                  const RuknWordmark(),
+                  const Spacer(),
+                  TextButton(
+                    onPressed: _finish,
+                    style: TextButton.styleFrom(
+                      foregroundColor: scheme.onSurfaceVariant,
+                      textStyle: theme.textTheme.labelLarge,
+                      minimumSize: const Size(0, 44),
+                      padding: const EdgeInsets.symmetric(horizontal: 16),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(
+                          AppTheme.radiusFull,
+                        ),
+                      ),
+                    ),
+                    child: Text(l10n.walkSkip),
+                  ),
+                ],
               ),
             ),
             Expanded(
@@ -79,581 +115,592 @@ class _WalkthroughScreenState extends ConsumerState<WalkthroughScreen> {
                 controller: _pageController,
                 onPageChanged: (i) => setState(() => _index = i),
                 children: [
-                  _BrandPage(word: 'ركن', title: titles[0], body: bodies[0]),
-                  _DemoPage(
-                    art: const _DeriveDemo(),
+                  _WalkPage(
+                    mock: _WelcomeMock(l10n: l10n),
+                    title: titles[0],
+                    body: bodies[0],
+                  ),
+                  _WalkPage(
+                    mock: _DeriveMock(l10n: l10n),
                     title: titles[1],
                     body: bodies[1],
                   ),
-                  _DemoPage(
-                    art: const _PriceLineDemo(),
+                  _WalkPage(
+                    mock: _PriceMock(l10n: l10n),
                     title: titles[2],
                     body: bodies[2],
                   ),
-                  _DemoPage(
-                    art: const _InviteStamp(),
+                  _WalkPage(
+                    mock: _InviteMock(l10n: l10n),
                     title: titles[3],
                     body: bodies[3],
                   ),
                 ],
               ),
             ),
-            // Mistara progress: four rules, the current one rubricated.
+            // Footer: dot indicators (direct page targets) | Next /
+            // Get Started pill.
             Padding(
-              padding: const EdgeInsets.only(top: 8, bottom: 4),
+              padding: const EdgeInsets.fromLTRB(
+                AppTheme.pageMargin,
+                AppTheme.gutterMd,
+                AppTheme.pageMargin,
+                AppTheme.gutterLg,
+              ),
               child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
-                  for (var i = 0; i < titles.length; i++)
-                    GestureDetector(
-                      // Progress rules double as direct page targets.
-                      onTap: () => _pageController.jumpToPage(i),
-                      child: AnimatedContainer(
-                        duration: const Duration(milliseconds: 240),
-                        curve: Curves.easeOutCubic,
-                        margin: const EdgeInsets.symmetric(horizontal: 5),
-                        width: i == _index ? 26 : 16,
-                        height: 3,
-                        decoration: BoxDecoration(
-                          color: i == _index
-                              ? theme.colorScheme.primary
-                              : theme.colorScheme.outline,
-                          borderRadius: BorderRadius.circular(2),
-                        ),
-                      ),
-                    ),
-                ],
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(24, 12, 24, 20),
-              child: SizedBox(
-                width: double.infinity,
-                child: FilledButton(
-                  onPressed: _next,
-                  child: Text(last ? l10n.walkOpenHome : l10n.walkNext),
-                ),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _BrandPage extends StatelessWidget {
-  const _BrandPage(
-      {required this.word, required this.title, required this.body});
-
-  final String word;
-  final String title;
-  final String body;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 32),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          const InkWordReveal(word: 'ركن', fontSize: 96),
-          const SizedBox(height: 18),
-          Text(
-            'Rukn',
-            style: theme.textTheme.titleMedium?.copyWith(
-              color: theme.colorScheme.onSurfaceVariant,
-              letterSpacing: 4,
-            ),
-          ),
-          const SizedBox(height: 30),
-          Text(
-            title,
-            textAlign: TextAlign.center,
-            style: theme.textTheme.headlineSmall,
-          ),
-          const SizedBox(height: 10),
-          Text(
-            body,
-            textAlign: TextAlign.center,
-            style: theme.textTheme.bodyMedium?.copyWith(
-              color: theme.colorScheme.onSurfaceVariant,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _DemoPage extends StatelessWidget {
-  const _DemoPage({required this.art, required this.title, required this.body});
-
-  final Widget art;
-  final String title;
-  final String body;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 32),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          art,
-          const SizedBox(height: 34),
-          Text(title,
-              textAlign: TextAlign.center, style: theme.textTheme.headlineSmall),
-          const SizedBox(height: 10),
-          Text(
-            body,
-            textAlign: TextAlign.center,
-            style: theme.textTheme.bodyMedium?.copyWith(
-              color: theme.colorScheme.onSurfaceVariant,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-/// Page 2: stock rows stagger in, then the OUT row derives itself onto the
-/// shopping list below the rule.
-class _DeriveDemo extends StatefulWidget {
-  const _DeriveDemo();
-
-  @override
-  State<_DeriveDemo> createState() => _DeriveDemoState();
-}
-
-class _DeriveDemoState extends State<_DeriveDemo>
-    with SingleTickerProviderStateMixin {
-  late final AnimationController _c;
-  bool _started = false;
-
-  static const _stampIn = 0;
-  static const _stampOut = 1;
-  static const _stampLow = 2;
-
-  @override
-  void initState() {
-    super.initState();
-    _c = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 2000),
-    );
-  }
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    if (_started) return;
-    _started = true;
-    if (MediaQuery.disableAnimationsOf(context)) {
-      _c.value = 1;
-    } else {
-      _c.forward();
-    }
-  }
-
-  @override
-  void dispose() {
-    _c.dispose();
-    super.dispose();
-  }
-
-  Animation<double> _at(double begin, double end) => CurvedAnimation(
-        parent: _c,
-        curve: Interval(begin, end, curve: Curves.easeOutCubic),
-      );
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final l10n = AppLocalizations.of(context);
-    final rows = [
-      (l10n.demoBread, l10n.stampIn, _stampIn),
-      (l10n.demoMilk, l10n.stampOut, _stampOut),
-      (l10n.demoDetergent, l10n.stampLow, _stampLow),
-    ];
-    Widget row(String name, String stamp, int kind, Animation<double> anim) {
-      final color = switch (kind) {
-        _stampIn => AppTheme.inStock,
-        _stampLow => AppTheme.lowStock,
-        _ => theme.colorScheme.primary,
-      };
-      return FadeTransition(
-        opacity: anim,
-        child: SlideTransition(
-          position: Tween(
-            begin: const Offset(0, 0.25),
-            end: Offset.zero,
-          ).animate(anim),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: 7),
-            child: Row(
-              children: [
-                Expanded(
-                  child: Text(name, style: theme.textTheme.bodyLarge),
-                ),
-                StatusStamp(stamp, color: color, filled: kind == _stampOut),
-              ],
-            ),
-          ),
-        ),
-      );
-    }
-
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        FadeTransition(
-          opacity: _at(0.0, 0.2),
-          child: Text(
-            l10n.demoInventory,
-            style: theme.textTheme.titleMedium?.copyWith(
-              fontFamily: AppTheme.display,
-              fontSize: 16,
-              fontWeight: FontWeight.w700,
-              color: theme.colorScheme.primary,
-            ),
-          ),
-        ),
-        const SizedBox(height: 6),
-        Container(height: 1, color: theme.colorScheme.outline),
-        for (var i = 0; i < rows.length; i++)
-          row(rows[i].$1, rows[i].$2, rows[i].$3,
-              _at(0.1 + i * 0.12, 0.4 + i * 0.12)),
-        const SizedBox(height: 14),
-        FadeTransition(
-          opacity: _at(0.55, 0.7),
-          child: Text(
-            l10n.demoShoppingDerived,
-            style: theme.textTheme.titleMedium?.copyWith(
-              fontFamily: AppTheme.display,
-              fontSize: 16,
-              fontWeight: FontWeight.w700,
-              color: theme.colorScheme.primary,
-            ),
-          ),
-        ),
-        const SizedBox(height: 6),
-        FadeTransition(
-          opacity: _at(0.55, 0.7),
-          child: Container(height: 1, color: theme.colorScheme.outline),
-        ),
-        FadeTransition(
-          opacity: _at(0.65, 0.85),
-          child: SlideTransition(
-            position: Tween(
-              begin: const Offset(0, 0.4),
-              end: Offset.zero,
-            ).animate(_at(0.65, 0.85)),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 7),
-              child: Row(
-                children: [
-                  Expanded(
-                      child: Text(l10n.demoMilk, style: theme.textTheme.bodyLarge)),
-                  Icon(Icons.shopping_basket_outlined,
-                      size: 18, color: theme.colorScheme.primary),
-                ],
-              ),
-            ),
-          ),
-        ),
-        FadeTransition(
-          opacity: _at(0.85, 1.0),
-          child: SlideTransition(
-            position: Tween(
-              begin: const Offset(0, 0.4),
-              end: Offset.zero,
-            ).animate(_at(0.85, 1.0)),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 7),
-              child: Row(
-                children: [
-                  Expanded(
-                      child:
-                          Text(l10n.demoDetergent, style: theme.textTheme.bodyLarge)),
-                  Icon(Icons.shopping_basket_outlined,
-                      size: 18, color: theme.colorScheme.primary),
-                ],
-              ),
-            ),
-          ),
-        ),
-        Container(height: 1, color: theme.colorScheme.outline),
-      ],
-    );
-  }
-}
-
-/// Page 3: a price timeline draws itself, then the month total rubricates.
-class _PriceLineDemo extends StatefulWidget {
-  const _PriceLineDemo();
-
-  @override
-  State<_PriceLineDemo> createState() => _PriceLineDemoState();
-}
-
-class _PriceLineDemoState extends State<_PriceLineDemo>
-    with SingleTickerProviderStateMixin {
-  late final AnimationController _c;
-  bool _started = false;
-
-  @override
-  void initState() {
-    super.initState();
-    _c = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 1500),
-    );
-  }
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    if (_started) return;
-    _started = true;
-    if (MediaQuery.disableAnimationsOf(context)) {
-      _c.value = 1;
-    } else {
-      _c.forward();
-    }
-  }
-
-  @override
-  void dispose() {
-    _c.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final l10n = AppLocalizations.of(context);
-    return AnimatedBuilder(
-      animation: _c,
-      builder: (context, _) {
-        final lineT = Curves.easeOutCubic
-            .transform((_c.value / 0.7).clamp(0.0, 1.0));
-        final totalT = Curves.easeOutCubic
-            .transform(((_c.value - 0.7) / 0.3).clamp(0.0, 1.0));
-        return Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(
-              l10n.demoChartCaption,
-              style: theme.textTheme.labelSmall?.copyWith(
-                color: theme.colorScheme.onSurfaceVariant,
-              ),
-            ),
-            const SizedBox(height: 8),
-            // Charts keep their geometry in both directions: y-axis stays
-            // left of the plot regardless of locale.
-            Directionality(
-              textDirection: TextDirection.ltr,
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  // Y-endpoints at the left rule, vertically centred on them
-                  // (rules sit at 25% / 75% of the 96px chart).
-                  SizedBox(
-                    width: 18,
-                    height: 96,
-                    child: Stack(
+                  Semantics(
+                    container: true,
+                    label: l10n.walkStep(_index + 1),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
                       children: [
-                        Positioned(
-                          top: 18,
-                          child: Text(
-                            '45',
-                            style: theme.textTheme.labelSmall?.copyWith(
-                              color: theme.colorScheme.onSurfaceVariant,
+                        for (var i = 0; i < titles.length; i++)
+                          GestureDetector(
+                            onTap: () => _pageController.jumpToPage(i),
+                            child: AnimatedContainer(
+                              duration: const Duration(milliseconds: 240),
+                              curve: Curves.easeOutCubic,
+                              margin: const EdgeInsets.symmetric(
+                                horizontal: AppTheme.gutterSm / 2,
+                              ),
+                              width: i == _index ? 24 : 8,
+                              height: 8,
+                              decoration: BoxDecoration(
+                                color: i == _index
+                                    ? scheme.primary
+                                    : scheme.outlineVariant,
+                                borderRadius: BorderRadius.circular(
+                                  AppTheme.radiusFull,
+                                ),
+                              ),
                             ),
                           ),
-                        ),
-                        Positioned(
-                          top: 66,
-                          child: Text(
-                            '30',
-                            style: theme.textTheme.labelSmall?.copyWith(
-                              color: theme.colorScheme.onSurfaceVariant,
-                            ),
-                          ),
-                        ),
                       ],
                     ),
                   ),
-                  const SizedBox(width: 4),
-                  SizedBox(
-                    width: 200,
-                    height: 96,
-                    child: CustomPaint(
-                      painter: _MiniPricePainter(
-                        progress: lineT,
-                        rule: theme.colorScheme.outline,
-                        accent: theme.colorScheme.primary,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(height: 14),
-            Container(height: 1, color: theme.colorScheme.outline),
-            const SizedBox(height: 10),
-            Opacity(
-              opacity: totalT,
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.end,
-                children: [
-                  Text(l10n.demoThisMonth,
-                      style: theme.textTheme.bodySmall
-                          ?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
-                  const SizedBox(width: 10),
-                  Text(
-                    formatMoney(1240, 'EGP', Localizations.localeOf(context)),
-                    style: theme.textTheme.titleLarge?.copyWith(
-                      color: theme.colorScheme.primary,
-                      fontWeight: FontWeight.w700,
-                    ),
+                  PillButton(
+                    last ? l10n.walkGetStarted : l10n.walkNext,
+                    icon: last ? Icons.check : forward,
+                    onPressed: _next,
                   ),
                 ],
               ),
             ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+/// One page: the low-surface section card (mock + centered title/body),
+/// vertically centered and scrollable when the viewport is short (D-012).
+class _WalkPage extends StatelessWidget {
+  const _WalkPage({
+    required this.mock,
+    required this.title,
+    required this.body,
+  });
+
+  final Widget mock;
+  final String title;
+  final String body;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        return SingleChildScrollView(
+          padding: const EdgeInsets.symmetric(horizontal: AppTheme.pageMargin),
+          child: ConstrainedBox(
+            constraints: BoxConstraints(minHeight: constraints.maxHeight),
+            child: Center(
+              child: Container(
+                width: double.infinity,
+                padding: const EdgeInsets.all(AppTheme.gutterXl),
+                decoration: BoxDecoration(
+                  color: scheme.surfaceContainerLow,
+                  borderRadius: BorderRadius.circular(AppTheme.radiusLg),
+                ),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    mock,
+                    const SizedBox(height: AppTheme.gutterLg),
+                    Text(
+                      title,
+                      textAlign: TextAlign.center,
+                      style: theme.textTheme.displaySmall?.copyWith(
+                        color: scheme.onSurface,
+                      ),
+                    ),
+                    const SizedBox(height: AppTheme.gutterSm),
+                    Text(
+                      body,
+                      textAlign: TextAlign.center,
+                      style: theme.textTheme.bodyMedium?.copyWith(
+                        color: scheme.onSurfaceVariant,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
         );
       },
     );
   }
 }
 
-class _MiniPricePainter extends CustomPainter {
-  _MiniPricePainter({
-    required this.progress,
-    required this.rule,
-    required this.accent,
-  });
+/// Page 1 mock: Shared Home card — badge + member count over the
+/// Pantry / Market / Ledger tile grid.
+class _WelcomeMock extends StatelessWidget {
+  const _WelcomeMock({required this.l10n});
 
-  final double progress;
-  final Color rule;
-  final Color accent;
-
-  static const _pts = [
-    (0.05, 0.75),
-    (0.30, 0.35),
-    (0.52, 0.55),
-    (0.74, 0.25),
-    (0.95, 0.45),
-  ];
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final w = size.width;
-    final h = size.height;
-    // Baseline rules of the mini chart.
-    final rulePaint = Paint()
-      ..color = rule
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 1;
-    for (var i = 1; i <= 3; i++) {
-      final y = h * i / 4;
-      canvas.drawLine(Offset(0, y), Offset(w, y), rulePaint);
-    }
-
-    final path = Path()
-      ..moveTo(_pts.first.$1 * w, _pts.first.$2 * h);
-    for (final p in _pts.skip(1)) {
-      path.lineTo(p.$1 * w, p.$2 * h);
-    }
-    final metric = path.computeMetrics().first;
-    canvas.drawPath(
-      metric.extractPath(0, metric.length * progress),
-      Paint()
-        ..color = accent
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 2.4
-        ..strokeCap = StrokeCap.round
-        ..strokeJoin = StrokeJoin.round,
-    );
-    for (final p in _pts) {
-      final frac = p.$1;
-      final appear = ((progress - frac) / 0.08).clamp(0.0, 1.0);
-      if (appear <= 0) continue;
-      canvas.drawCircle(
-        Offset(p.$1 * w, p.$2 * h),
-        3.5 * appear,
-        Paint()..color = accent,
-      );
-    }
-  }
-
-  @override
-  bool shouldRepaint(_MiniPricePainter old) =>
-      old.progress != progress || old.rule != rule || old.accent != accent;
-}
-
-/// Page 4: the invite code as a stamp.
-class _InviteStamp extends StatelessWidget {
-  const _InviteStamp();
+  final AppLocalizations l10n;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final l10n = AppLocalizations.of(context);
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 26, vertical: 18),
-          decoration: BoxDecoration(
-            border: Border.all(color: AppTheme.gold, width: 1),
-            borderRadius: BorderRadius.circular(6),
-            color: theme.colorScheme.surfaceContainerLow,
-          ),
-          child: Column(
+    final scheme = theme.colorScheme;
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(AppTheme.gutterLg),
+      decoration: BoxDecoration(
+        color: scheme.surfaceContainerLowest,
+        borderRadius: BorderRadius.circular(AppTheme.radiusMd),
+        boxShadow: AppTheme.shadowSm,
+      ),
+      child: Column(
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(
-                l10n.demoInviteCode,
-                style: theme.textTheme.labelSmall?.copyWith(
-                  color: theme.colorScheme.onSurfaceVariant,
-                  letterSpacing: 2,
+              StatusBadge(l10n.walkMockSharedHome),
+              Text(l10n.walkMockMembers, style: theme.textTheme.labelSmall),
+            ],
+          ),
+          const SizedBox(height: AppTheme.gutterMd),
+          Row(
+            children: [
+              _MockTile(
+                icon: Icons.kitchen_outlined,
+                iconColor: scheme.primary,
+                label: l10n.walkMockPantry,
+              ),
+              const SizedBox(width: AppTheme.gutterSm),
+              _MockTile(
+                icon: Icons.shopping_bag_outlined,
+                iconColor: scheme.secondary,
+                label: l10n.walkMockMarket,
+              ),
+              const SizedBox(width: AppTheme.gutterSm),
+              _MockTile(
+                icon: Icons.receipt_long_outlined,
+                iconColor: scheme.primary,
+                label: l10n.walkMockLedger,
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _MockTile extends StatelessWidget {
+  const _MockTile({
+    required this.icon,
+    required this.iconColor,
+    required this.label,
+  });
+
+  final IconData icon;
+  final Color iconColor;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    return Expanded(
+      child: Container(
+        padding: const EdgeInsets.all(AppTheme.gutterMd),
+        decoration: BoxDecoration(
+          color: scheme.surfaceContainerLow,
+          borderRadius: BorderRadius.circular(AppTheme.radiusMd),
+        ),
+        child: Column(
+          children: [
+            Icon(icon, size: 24, color: iconColor),
+            const SizedBox(height: AppTheme.gutterXs),
+            Text(label, style: theme.textTheme.bodySmall),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Page 2 mock: two stock cards over the south arrow into the derived
+/// (primary) Shopping List banner.
+class _DeriveMock extends StatelessWidget {
+  const _DeriveMock({required this.l10n});
+
+  final AppLocalizations l10n;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _StockItemCard(
+          title: l10n.walkMockMilk,
+          subtitle: l10n.walkMockDairyPantry,
+          badgeLabel: l10n.walkMockOutOfStock,
+          badgeTone: BadgeTone.error,
+        ),
+        const SizedBox(height: AppTheme.gutterSm),
+        _StockItemCard(
+          title: l10n.walkMockOliveOil,
+          subtitle: l10n.walkMockLowLeft,
+          badgeLabel: l10n.walkMockLowStock,
+          badgeTone: BadgeTone.warning,
+        ),
+        const SizedBox(height: AppTheme.gutterXs),
+        Center(child: Icon(Icons.south, size: 22, color: scheme.primary)),
+        const SizedBox(height: AppTheme.gutterXs),
+        Container(
+          padding: const EdgeInsets.all(AppTheme.gutterMd),
+          decoration: BoxDecoration(
+            color: scheme.primary,
+            borderRadius: BorderRadius.circular(AppTheme.radiusMd),
+            boxShadow: AppTheme.shadowSm,
+          ),
+          child: Row(
+            children: [
+              Icon(
+                Icons.shopping_bag_outlined,
+                size: 20,
+                color: scheme.onPrimary,
+              ),
+              const SizedBox(width: AppTheme.gutterSm),
+              Expanded(
+                child: Text(
+                  l10n.walkMockListReady,
+                  style: theme.textTheme.labelLarge?.copyWith(
+                    color: scheme.onPrimary,
+                  ),
                 ),
               ),
-              const SizedBox(height: 8),
-              Text(
-                'A7K2M9',
-                style: theme.textTheme.headlineMedium?.copyWith(
-                  color: theme.colorScheme.primary,
-                  letterSpacing: 6,
-                  fontWeight: FontWeight.w700,
+              const SizedBox(width: AppTheme.gutterSm),
+              StatusBadge(l10n.walkMockAuto),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _StockItemCard extends StatelessWidget {
+  const _StockItemCard({
+    required this.title,
+    required this.subtitle,
+    required this.badgeLabel,
+    required this.badgeTone,
+  });
+
+  final String title;
+  final String subtitle;
+  final String badgeLabel;
+  final BadgeTone badgeTone;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    return Container(
+      padding: const EdgeInsets.all(AppTheme.gutterMd),
+      decoration: BoxDecoration(
+        color: scheme.surfaceContainerLowest,
+        borderRadius: BorderRadius.circular(AppTheme.radiusMd),
+        boxShadow: AppTheme.shadowSm,
+      ),
+      child: Row(
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(title, style: theme.textTheme.titleMedium),
+                Text(
+                  subtitle,
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: scheme.onSurfaceVariant,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(width: AppTheme.gutterSm),
+          StatusBadge(badgeLabel, tone: badgeTone),
+        ],
+      ),
+    );
+  }
+}
+
+/// Page 3 mock: last checkout over the Oct/Nov/Dec price strip (Dec
+/// highlighted). Figures are static illustration copy — Western digits,
+/// mono, LTR-pinned in both locales (D-011).
+class _PriceMock extends StatelessWidget {
+  const _PriceMock({required this.l10n});
+
+  final AppLocalizations l10n;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final locale = Localizations.localeOf(context);
+    final months = [
+      intl.DateFormat.MMM(locale.toString()).format(DateTime(2026, 10)),
+      intl.DateFormat.MMM(locale.toString()).format(DateTime(2026, 11)),
+      intl.DateFormat.MMM(locale.toString()).format(DateTime(2026, 12)),
+    ];
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(AppTheme.gutterLg),
+      decoration: BoxDecoration(
+        color: scheme.surfaceContainerLowest,
+        borderRadius: BorderRadius.circular(AppTheme.radiusMd),
+        boxShadow: AppTheme.shadowSm,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      l10n.walkMockOliveOil,
+                      style: theme.textTheme.titleMedium,
+                    ),
+                    Text(
+                      l10n.walkMockPaid,
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: scheme.onSurfaceVariant,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: AppTheme.gutterSm),
+              // Money stays LTR-pinned with tabular figures in both locales.
+              Directionality(
+                textDirection: TextDirection.ltr,
+                child: Text(
+                  '185.00 EGP',
+                  style: AppTheme.monoMdOf(
+                    context,
+                  )?.copyWith(color: scheme.primary),
                 ),
               ),
             ],
           ),
+          Container(
+            padding: const EdgeInsets.only(top: AppTheme.gutterMd),
+            decoration: BoxDecoration(
+              border: Border(top: BorderSide(color: scheme.outlineVariant)),
+            ),
+            child: Row(
+              children: [
+                _MonthCell(month: months[0], value: '168'),
+                const SizedBox(width: AppTheme.gutterSm),
+                _MonthCell(month: months[1], value: '175'),
+                const SizedBox(width: AppTheme.gutterSm),
+                _MonthCell(month: months[2], value: '185', active: true),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _MonthCell extends StatelessWidget {
+  const _MonthCell({
+    required this.month,
+    required this.value,
+    this.active = false,
+  });
+
+  final String month;
+  final String value;
+  final bool active;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    return Expanded(
+      child: Container(
+        padding: const EdgeInsets.all(AppTheme.gutterSm),
+        decoration: BoxDecoration(
+          color: active ? scheme.primaryContainer : scheme.surfaceContainerLow,
+          borderRadius: BorderRadius.circular(AppTheme.radiusSm),
         ),
-        const SizedBox(height: 16),
-        Row(
-          mainAxisSize: MainAxisSize.min,
+        child: Column(
           children: [
-            Icon(Icons.person_outline,
-                size: 18, color: theme.colorScheme.onSurfaceVariant),
-            const SizedBox(width: 6),
             Text(
-              l10n.demoPartnerJoins,
-              style: theme.textTheme.bodySmall
-                  ?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+              month,
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: active
+                    ? scheme.onPrimaryContainer
+                    : scheme.onSurfaceVariant,
+              ),
+            ),
+            Text(
+              value,
+              style: AppTheme.tabular(AppTheme.monoMdOf(context)).copyWith(
+                color: active ? scheme.onPrimaryContainer : scheme.onSurface,
+              ),
             ),
           ],
         ),
-      ],
+      ),
+    );
+  }
+}
+
+/// Page 4 mock: household Space card — identity + Equal Access badge
+/// over the member avatars and invite row.
+class _InviteMock extends StatelessWidget {
+  const _InviteMock({required this.l10n});
+
+  final AppLocalizations l10n;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(AppTheme.gutterLg),
+      decoration: BoxDecoration(
+        color: scheme.surfaceContainerLowest,
+        borderRadius: BorderRadius.circular(AppTheme.radiusMd),
+        boxShadow: AppTheme.shadowSm,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      l10n.walkMockSpaceName,
+                      style: theme.textTheme.titleMedium,
+                    ),
+                    Text(
+                      l10n.walkMockSpaceLine,
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: scheme.onSurfaceVariant,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: AppTheme.gutterSm),
+              StatusBadge(l10n.walkMockEqual),
+            ],
+          ),
+          Container(
+            padding: const EdgeInsets.only(top: AppTheme.gutterMd),
+            decoration: BoxDecoration(
+              border: Border(top: BorderSide(color: scheme.outlineVariant)),
+            ),
+            child: Row(
+              children: [
+                Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    _MemberAvatar(
+                      letter: 'O',
+                      background: scheme.primary,
+                      foreground: scheme.onPrimary,
+                    ),
+                    const SizedBox(width: AppTheme.gutterSm),
+                    _MemberAvatar(
+                      letter: 'L',
+                      background: scheme.secondary,
+                      foreground: scheme.onSecondary,
+                    ),
+                    const SizedBox(width: AppTheme.gutterSm),
+                    _MemberAvatar(
+                      letter: 'N',
+                      background: scheme.primaryContainer,
+                      foreground: scheme.onPrimaryContainer,
+                    ),
+                  ],
+                ),
+                const Spacer(),
+                Text(
+                  l10n.walkMockInvite,
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: scheme.primary,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _MemberAvatar extends StatelessWidget {
+  const _MemberAvatar({
+    required this.letter,
+    required this.background,
+    required this.foreground,
+  });
+
+  final String letter;
+  final Color background;
+  final Color foreground;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: 32,
+      height: 32,
+      decoration: BoxDecoration(color: background, shape: BoxShape.circle),
+      alignment: Alignment.center,
+      child: Text(
+        letter,
+        style: Theme.of(context).textTheme.labelSmall?.copyWith(
+          color: foreground,
+          fontWeight: FontWeight.w600,
+        ),
+      ),
     );
   }
 }

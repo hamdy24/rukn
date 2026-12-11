@@ -19,23 +19,28 @@ class CategoriesRepository {
   Future<void> create({
     required String spaceId,
     required String name,
+    String? icon,
+    String? color,
   }) async {
-    await _client.from('categories').insert({
-      'space_id': spaceId,
-      'name': name.trim(),
-    });
+    // icon/color omitted (not null) so the column defaults apply.
+    final row = <String, dynamic>{'space_id': spaceId, 'name': name.trim()};
+    if (icon != null) row['icon'] = icon;
+    if (color != null) row['color'] = color;
+    await _client.from('categories').insert(row);
   }
 
-  /// Duplicate names within a space are rejected by the DB unique index —
-  /// the error surfaces to the caller's snackbar.
-  Future<void> rename({
+  /// Full edit (J-15): rename + recolor/re-icon in one write. Duplicate
+  /// names within a space are rejected by the DB unique index — the error
+  /// surfaces to the caller's snackbar.
+  Future<void> update({
     required String categoryId,
     required String name,
-  }) =>
-      _client
-          .from('categories')
-          .update({'name': name.trim()})
-          .eq('id', categoryId);
+    required String icon,
+    required String color,
+  }) => _client
+      .from('categories')
+      .update({'name': name.trim(), 'icon': icon, 'color': color})
+      .eq('id', categoryId);
 
   Future<void> delete(String categoryId) =>
       _client.from('categories').delete().eq('id', categoryId);
