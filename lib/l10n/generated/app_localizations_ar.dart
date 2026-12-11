@@ -1490,4 +1490,252 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get arrangeByPriority => 'ترتيب حسب الأولوية';
+
+  @override
+  String get activityLatest50 => 'أحدث ٥٠ حدثاً';
+
+  @override
+  String get activityToday => 'اليوم';
+
+  @override
+  String get activityYesterday => 'أمس';
+
+  @override
+  String get activityNoTitle => 'لا يوجد نشاط بعد';
+
+  @override
+  String get activityNoBody =>
+      'عندما يضيف أعضاء المنزل أصنافاً أو يعدلونها أو يشترونها في هذه المساحة، يظهر سجل زمني هنا.';
+
+  @override
+  String get openInventory => 'فتح المخزون';
+
+  @override
+  String get activityNoSpaceTitle => 'لم يتم اختيار مساحة';
+
+  @override
+  String get activityNoSpaceBody =>
+      'النشاط مرتبط بمساحة منزلية نشطة. اختر مساحة أو أنشئها لعرض سجلها.';
+
+  @override
+  String get chooseSpace => 'اختيار مساحة';
+
+  @override
+  String eventAdded(String actor, String item) {
+    return 'أضاف $actor صنف $item';
+  }
+
+  @override
+  String eventEdited(String actor, String item, String status) {
+    return 'غيّر $actor صنف $item إلى $status';
+  }
+
+  @override
+  String eventPurchased(String actor, String item) {
+    return 'اشترى $actor صنف $item';
+  }
+
+  @override
+  String eventMemberJoined(String actor, String space) {
+    return 'انضم $actor إلى $space';
+  }
+
+  @override
+  String get eventRemovedNote => 'تم حذف الصنف من المخزون';
+
+  @override
+  String get equalMemberNote => 'عضو متساوٍ في المنزل';
+
+  @override
+  String showingUpTo50(String space) {
+    return 'عرض حتى ٥٠ حدثاً الأحدث لـ $space.';
+  }
+
+  @override
+  String get notificationsTitle => 'الإشعارات';
+
+  @override
+  String notificationsSubtitle(String name) {
+    return 'تفضيلات $name الشخصية';
+  }
+
+  @override
+  String get priorityFilter => 'تصفية الأولوية';
+
+  @override
+  String get urgentOnlyTitle => 'الإشعارات العاجلة فقط';
+
+  @override
+  String get urgentOnlyBody =>
+      'يكتم الأحداث غير العاجلة. يشير إلى أولوية الشراء (عاجل) وليس حالة المخزون.';
+
+  @override
+  String get mutePerSpace => 'كتم لكل مساحة';
+
+  @override
+  String get independent => 'مستقل';
+
+  @override
+  String get activeNotifications => 'الإشعارات مفعّلة';
+
+  @override
+  String get muted => 'مكتوم';
+
+  @override
+  String get muteInfo =>
+      'كتم المساحة يوقف تنبيهاتها فقط دون مغادرة المساحة أو التأثير على المساحات الأخرى.';
+
+  @override
+  String get pushTitle => 'الإشعارات الفورية';
+
+  @override
+  String get planned => 'مخطط مستقبلاً';
+
+  @override
+  String get pushBody =>
+      'ميزة الإشعارات الفورية قيد التخطيط المستقبلي وليست مطلوبة لاستخدام ركن. ستشمل:';
+
+  @override
+  String get pushItemAdded => 'إضافة صنف';
+
+  @override
+  String get pushItemEdited => 'تعديل صنف';
+
+  @override
+  String get pushItemPurchased => 'شراء صنف';
+
+  @override
+  String get pushMemberJoined => 'انضمام عضو';
+
+  @override
+  String get prefsSaved => 'تم حفظ التفضيلات في حسابك.';
+
+  @override
+  String get prefSaveFailed =>
+      'تعذّر حفظ التفضيل. تحقق من الاتصال وحاول مرة أخرى.';
+
+  @override
+  String get settingsTitle => 'الإعدادات';
+
+  @override
+  String get settingsSubtitle => 'الحساب والتفضيلات الشخصية';
+
+  @override
+  String get accountGroup => 'الحساب';
+
+  @override
+  String get emailPassword => 'البريد الإلكتروني وكلمة المرور';
+
+  @override
+  String get editProfile => 'تعديل الملف الشخصي';
+
+  @override
+  String get googleSignIn => 'تسجيل الدخول عبر Google';
+
+  @override
+  String get preferencesGroup => 'التفضيلات';
+
+  @override
+  String get language => 'اللغة';
+
+  @override
+  String get appearance => 'المظهر';
+
+  @override
+  String get notificationPrefs => 'تفضيلات الإشعارات';
+
+  @override
+  String get activeHouseholdSpace => 'المساحة النشطة';
+
+  @override
+  String get manageSpaceBody => 'إدارة اسم المساحة والعملة والأعضاء';
+
+  @override
+  String get aboutRukn => 'عن ركن';
+
+  @override
+  String get aboutBody => 'مخزون منزلي مشترك وسجل أسعار';
+
+  @override
+  String get signOutTitle => 'تسجيل الخروج من ركن؟';
+
+  @override
+  String get signOutBody =>
+      'سيتم تسجيل خروجك من هذا الجهاز فقط. تبقى بيانات حسابك ومساحاتك وسجل المشتريات محفوظة.';
+
+  @override
+  String get signOutBusy => 'جارٍ تسجيل الخروج...';
+
+  @override
+  String get languageAppearance => 'اللغة والمظهر';
+
+  @override
+  String get personalPrefs => 'تفضيلات التطبيق الشخصية';
+
+  @override
+  String get langEnglishBody => 'اتجاه من اليمين إلى اليسار (RTL)';
+
+  @override
+  String get langArabicBody => 'التبديل إلى الإنجليزية (LTR)';
+
+  @override
+  String get themeLight => 'فاتح';
+
+  @override
+  String get themeDark => 'داكن';
+
+  @override
+  String get themeSystem => 'النظام';
+
+  @override
+  String get themeLightBody => 'كريمي دافئ وأخضر داكن';
+
+  @override
+  String get themeDarkBody => 'مظهر داكن محايد';
+
+  @override
+  String get themeSystemBody => 'اتبع مظهر الجهاز';
+
+  @override
+  String get profileTitle => 'الملف الشخصي';
+
+  @override
+  String get profilePhotoPlanned => 'صورة الملف الشخصي: مخططة مستقبلاً';
+
+  @override
+  String get accountDetails => 'بيانات الحساب';
+
+  @override
+  String get displayName => 'الاسم المعروض';
+
+  @override
+  String get signInMethod => 'طريقة تسجيل الدخول';
+
+  @override
+  String get householdSpaces => 'المساحات المنزلية';
+
+  @override
+  String get spaceNamesBody => 'تُدار أسماء المساحات والعملات في المساحات.';
+
+  @override
+  String get openSpaces => 'فتح المساحات';
+
+  @override
+  String get nameEmpty => 'لا يمكن أن يكون الاسم المعروض فارغاً.';
+
+  @override
+  String get emailIdentifier => 'البريد الإلكتروني (معرف الحساب)';
+
+  @override
+  String get emailReadonlyBody =>
+      'تغيير البريد الإلكتروني غير مدعوم في هذه النسخة.';
+
+  @override
+  String get profileSaved => 'تم تحديث الملف الشخصي بنجاح.';
+
+  @override
+  String get profileFailed => 'تعذّر حفظ الملف الشخصي. يرجى المحاولة مرة أخرى.';
+
+  @override
+  String get someone => 'شخص ما';
 }

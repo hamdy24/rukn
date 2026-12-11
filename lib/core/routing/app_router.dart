@@ -13,6 +13,11 @@ import '../../features/inventory/edit_item_screen.dart';
 import '../../features/inventory/inventory_screen.dart';
 import '../../features/inventory/item_details_screen.dart';
 import '../../features/notifications/activity_screen.dart';
+import '../../features/notifications/notification_prefs_screen.dart';
+import '../../features/settings/edit_profile_screen.dart';
+import '../../features/settings/language_appearance_screen.dart';
+import '../../features/settings/profile_screen.dart';
+import '../../features/settings/settings_screen.dart';
 import '../../features/shopping/shopping_screen.dart';
 import '../../features/spaces/create_space_screen.dart';
 import '../../features/spaces/edit_space_screen.dart';
@@ -156,6 +161,39 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/activity',
         name: 'activity',
         builder: (context, state) => const ActivityScreen(),
+      ),
+      // B7 notification prefs (J-12) — extracted from Activity, pushed over
+      // the shell like the other secondary surfaces.
+      GoRoute(
+        path: '/notifications',
+        name: 'notification-prefs',
+        builder: (context, state) => const NotificationPrefsScreen(),
+      ),
+      // B8 Settings family (J-10…12 / J-20): gear → /settings; profile,
+      // profile edit and language/appearance nested under it.
+      GoRoute(
+        path: '/settings',
+        name: 'settings',
+        builder: (context, state) => const SettingsScreen(),
+        routes: [
+          GoRoute(
+            path: 'profile',
+            name: 'settings-profile',
+            builder: (context, state) => const ProfileScreen(),
+            routes: [
+              GoRoute(
+                path: 'edit',
+                name: 'settings-profile-edit',
+                builder: (context, state) => const EditProfileScreen(),
+              ),
+            ],
+          ),
+          GoRoute(
+            path: 'language',
+            name: 'settings-language',
+            builder: (context, state) => const LanguageAppearanceScreen(),
+          ),
+        ],
       ),
       // B6 detail surfaces — pushed *over* the shell (no dock), like the
       // branch pages above: Purchase Record Details (immutable, J-19) and

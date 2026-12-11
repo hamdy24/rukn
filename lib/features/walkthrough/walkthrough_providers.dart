@@ -7,7 +7,8 @@ const kWalkthroughSeenKey = 'walkthrough_seen';
 /// never show it twice, always replayable from the home screen).
 final walkthroughSeenProvider =
     AsyncNotifierProvider<WalkthroughSeenNotifier, bool>(
-        WalkthroughSeenNotifier.new);
+      WalkthroughSeenNotifier.new,
+    );
 
 class WalkthroughSeenNotifier extends AsyncNotifier<bool> {
   @override
@@ -22,5 +23,13 @@ class WalkthroughSeenNotifier extends AsyncNotifier<bool> {
     state = const AsyncData(true);
     final prefs = await SharedPreferences.getInstance();
     await prefs.setBool(kWalkthroughSeenKey, true);
+  }
+
+  /// Stage 7 Settings "Replay intro" (J-10) — makes the walkthrough
+  /// reachable again without clearing the rest of the user's preferences.
+  Future<void> reset() async {
+    state = const AsyncData(false);
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool(kWalkthroughSeenKey, false);
   }
 }

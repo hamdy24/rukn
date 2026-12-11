@@ -1463,4 +1463,253 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get arrangeByPriority => 'Sort by priority';
+
+  @override
+  String get activityLatest50 => 'Latest 50 events';
+
+  @override
+  String get activityToday => 'Today';
+
+  @override
+  String get activityYesterday => 'Yesterday';
+
+  @override
+  String get activityNoTitle => 'No activity yet';
+
+  @override
+  String get activityNoBody =>
+      'When household members add, edit, or purchase items in this Space, a chronological record appears here.';
+
+  @override
+  String get openInventory => 'Open Inventory';
+
+  @override
+  String get activityNoSpaceTitle => 'No Space selected';
+
+  @override
+  String get activityNoSpaceBody =>
+      'Activity is scoped to an active household Space. Choose or create a Space to view its record.';
+
+  @override
+  String get chooseSpace => 'Choose Space';
+
+  @override
+  String eventAdded(String actor, String item) {
+    return '$actor added $item';
+  }
+
+  @override
+  String eventEdited(String actor, String item, String status) {
+    return '$actor changed $item to $status';
+  }
+
+  @override
+  String eventPurchased(String actor, String item) {
+    return '$actor purchased $item';
+  }
+
+  @override
+  String eventMemberJoined(String actor, String space) {
+    return '$actor joined $space';
+  }
+
+  @override
+  String get eventRemovedNote => 'Item removed from inventory';
+
+  @override
+  String get equalMemberNote => 'Equal household member';
+
+  @override
+  String showingUpTo50(String space) {
+    return 'Showing up to 50 most recent events for $space.';
+  }
+
+  @override
+  String get notificationsTitle => 'Notifications';
+
+  @override
+  String notificationsSubtitle(String name) {
+    return 'Personal preferences for $name';
+  }
+
+  @override
+  String get priorityFilter => 'Priority Filter';
+
+  @override
+  String get urgentOnlyTitle => 'URGENT-only notifications';
+
+  @override
+  String get urgentOnlyBody =>
+      'Suppresses non-urgent events. Refers to item purchase priority (URGENT), not stock status.';
+
+  @override
+  String get mutePerSpace => 'Mute per Space';
+
+  @override
+  String get independent => 'Independent';
+
+  @override
+  String get activeNotifications => 'Active notifications';
+
+  @override
+  String get muted => 'Muted';
+
+  @override
+  String get muteInfo =>
+      'Muting silences alerts for that Space only. You remain an equal household member and still see all activity in the feed.';
+
+  @override
+  String get pushTitle => 'Push Notifications';
+
+  @override
+  String get planned => 'Planned';
+
+  @override
+  String get pushBody =>
+      'Push delivery is a planned future capability and is not required to use Rukn. When available, it will cover these four events:';
+
+  @override
+  String get pushItemAdded => 'Item added';
+
+  @override
+  String get pushItemEdited => 'Item edited';
+
+  @override
+  String get pushItemPurchased => 'Item purchased';
+
+  @override
+  String get pushMemberJoined => 'Member joined';
+
+  @override
+  String get prefsSaved => 'Preferences saved to your account.';
+
+  @override
+  String get prefSaveFailed =>
+      'Could not save preference. Check connection and try again.';
+
+  @override
+  String get settingsTitle => 'Settings';
+
+  @override
+  String get settingsSubtitle => 'Account & personal preferences';
+
+  @override
+  String get accountGroup => 'Account';
+
+  @override
+  String get emailPassword => 'Email & Password';
+
+  @override
+  String get editProfile => 'Edit Profile';
+
+  @override
+  String get googleSignIn => 'Google Sign-In';
+
+  @override
+  String get preferencesGroup => 'Preferences';
+
+  @override
+  String get language => 'Language';
+
+  @override
+  String get appearance => 'Appearance';
+
+  @override
+  String get notificationPrefs => 'Notification Preferences';
+
+  @override
+  String get activeHouseholdSpace => 'Active Household Space';
+
+  @override
+  String get manageSpaceBody => 'Manage Space name, currency & members';
+
+  @override
+  String get aboutRukn => 'About Rukn';
+
+  @override
+  String get aboutBody => 'Shared household inventory & price ledger';
+
+  @override
+  String get signOutTitle => 'Sign out of Rukn?';
+
+  @override
+  String get signOutBody =>
+      'You will be signed out on this device. Your account, household Spaces, and purchase history remain safely preserved.';
+
+  @override
+  String get signOutBusy => 'Signing out...';
+
+  @override
+  String get languageAppearance => 'Language & Theme';
+
+  @override
+  String get personalPrefs => 'Personal app preferences';
+
+  @override
+  String get langEnglishBody => 'Left-to-right (LTR) layout';
+
+  @override
+  String get langArabicBody => 'Switches interface to Arabic RTL';
+
+  @override
+  String get themeLight => 'Light';
+
+  @override
+  String get themeDark => 'Dark';
+
+  @override
+  String get themeSystem => 'System';
+
+  @override
+  String get themeLightBody => 'Warm cream & deep sage';
+
+  @override
+  String get themeDarkBody => 'Deep neutral dark theme';
+
+  @override
+  String get themeSystemBody => 'Follow device appearance';
+
+  @override
+  String get profileTitle => 'Profile';
+
+  @override
+  String get profilePhotoPlanned => 'Profile photo upload: Planned';
+
+  @override
+  String get accountDetails => 'Account Details';
+
+  @override
+  String get displayName => 'Display Name';
+
+  @override
+  String get signInMethod => 'Sign-in Method';
+
+  @override
+  String get householdSpaces => 'Household Spaces';
+
+  @override
+  String get spaceNamesBody =>
+      'Space names & currencies are managed in Spaces.';
+
+  @override
+  String get openSpaces => 'Open Spaces';
+
+  @override
+  String get nameEmpty => 'Display name cannot be empty.';
+
+  @override
+  String get emailIdentifier => 'Email (Account Identifier)';
+
+  @override
+  String get emailReadonlyBody =>
+      'Email changes are not supported in this version.';
+
+  @override
+  String get profileSaved => 'Profile updated successfully.';
+
+  @override
+  String get profileFailed => 'Could not save profile. Please try again.';
+
+  @override
+  String get someone => 'Someone';
 }

@@ -2497,6 +2497,462 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sort by priority'**
   String get arrangeByPriority;
+
+  /// No description provided for @activityLatest50.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest 50 events'**
+  String get activityLatest50;
+
+  /// No description provided for @activityToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get activityToday;
+
+  /// No description provided for @activityYesterday.
+  ///
+  /// In en, this message translates to:
+  /// **'Yesterday'**
+  String get activityYesterday;
+
+  /// No description provided for @activityNoTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No activity yet'**
+  String get activityNoTitle;
+
+  /// No description provided for @activityNoBody.
+  ///
+  /// In en, this message translates to:
+  /// **'When household members add, edit, or purchase items in this Space, a chronological record appears here.'**
+  String get activityNoBody;
+
+  /// No description provided for @openInventory.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Inventory'**
+  String get openInventory;
+
+  /// No description provided for @activityNoSpaceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No Space selected'**
+  String get activityNoSpaceTitle;
+
+  /// No description provided for @activityNoSpaceBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity is scoped to an active household Space. Choose or create a Space to view its record.'**
+  String get activityNoSpaceBody;
+
+  /// No description provided for @chooseSpace.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose Space'**
+  String get chooseSpace;
+
+  /// No description provided for @eventAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'{actor} added {item}'**
+  String eventAdded(String actor, String item);
+
+  /// No description provided for @eventEdited.
+  ///
+  /// In en, this message translates to:
+  /// **'{actor} changed {item} to {status}'**
+  String eventEdited(String actor, String item, String status);
+
+  /// No description provided for @eventPurchased.
+  ///
+  /// In en, this message translates to:
+  /// **'{actor} purchased {item}'**
+  String eventPurchased(String actor, String item);
+
+  /// No description provided for @eventMemberJoined.
+  ///
+  /// In en, this message translates to:
+  /// **'{actor} joined {space}'**
+  String eventMemberJoined(String actor, String space);
+
+  /// No description provided for @eventRemovedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Item removed from inventory'**
+  String get eventRemovedNote;
+
+  /// No description provided for @equalMemberNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Equal household member'**
+  String get equalMemberNote;
+
+  /// No description provided for @showingUpTo50.
+  ///
+  /// In en, this message translates to:
+  /// **'Showing up to 50 most recent events for {space}.'**
+  String showingUpTo50(String space);
+
+  /// No description provided for @notificationsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get notificationsTitle;
+
+  /// No description provided for @notificationsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal preferences for {name}'**
+  String notificationsSubtitle(String name);
+
+  /// No description provided for @priorityFilter.
+  ///
+  /// In en, this message translates to:
+  /// **'Priority Filter'**
+  String get priorityFilter;
+
+  /// No description provided for @urgentOnlyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'URGENT-only notifications'**
+  String get urgentOnlyTitle;
+
+  /// No description provided for @urgentOnlyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Suppresses non-urgent events. Refers to item purchase priority (URGENT), not stock status.'**
+  String get urgentOnlyBody;
+
+  /// No description provided for @mutePerSpace.
+  ///
+  /// In en, this message translates to:
+  /// **'Mute per Space'**
+  String get mutePerSpace;
+
+  /// No description provided for @independent.
+  ///
+  /// In en, this message translates to:
+  /// **'Independent'**
+  String get independent;
+
+  /// No description provided for @activeNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Active notifications'**
+  String get activeNotifications;
+
+  /// No description provided for @muted.
+  ///
+  /// In en, this message translates to:
+  /// **'Muted'**
+  String get muted;
+
+  /// No description provided for @muteInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Muting silences alerts for that Space only. You remain an equal household member and still see all activity in the feed.'**
+  String get muteInfo;
+
+  /// No description provided for @pushTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Push Notifications'**
+  String get pushTitle;
+
+  /// No description provided for @planned.
+  ///
+  /// In en, this message translates to:
+  /// **'Planned'**
+  String get planned;
+
+  /// No description provided for @pushBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Push delivery is a planned future capability and is not required to use Rukn. When available, it will cover these four events:'**
+  String get pushBody;
+
+  /// No description provided for @pushItemAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Item added'**
+  String get pushItemAdded;
+
+  /// No description provided for @pushItemEdited.
+  ///
+  /// In en, this message translates to:
+  /// **'Item edited'**
+  String get pushItemEdited;
+
+  /// No description provided for @pushItemPurchased.
+  ///
+  /// In en, this message translates to:
+  /// **'Item purchased'**
+  String get pushItemPurchased;
+
+  /// No description provided for @pushMemberJoined.
+  ///
+  /// In en, this message translates to:
+  /// **'Member joined'**
+  String get pushMemberJoined;
+
+  /// No description provided for @prefsSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Preferences saved to your account.'**
+  String get prefsSaved;
+
+  /// No description provided for @prefSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save preference. Check connection and try again.'**
+  String get prefSaveFailed;
+
+  /// No description provided for @settingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settingsTitle;
+
+  /// No description provided for @settingsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Account & personal preferences'**
+  String get settingsSubtitle;
+
+  /// No description provided for @accountGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get accountGroup;
+
+  /// No description provided for @emailPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Email & Password'**
+  String get emailPassword;
+
+  /// No description provided for @editProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Profile'**
+  String get editProfile;
+
+  /// No description provided for @googleSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Google Sign-In'**
+  String get googleSignIn;
+
+  /// No description provided for @preferencesGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Preferences'**
+  String get preferencesGroup;
+
+  /// No description provided for @language.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get language;
+
+  /// No description provided for @appearance.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance'**
+  String get appearance;
+
+  /// No description provided for @notificationPrefs.
+  ///
+  /// In en, this message translates to:
+  /// **'Notification Preferences'**
+  String get notificationPrefs;
+
+  /// No description provided for @activeHouseholdSpace.
+  ///
+  /// In en, this message translates to:
+  /// **'Active Household Space'**
+  String get activeHouseholdSpace;
+
+  /// No description provided for @manageSpaceBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage Space name, currency & members'**
+  String get manageSpaceBody;
+
+  /// No description provided for @aboutRukn.
+  ///
+  /// In en, this message translates to:
+  /// **'About Rukn'**
+  String get aboutRukn;
+
+  /// No description provided for @aboutBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared household inventory & price ledger'**
+  String get aboutBody;
+
+  /// No description provided for @signOutTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out of Rukn?'**
+  String get signOutTitle;
+
+  /// No description provided for @signOutBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You will be signed out on this device. Your account, household Spaces, and purchase history remain safely preserved.'**
+  String get signOutBody;
+
+  /// No description provided for @signOutBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'Signing out...'**
+  String get signOutBusy;
+
+  /// No description provided for @languageAppearance.
+  ///
+  /// In en, this message translates to:
+  /// **'Language & Theme'**
+  String get languageAppearance;
+
+  /// No description provided for @personalPrefs.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal app preferences'**
+  String get personalPrefs;
+
+  /// No description provided for @langEnglishBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Left-to-right (LTR) layout'**
+  String get langEnglishBody;
+
+  /// No description provided for @langArabicBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Switches interface to Arabic RTL'**
+  String get langArabicBody;
+
+  /// No description provided for @themeLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get themeLight;
+
+  /// No description provided for @themeDark.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get themeDark;
+
+  /// No description provided for @themeSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'System'**
+  String get themeSystem;
+
+  /// No description provided for @themeLightBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Warm cream & deep sage'**
+  String get themeLightBody;
+
+  /// No description provided for @themeDarkBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Deep neutral dark theme'**
+  String get themeDarkBody;
+
+  /// No description provided for @themeSystemBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow device appearance'**
+  String get themeSystemBody;
+
+  /// No description provided for @profileTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get profileTitle;
+
+  /// No description provided for @profilePhotoPlanned.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile photo upload: Planned'**
+  String get profilePhotoPlanned;
+
+  /// No description provided for @accountDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Account Details'**
+  String get accountDetails;
+
+  /// No description provided for @displayName.
+  ///
+  /// In en, this message translates to:
+  /// **'Display Name'**
+  String get displayName;
+
+  /// No description provided for @signInMethod.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign-in Method'**
+  String get signInMethod;
+
+  /// No description provided for @householdSpaces.
+  ///
+  /// In en, this message translates to:
+  /// **'Household Spaces'**
+  String get householdSpaces;
+
+  /// No description provided for @spaceNamesBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Space names & currencies are managed in Spaces.'**
+  String get spaceNamesBody;
+
+  /// No description provided for @openSpaces.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Spaces'**
+  String get openSpaces;
+
+  /// No description provided for @nameEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Display name cannot be empty.'**
+  String get nameEmpty;
+
+  /// No description provided for @emailIdentifier.
+  ///
+  /// In en, this message translates to:
+  /// **'Email (Account Identifier)'**
+  String get emailIdentifier;
+
+  /// No description provided for @emailReadonlyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Email changes are not supported in this version.'**
+  String get emailReadonlyBody;
+
+  /// No description provided for @profileSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile updated successfully.'**
+  String get profileSaved;
+
+  /// No description provided for @profileFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save profile. Please try again.'**
+  String get profileFailed;
+
+  /// No description provided for @someone.
+  ///
+  /// In en, this message translates to:
+  /// **'Someone'**
+  String get someone;
 }
 
 class _AppLocalizationsDelegate

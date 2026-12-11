@@ -47,5 +47,13 @@ class AuthRepository {
   Future<void> resendConfirmation({required String email}) =>
       _auth.resend(email: email, type: OtpType.signup);
 
+  /// Updates the account's display name in `raw_user_meta_data`; the
+  /// profiles trigger (migration 0001) keeps `profiles.display_name` in
+  /// step. Stage 7 Edit Profile writes this field only (email is read-only
+  /// in the design).
+  Future<void> updateUser({required String displayName}) => _auth.updateUser(
+    UserAttributes(data: {'display_name': displayName.trim()}),
+  );
+
   Future<void> signOut() => _auth.signOut();
 }
