@@ -7,6 +7,7 @@ import '../../core/theme/app_theme.dart';
 import '../../core/widgets/button.dart';
 import '../../core/widgets/ledger_art.dart';
 import '../../core/widgets/mistara.dart';
+import '../../core/widgets/toast.dart';
 import '../../l10n/generated/app_localizations.dart';
 import 'space_model.dart';
 import 'spaces_providers.dart';
@@ -156,7 +157,7 @@ class MembershipScreen extends ConsumerWidget {
       context.go(AppRoutes.spaces);
     } catch (e) {
       if (!context.mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('$e')));
+      AppToast.show(context, '$e', tone: ToastTone.error);
     }
   }
 
@@ -183,7 +184,7 @@ class MembershipScreen extends ConsumerWidget {
       context.go(AppRoutes.spaces);
     } catch (e) {
       if (!context.mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('$e')));
+      AppToast.show(context, '$e', tone: ToastTone.error);
     }
   }
 

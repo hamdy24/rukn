@@ -8,6 +8,7 @@ import '../../core/widgets/badge.dart';
 import '../../core/widgets/button.dart';
 import '../../core/widgets/ledger_art.dart';
 import '../../core/widgets/mistara.dart';
+import '../../core/widgets/toast.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../auth/auth_providers.dart';
 import 'space_model.dart';
@@ -366,7 +367,7 @@ class SpaceDetailsScreen extends ConsumerWidget {
       ref.invalidate(spaceMembersProvider(space.id));
     } catch (e) {
       if (!context.mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('$e')));
+      AppToast.show(context, '$e', tone: ToastTone.error);
     }
   }
 }

@@ -756,4 +756,25 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get noInviteCodeBody =>
       'This Space has no invite code to share right now.';
+
+  @override
+  String authResetSent(String email) {
+    return 'Reset link sent to $email';
+  }
+
+  @override
+  String get offlineQueued => 'Offline — will sync when back online';
+
+  @override
+  String get checkoutInvalidInput => 'Enter a valid price and quantity';
+
+  @override
+  String itemPurchased(String name) {
+    return '$name purchased';
+  }
+
+  @override
+  String offlineSavedQueued(String name) {
+    return 'Offline — $name saved, will sync when back online';
+  }
 }

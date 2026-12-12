@@ -8,6 +8,7 @@ import '../../core/utils/currency.dart';
 import '../../core/widgets/button.dart';
 import '../../core/widgets/card.dart';
 import '../../core/widgets/input_field.dart';
+import '../../core/widgets/toast.dart';
 import '../../l10n/generated/app_localizations.dart';
 import 'space_model.dart';
 import 'spaces_providers.dart';
@@ -61,7 +62,7 @@ class _CreateSpaceScreenState extends ConsumerState<CreateSpaceScreen> {
     } catch (e) {
       if (!mounted) return;
       setState(() => _busy = false);
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('$e')));
+      AppToast.show(context, '$e', tone: ToastTone.error);
     }
   }
 

@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/widgets/ledger_art.dart';
+import '../../core/widgets/toast.dart';
+import '../../l10n/generated/app_localizations.dart';
 import 'auth_providers.dart';
 
 /// Email/password sign-in and sign-up (FR-AUTH-01).
@@ -76,8 +78,10 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
     try {
       await ref.read(authRepositoryProvider).resetPassword(email: email);
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Reset link sent to $email')),
+      AppToast.show(
+        context,
+        AppLocalizations.of(context).authResetSent(email),
+        tone: ToastTone.success,
       );
     } catch (e) {
       if (mounted) setState(() => _error = _humanize(e));

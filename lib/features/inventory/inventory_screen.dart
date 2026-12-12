@@ -8,6 +8,7 @@ import '../../core/theme/app_theme.dart';
 import '../../core/widgets/ledger_art.dart';
 import '../../core/widgets/mistara.dart';
 import '../../core/widgets/nav_dock.dart';
+import '../../core/widgets/toast.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../categories/manage_categories_dialog.dart';
 import '../spaces/spaces_providers.dart';
@@ -101,13 +102,13 @@ Future<void> promptAddItem(
     ),
   );
   if (!context.mounted || name == null || name.trim().isEmpty) return;
-  final messenger = ScaffoldMessenger.of(context);
   try {
     await ref
         .read(inventoryRepositoryProvider)
         .createItem(spaceId: spaceId, name: name.trim());
   } catch (e) {
-    messenger.showSnackBar(SnackBar(content: Text('$e')));
+    if (!context.mounted) return;
+    AppToast.show(context, '$e', tone: ToastTone.error);
   }
 }
 
@@ -248,7 +249,6 @@ Future<void> toggleItem(
   WidgetRef ref,
   InventoryItem item,
 ) async {
-  final messenger = ScaffoldMessenger.of(context);
   try {
     await ref.read(inventoryRepositoryProvider).toggleStatus(item);
   } catch (e) {
@@ -260,13 +260,15 @@ Future<void> toggleItem(
         'stock_status': item.nextStatus.stockStatus.value,
         'at': DateTime.now().toIso8601String(),
       });
-      messenger.showSnackBar(
-        const SnackBar(
-          content: Text('Offline — will sync when back online'),
-        ),
+      if (!context.mounted) return;
+      AppToast.show(
+        context,
+        AppLocalizations.of(context).offlineQueued,
+        tone: ToastTone.info,
       );
     } else {
-      messenger.showSnackBar(SnackBar(content: Text('$e')));
+      if (!context.mounted) return;
+      AppToast.show(context, '$e', tone: ToastTone.error);
     }
   }
 }

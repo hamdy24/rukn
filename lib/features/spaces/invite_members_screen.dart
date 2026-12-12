@@ -8,6 +8,7 @@ import '../../core/theme/app_theme.dart';
 import '../../core/widgets/button.dart';
 import '../../core/widgets/ledger_art.dart';
 import '../../core/widgets/mistara.dart';
+import '../../core/widgets/toast.dart';
 import '../../l10n/generated/app_localizations.dart';
 import 'space_model.dart';
 import 'spaces_providers.dart';
@@ -203,11 +204,11 @@ class InviteMembersScreen extends ConsumerWidget {
                     onPressed: () async {
                       await Clipboard.setData(ClipboardData(text: code));
                       if (!context.mounted) return;
-                      ScaffoldMessenger.of(context)
-                        ..hideCurrentSnackBar()
-                        ..showSnackBar(
-                          SnackBar(content: Text(l10n.codeCopied)),
-                        );
+                      AppToast.show(
+                        context,
+                        l10n.codeCopied,
+                        tone: ToastTone.success,
+                      );
                     },
                   ),
                 ),

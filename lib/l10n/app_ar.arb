@@ -213,5 +213,10 @@
   "removeMemberBody": "سيفقد الوصول إلى مخزون وقائمة التسوق وسجل هذه المساحة. يمكنك دعوته مجدداً لاحقاً.",
   "removeMemberAction": "إزالة",
   "noInviteCodeTitle": "لا يوجد رمز دعوة",
-  "noInviteCodeBody": "لا يتوفر رمز دعوة لهذه المساحة للمشاركة الآن."
+  "noInviteCodeBody": "لا يتوفر رمز دعوة لهذه المساحة للمشاركة الآن.",
+  "authResetSent": "تم إرسال رابط إعادة تعيين كلمة المرور إلى {email}",
+  "offlineQueued": "بدون اتصال — ستتم المزامنة عند عودة الاتصال",
+  "checkoutInvalidInput": "أدخل سعرًا وكمية صالحين",
+  "itemPurchased": "تم شراء {name}",
+  "offlineSavedQueued": "بدون اتصال — تم حفظ {name} وستتم المزامنة عند عودة الاتصال"
 }

@@ -9,6 +9,7 @@ import '../../core/utils/formatter.dart';
 import '../../core/widgets/ledger_art.dart';
 import '../../core/widgets/mistara.dart';
 import '../../core/widgets/nav_dock.dart';
+import '../../core/widgets/toast.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../categories/categories_providers.dart';
 import '../inventory/inventory_item.dart';
@@ -279,13 +280,14 @@ class _ShoppingTile extends ConsumerWidget {
     final price = num.tryParse(priceController.text.trim());
     final qty = num.tryParse(qtyController.text.trim());
     if (price == null || qty == null) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Enter a valid price and quantity')),
+      AppToast.show(
+        context,
+        AppLocalizations.of(context).checkoutInvalidInput,
+        tone: ToastTone.error,
       );
       return;
     }
 
-    final messenger = ScaffoldMessenger.of(context);
     try {
       // FR-SHP-04: IN_STOCK + lastPurchased* update + immutable history row.
       await ref.read(historyRepositoryProvider).checkout(
@@ -294,8 +296,11 @@ class _ShoppingTile extends ConsumerWidget {
             quantityBought: qty,
             updatedHomeStock: qty,
           );
-      messenger.showSnackBar(
-        SnackBar(content: Text('${item.name} purchased')),
+      if (!context.mounted) return;
+      AppToast.show(
+        context,
+        AppLocalizations.of(context).itemPurchased(item.name),
+        tone: ToastTone.success,
       );
     } catch (e) {
       if (isNetworkError(e)) {
@@ -310,15 +315,15 @@ class _ShoppingTile extends ConsumerWidget {
           'quantity': qty,
           'at': DateTime.now().toIso8601String(),
         });
-        messenger.showSnackBar(
-          SnackBar(
-            content: Text(
-              'Offline — ${item.name} saved, will sync when back online',
-            ),
-          ),
+        if (!context.mounted) return;
+        AppToast.show(
+          context,
+          AppLocalizations.of(context).offlineSavedQueued(item.name),
+          tone: ToastTone.info,
         );
       } else {
-        messenger.showSnackBar(SnackBar(content: Text('$e')));
+        if (!context.mounted) return;
+        AppToast.show(context, '$e', tone: ToastTone.error);
       }
     }
   }

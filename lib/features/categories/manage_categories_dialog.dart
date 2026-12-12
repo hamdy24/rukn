@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/widgets/toast.dart';
 import 'categories_providers.dart';
 import 'category.dart';
 
@@ -70,13 +71,13 @@ class ManageCategoriesDialog extends ConsumerWidget {
   Future<void> _add(BuildContext context, WidgetRef ref) async {
     final name = await _prompt(context, title: 'New category', initial: '');
     if (!context.mounted || name == null || name.trim().isEmpty) return;
-    final messenger = ScaffoldMessenger.of(context);
     try {
       await ref
           .read(categoriesRepositoryProvider)
           .create(spaceId: spaceId, name: name);
     } catch (e) {
-      messenger.showSnackBar(SnackBar(content: Text('$e')));
+      if (!context.mounted) return;
+      AppToast.show(context, '$e', tone: ToastTone.error);
     }
   }
 
@@ -92,13 +93,13 @@ class ManageCategoriesDialog extends ConsumerWidget {
     );
     if (!context.mounted || name == null || name.trim().isEmpty) return;
     if (name.trim() == category.name) return;
-    final messenger = ScaffoldMessenger.of(context);
     try {
       await ref
           .read(categoriesRepositoryProvider)
           .rename(categoryId: category.id, name: name);
     } catch (e) {
-      messenger.showSnackBar(SnackBar(content: Text('$e')));
+      if (!context.mounted) return;
+      AppToast.show(context, '$e', tone: ToastTone.error);
     }
   }
 
@@ -107,11 +108,11 @@ class ManageCategoriesDialog extends ConsumerWidget {
     WidgetRef ref,
     Category category,
   ) async {
-    final messenger = ScaffoldMessenger.of(context);
     try {
       await ref.read(categoriesRepositoryProvider).delete(category.id);
     } catch (e) {
-      messenger.showSnackBar(SnackBar(content: Text('$e')));
+      if (!context.mounted) return;
+      AppToast.show(context, '$e', tone: ToastTone.error);
     }
   }
 

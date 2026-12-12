@@ -1327,6 +1327,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This Space has no invite code to share right now.'**
   String get noInviteCodeBody;
+
+  /// Password reset success toast
+  ///
+  /// In en, this message translates to:
+  /// **'Reset link sent to {email}'**
+  String authResetSent(String email);
+
+  /// No description provided for @offlineQueued.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline — will sync when back online'**
+  String get offlineQueued;
+
+  /// No description provided for @checkoutInvalidInput.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid price and quantity'**
+  String get checkoutInvalidInput;
+
+  /// Checkout success toast
+  ///
+  /// In en, this message translates to:
+  /// **'{name} purchased'**
+  String itemPurchased(String name);
+
+  /// Checkout was queued for replay while offline
+  ///
+  /// In en, this message translates to:
+  /// **'Offline — {name} saved, will sync when back online'**
+  String offlineSavedQueued(String name);
 }
 
 class _AppLocalizationsDelegate

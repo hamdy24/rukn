@@ -780,4 +780,25 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get noInviteCodeBody =>
       'لا يتوفر رمز دعوة لهذه المساحة للمشاركة الآن.';
+
+  @override
+  String authResetSent(String email) {
+    return 'تم إرسال رابط إعادة تعيين كلمة المرور إلى $email';
+  }
+
+  @override
+  String get offlineQueued => 'بدون اتصال — ستتم المزامنة عند عودة الاتصال';
+
+  @override
+  String get checkoutInvalidInput => 'أدخل سعرًا وكمية صالحين';
+
+  @override
+  String itemPurchased(String name) {
+    return 'تم شراء $name';
+  }
+
+  @override
+  String offlineSavedQueued(String name) {
+    return 'بدون اتصال — تم حفظ $name وستتم المزامنة عند عودة الاتصال';
+  }
 }

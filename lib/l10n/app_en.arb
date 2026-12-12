@@ -398,5 +398,28 @@
   "removeMemberBody": "They lose access to this Space’s inventory, shopping list, and ledger. You can invite them again later.",
   "removeMemberAction": "Remove",
   "noInviteCodeTitle": "No invite code",
-  "noInviteCodeBody": "This Space has no invite code to share right now."
+  "noInviteCodeBody": "This Space has no invite code to share right now.",
+  "authResetSent": "Reset link sent to {email}",
+  "@authResetSent": {
+    "description": "Password reset success toast",
+    "placeholders": {
+      "email": { "type": "String" }
+    }
+  },
+  "offlineQueued": "Offline — will sync when back online",
+  "checkoutInvalidInput": "Enter a valid price and quantity",
+  "itemPurchased": "{name} purchased",
+  "@itemPurchased": {
+    "description": "Checkout success toast",
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "offlineSavedQueued": "Offline — {name} saved, will sync when back online",
+  "@offlineSavedQueued": {
+    "description": "Checkout was queued for replay while offline",
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  }
 }

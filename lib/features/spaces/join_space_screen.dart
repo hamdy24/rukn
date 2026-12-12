@@ -7,6 +7,7 @@ import '../../core/routing/app_routes.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/button.dart';
 import '../../core/widgets/card.dart';
+import '../../core/widgets/toast.dart';
 import '../../l10n/generated/app_localizations.dart';
 import 'space_model.dart';
 import 'spaces_providers.dart';
@@ -90,9 +91,7 @@ class _JoinSpaceScreenState extends ConsumerState<JoinSpaceScreen> {
         });
       } else {
         setState(() => _joining = false);
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text(message)));
+        AppToast.show(context, message, tone: ToastTone.error);
       }
     }
   }
