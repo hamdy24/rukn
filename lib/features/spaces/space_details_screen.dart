@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/routing/app_routes.dart';
+
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/badge.dart';
 import '../../core/widgets/button.dart';
@@ -63,7 +65,7 @@ class SpaceDetailsScreen extends ConsumerWidget {
                     ).backButtonTooltip,
                     onPressed: () => context.canPop()
                         ? context.pop()
-                        : context.go('/spaces'),
+                        : context.go(AppRoutes.spaces),
                   ),
                   const SizedBox(width: AppTheme.gutterSm),
                   Expanded(
@@ -84,7 +86,7 @@ class SpaceDetailsScreen extends ConsumerWidget {
                       action: PillButton(
                         l10n.navHome,
                         variant: PillButtonVariant.tertiary,
-                        onPressed: () => context.go('/'),
+                        onPressed: () => context.go(AppRoutes.home),
                       ),
                     )
                   : resolved == null
@@ -256,7 +258,7 @@ class SpaceDetailsScreen extends ConsumerWidget {
             child: PillButton(
               l10n.inviteMembers,
               onPressed: () =>
-                  context.push('/spaces/details/${space.id}/invite'),
+                  context.push(AppRoutes.spaceInvite(space.id)),
             ),
           ),
 
@@ -268,7 +270,7 @@ class SpaceDetailsScreen extends ConsumerWidget {
             child: InkWell(
               borderRadius: BorderRadius.circular(AppTheme.radiusMd),
               onTap: () =>
-                  context.push('/spaces/details/${space.id}/membership'),
+                  context.push(AppRoutes.spaceMembership(space.id)),
               child: Padding(
                 padding: const EdgeInsets.symmetric(
                   horizontal: AppTheme.gutterLg,

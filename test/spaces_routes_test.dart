@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rukn/app.dart';
+import 'package:rukn/core/routing/app_routes.dart';
 import 'package:rukn/core/routing/app_router.dart';
 import 'package:rukn/core/widgets/button.dart';
 import 'package:rukn/core/widgets/nav_dock.dart';
@@ -49,7 +50,7 @@ void main() {
     tester,
   ) async {
     final container = await pumpApp(tester, const [ownerSpace]);
-    container.read(routerProvider).go('/spaces');
+    container.read(routerProvider).go(AppRoutes.spaces);
     await tester.pumpAndSettle();
 
     expect(find.text('Spaces'), findsOneWidget);
@@ -67,7 +68,7 @@ void main() {
 
   testWidgets('overview: empty state offers the official copy', (tester) async {
     final container = await pumpApp(tester, const []);
-    container.read(routerProvider).go('/spaces');
+    container.read(routerProvider).go(AppRoutes.spaces);
     await tester.pumpAndSettle();
 
     expect(find.text('No household Spaces yet'), findsOneWidget);
@@ -105,7 +106,7 @@ void main() {
     tester,
   ) async {
     final container = await pumpApp(tester, const []);
-    container.read(routerProvider).go('/spaces/create');
+    container.read(routerProvider).go(AppRoutes.spacesCreate);
     await tester.pumpAndSettle();
 
     expect(find.text('Start a household Space'), findsOneWidget);
@@ -119,7 +120,7 @@ void main() {
 
   testWidgets('join: hero, 6-character code field, submit', (tester) async {
     final container = await pumpApp(tester, const []);
-    container.read(routerProvider).go('/spaces/join');
+    container.read(routerProvider).go(AppRoutes.spacesJoin);
     await tester.pumpAndSettle();
 
     expect(find.text('Enter join code'), findsOneWidget);
@@ -133,7 +134,7 @@ void main() {
     tester,
   ) async {
     final container = await pumpApp(tester, const [ownerSpace]);
-    container.read(routerProvider).go('/spaces/details/abc');
+    container.read(routerProvider).go(AppRoutes.spaceDetails('abc'));
     await tester.pumpAndSettle();
 
     expect(find.text('Space Details'), findsOneWidget);
@@ -154,7 +155,7 @@ void main() {
     tester,
   ) async {
     final container = await pumpApp(tester, const []);
-    container.read(routerProvider).go('/spaces/details/missing');
+    container.read(routerProvider).go(AppRoutes.spaceDetails('missing'));
     await tester.pumpAndSettle();
 
     expect(find.text('Space not found'), findsOneWidget);
@@ -169,7 +170,7 @@ void main() {
     tester,
   ) async {
     final container = await pumpApp(tester, const [ownerSpace]);
-    container.read(routerProvider).go('/spaces/details/abc/invite');
+    container.read(routerProvider).go(AppRoutes.spaceInvite('abc'));
     await tester.pumpAndSettle();
 
     expect(find.text('Invite Members'), findsOneWidget);
@@ -183,7 +184,7 @@ void main() {
     tester,
   ) async {
     final container = await pumpApp(tester, const [ownerSpace]);
-    container.read(routerProvider).go('/spaces/details/abc/membership');
+    container.read(routerProvider).go(AppRoutes.spaceMembership('abc'));
     await tester.pumpAndSettle();
 
     expect(find.text('Membership & Removal'), findsOneWidget);
@@ -210,7 +211,7 @@ void main() {
     tester,
   ) async {
     final container = await pumpApp(tester, const [editorSpace]);
-    container.read(routerProvider).go('/spaces/details/def/membership');
+    container.read(routerProvider).go(AppRoutes.spaceMembership('def'));
     await tester.pumpAndSettle();
 
     expect(find.text('Membership & Removal'), findsOneWidget);

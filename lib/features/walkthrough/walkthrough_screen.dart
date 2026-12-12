@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/routing/app_routes.dart';
+
 import '../../core/theme/app_theme.dart';
 import '../../core/utils/currency.dart';
 import '../../core/widgets/ledger_art.dart';
@@ -31,7 +33,7 @@ class _WalkthroughScreenState extends ConsumerState<WalkthroughScreen> {
 
   Future<void> _finish() async {
     await ref.read(walkthroughSeenProvider.notifier).markSeen();
-    if (mounted) context.go('/');
+    if (mounted) context.go(AppRoutes.home);
   }
 
   void _next() {

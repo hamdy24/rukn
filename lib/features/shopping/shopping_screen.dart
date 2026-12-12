@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/routing/app_routes.dart';
+
 import '../../core/offline/offline_queue.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/utils/currency.dart';
@@ -57,7 +59,7 @@ class _ShoppingScreenState extends ConsumerState<ShoppingScreen> {
               body: 'Shopping lists live inside a space — create your '
                   'corner or join your partner\u2019s.',
               action: FilledButton(
-                onPressed: () => context.push('/spaces'),
+                onPressed: () => context.push(AppRoutes.spaces),
                 child: const Text('Open spaces'),
               ),
             );
@@ -109,7 +111,7 @@ class _ShoppingList extends ConsumerWidget {
             body: 'You are fully stocked. Anything that runs low in '
                 'Inventory appears here by itself — no list to maintain.',
             action: FilledButton(
-              onPressed: () => context.go('/inventory'),
+              onPressed: () => context.go(AppRoutes.inventory),
               child: const Text('View inventory'),
             ),
           );

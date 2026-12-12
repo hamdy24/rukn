@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/routing/app_routes.dart';
+
 import '../../core/widgets/ledger_art.dart';
 import '../../core/widgets/mistara.dart';
 import '../spaces/spaces_providers.dart';
@@ -30,7 +32,7 @@ class ActivityScreen extends ConsumerWidget {
               body: 'Activity and notification settings live inside a '
                   'space — create your corner or join your partner\u2019s.',
               action: FilledButton(
-                onPressed: () => context.push('/spaces'),
+                onPressed: () => context.push(AppRoutes.spaces),
                 child: const Text('Open spaces'),
               ),
             );

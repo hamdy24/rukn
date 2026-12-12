@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/routing/app_routes.dart';
+
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/button.dart';
 import '../../core/widgets/card.dart';
@@ -283,7 +285,7 @@ class _JoinSpaceScreenState extends ConsumerState<JoinSpaceScreen> {
               width: double.infinity,
               child: PillButton(
                 l10n.openSpaceHome,
-                onPressed: () => context.go('/'),
+                onPressed: () => context.go(AppRoutes.home),
               ),
             ),
           ],

@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/routing/app_routes.dart';
+
 import '../../core/theme/app_theme.dart';
 import '../../core/utils/currency.dart';
 import '../../core/widgets/badge.dart';
@@ -82,7 +84,7 @@ class PriceHistoryScreen extends ConsumerWidget {
                     ).backButtonTooltip,
                     onPressed: () => context.canPop()
                         ? context.pop()
-                        : context.go('/history'),
+                        : context.go(AppRoutes.history),
                   ),
                   const SizedBox(width: AppTheme.gutterSm),
                   Expanded(
@@ -144,7 +146,7 @@ class PriceHistoryScreen extends ConsumerWidget {
                       body: l10n.noPriceHistoryBody,
                       action: PillButton(
                         l10n.openShoppingList,
-                        onPressed: () => context.go('/shopping'),
+                        onPressed: () => context.go(AppRoutes.shopping),
                       ),
                     );
                   }

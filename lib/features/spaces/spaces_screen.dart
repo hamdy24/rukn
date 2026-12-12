@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/routing/app_routes.dart';
+
 import '../../core/l10n/locale_provider.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/badge.dart';
@@ -59,7 +61,7 @@ class SpacesScreen extends ConsumerWidget {
                       context,
                     ).backButtonTooltip,
                     onPressed: () =>
-                        context.canPop() ? context.pop() : context.go('/'),
+                        context.canPop() ? context.pop() : context.go(AppRoutes.home),
                   ),
                   const SizedBox(width: AppTheme.gutterSm),
                   Expanded(
@@ -102,7 +104,7 @@ class SpacesScreen extends ConsumerWidget {
                     child: PillButton(
                       l10n.createSpace,
                       icon: Icons.add,
-                      onPressed: () => context.push('/spaces/create'),
+                      onPressed: () => context.push(AppRoutes.spacesCreate),
                     ),
                   ),
                   const SizedBox(width: AppTheme.gutterSm),
@@ -111,7 +113,7 @@ class SpacesScreen extends ConsumerWidget {
                       l10n.joinSpace,
                       icon: Icons.group_add,
                       variant: PillButtonVariant.secondary,
-                      onPressed: () => context.push('/spaces/join'),
+                      onPressed: () => context.push(AppRoutes.spacesJoin),
                     ),
                   ),
                 ],
@@ -158,7 +160,7 @@ class SpacesScreen extends ConsumerWidget {
                           space: space,
                           memberCount: memberCount,
                           onDetails: () =>
-                              context.push('/spaces/details/${space.id}'),
+                              context.push(AppRoutes.spaceDetails(space.id)),
                         );
                       }
                       return _OtherSpaceCard(
@@ -274,7 +276,7 @@ Widget spacesCenteredHeader(BuildContext context, String title) {
         PillIconButton(
           icon: Icons.arrow_back,
           tooltip: MaterialLocalizations.of(context).backButtonTooltip,
-          onPressed: () => context.canPop() ? context.pop() : context.go('/'),
+          onPressed: () => context.canPop() ? context.pop() : context.go(AppRoutes.home),
         ),
         const SizedBox(width: AppTheme.gutterSm),
         Expanded(
@@ -443,7 +445,7 @@ class _ActiveSpaceCard extends StatelessWidget {
                   label: l10n.inviteAction,
                   icon: Icons.person_add,
                   onTap: () =>
-                      context.push('/spaces/details/${space.id}/invite'),
+                      context.push(AppRoutes.spaceInvite(space.id)),
                 ),
               ],
             ),
@@ -719,7 +721,12 @@ class _QuickSwitchSheet extends ConsumerWidget {
 
   final int currentIndex;
 
-  static const _dockPaths = ['/', '/inventory', '/shopping', '/history'];
+  static const _dockPaths = [
+    AppRoutes.home,
+    AppRoutes.inventory,
+    AppRoutes.shopping,
+    AppRoutes.history,
+  ];
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -792,7 +799,7 @@ class _QuickSwitchSheet extends ConsumerWidget {
                     label: l10n.manageAll,
                     onTap: () {
                       Navigator.pop(context);
-                      router.push('/spaces');
+                      router.push(AppRoutes.spaces);
                     },
                   ),
                 ],
@@ -930,7 +937,7 @@ class _QuickSwitchSheet extends ConsumerWidget {
                       icon: Icons.add,
                       onPressed: () {
                         Navigator.pop(context);
-                        router.push('/spaces/create');
+                        router.push(AppRoutes.spacesCreate);
                       },
                     ),
                   ),
@@ -942,7 +949,7 @@ class _QuickSwitchSheet extends ConsumerWidget {
                       variant: PillButtonVariant.secondary,
                       onPressed: () {
                         Navigator.pop(context);
-                        router.push('/spaces/join');
+                        router.push(AppRoutes.spacesJoin);
                       },
                     ),
                   ),

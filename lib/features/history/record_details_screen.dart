@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/routing/app_routes.dart';
+
 import '../../core/theme/app_theme.dart';
 import '../../core/utils/currency.dart';
 import '../../core/widgets/badge.dart';
@@ -76,7 +78,7 @@ class RecordDetailsScreen extends ConsumerWidget {
                   body: l10n.recordNotFoundBody,
                   action: PillButton(
                     l10n.goBackHistory,
-                    onPressed: () => context.go('/history'),
+                    onPressed: () => context.go(AppRoutes.history),
                   ),
                 );
               }
@@ -348,7 +350,7 @@ class _RecordBody extends StatelessWidget {
                     l10n.viewPriceHistory,
                     icon: Icons.show_chart,
                     onPressed: () =>
-                        context.push('/history/price/${record.itemId}'),
+                        context.push(AppRoutes.historyPriceItem(record.itemId)),
                   ),
                 ),
               ],
@@ -364,7 +366,7 @@ class _RecordBody extends StatelessWidget {
           ),
           child: Center(
             child: TextButton(
-              onPressed: () => context.go('/inventory'),
+              onPressed: () => context.go(AppRoutes.inventory),
               child: Text(
                 l10n.openInInventory(item?.name ?? ''),
                 style: theme.textTheme.labelSmall?.copyWith(

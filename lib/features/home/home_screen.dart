@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/routing/app_routes.dart';
+
 import '../../core/l10n/locale_provider.dart';
 import '../../core/offline/offline_queue.dart';
 import '../../core/theme/app_theme.dart';
@@ -134,7 +136,7 @@ class HomeScreen extends ConsumerWidget {
                         '${activeSpace.currency}',
               queued: queued,
               onSwitchSpace: () => showSpaceSwitchSheet(context),
-              onActivity: () => context.push('/activity'),
+              onActivity: () => context.push(AppRoutes.activity),
               onLanguage: () => ref.read(localeProvider.notifier).toggle(),
               onSignOut: () => ref.read(authRepositoryProvider).signOut(),
             ),
@@ -166,7 +168,7 @@ class HomeScreen extends ConsumerWidget {
                       title: l10n.emptyCornerTitle,
                       body: l10n.emptyCornerBody,
                       action: FilledButton(
-                        onPressed: () => context.push('/spaces'),
+                        onPressed: () => context.push(AppRoutes.spaces),
                         child: Text(l10n.createOrJoinSpace),
                       ),
                     ),
@@ -207,8 +209,8 @@ class HomeScreen extends ConsumerWidget {
                   inStock: inStock,
                   lowStock: lowStock,
                   outOfStock: outOfStock,
-                  onOpenList: () => context.go('/shopping'),
-                  onOpenInventory: () => context.go('/inventory'),
+                  onOpenList: () => context.go(AppRoutes.shopping),
+                  onOpenInventory: () => context.go(AppRoutes.inventory),
                 ),
               ),
 
@@ -230,7 +232,7 @@ class HomeScreen extends ConsumerWidget {
                             ),
                           ),
                           InkWell(
-                            onTap: () => context.go('/inventory'),
+                            onTap: () => context.go(AppRoutes.inventory),
                             child: Padding(
                               padding: const EdgeInsets.symmetric(vertical: 4),
                               child: Text(
@@ -249,7 +251,7 @@ class HomeScreen extends ConsumerWidget {
                           variant: LedgerCardVariant.elevated,
                           // Interim target: the B4 ItemDetails surface
                           // arrives with the inventory stage.
-                          onTap: () => context.go('/inventory'),
+                          onTap: () => context.go(AppRoutes.inventory),
                           children: [
                             Row(
                               crossAxisAlignment: CrossAxisAlignment.start,
@@ -345,7 +347,7 @@ class HomeScreen extends ConsumerWidget {
                   icon: Icons.info_outline,
                   title: l10n.replayTitle,
                   subtitle: l10n.replaySubtitle,
-                  onTap: () => context.go('/welcome'),
+                  onTap: () => context.go(AppRoutes.welcome),
                 ),
               ),
             ],

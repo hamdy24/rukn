@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rukn/app.dart';
+import 'package:rukn/core/routing/app_routes.dart';
 import 'package:rukn/core/routing/app_router.dart';
 import 'package:rukn/core/widgets/nav_dock.dart';
 import 'package:rukn/features/spaces/space_model.dart';
@@ -33,7 +34,7 @@ void main() {
     tester,
   ) async {
     final container = await pumpApp(tester);
-    container.read(routerProvider).go('/history/record/missing');
+    container.read(routerProvider).go(AppRoutes.historyRecord('missing'));
     await tester.pumpAndSettle();
 
     expect(find.text('Record not found'), findsOneWidget);
@@ -56,7 +57,7 @@ void main() {
     tester,
   ) async {
     final container = await pumpApp(tester);
-    container.read(routerProvider).go('/history/price');
+    container.read(routerProvider).go(AppRoutes.historyPrice);
     await tester.pumpAndSettle();
 
     expect(find.text('Price History'), findsOneWidget);

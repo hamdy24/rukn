@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/routing/app_routes.dart';
+
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/button.dart';
 import '../../core/widgets/ledger_art.dart';
@@ -51,7 +53,7 @@ class MembershipScreen extends ConsumerWidget {
                   action: PillButton(
                     l10n.navHome,
                     variant: PillButtonVariant.tertiary,
-                    onPressed: () => context.go('/'),
+                    onPressed: () => context.go(AppRoutes.home),
                   ),
                 ),
               ),
@@ -152,7 +154,7 @@ class MembershipScreen extends ConsumerWidget {
       await ref.read(spacesRepositoryProvider).leaveSpace(spaceId: space.id);
       ref.invalidate(spacesProvider);
       if (!context.mounted) return;
-      context.go('/spaces');
+      context.go(AppRoutes.spaces);
     } catch (e) {
       if (!context.mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('$e')));
@@ -179,7 +181,7 @@ class MembershipScreen extends ConsumerWidget {
       await ref.read(spacesRepositoryProvider).deleteSpace(space.id);
       ref.invalidate(spacesProvider);
       if (!context.mounted) return;
-      context.go('/spaces');
+      context.go(AppRoutes.spaces);
     } catch (e) {
       if (!context.mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('$e')));

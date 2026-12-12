@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/routing/app_routes.dart';
+
 import '../../core/offline/offline_queue.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/ledger_art.dart';
@@ -121,7 +123,7 @@ class _NoSpaces extends StatelessWidget {
       body: 'Inventory lives inside a space. Create your home\u2019s corner '
           'or join your partner\u2019s first.',
       action: FilledButton(
-        onPressed: () => context.push('/spaces'),
+        onPressed: () => context.push(AppRoutes.spaces),
         child: const Text('Open spaces'),
       ),
     );

@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/routing/app_routes.dart';
+
 import '../../core/theme/app_theme.dart';
 import '../../core/utils/currency.dart';
 import '../../core/widgets/badge.dart';
@@ -57,7 +59,7 @@ class HistoryScreen extends ConsumerWidget {
                   'The ledger lives inside a space — create your '
                   'corner or join your partner’s first.',
               action: FilledButton(
-                onPressed: () => context.push('/spaces'),
+                onPressed: () => context.push(AppRoutes.spaces),
                 child: const Text('Open spaces'),
               ),
             );
@@ -272,7 +274,7 @@ class _HistoryScreenState extends ConsumerState<_HistoryBody> {
                         body: l10n.emptyHistoryBody,
                         action: PillButton(
                           l10n.goToShoppingList,
-                          onPressed: () => context.go('/shopping'),
+                          onPressed: () => context.go(AppRoutes.shopping),
                         ),
                       )
                     : EmptyLedger(
@@ -361,8 +363,8 @@ class _HistoryScreenState extends ConsumerState<_HistoryBody> {
             // in the current view (empty list → the empty state).
             context.push(
               newestItemId == null
-                  ? '/history/price'
-                  : '/history/price/$newestItemId',
+                  ? AppRoutes.historyPrice
+                  : AppRoutes.historyPriceItem(newestItemId),
             );
           },
         ),
@@ -518,7 +520,7 @@ class _HistoryScreenState extends ConsumerState<_HistoryBody> {
             currency: widget.currency,
             locale: locale,
             l10n: l10n,
-            onTap: () => context.push('/history/record/${r.historyId}'),
+            onTap: () => context.push(AppRoutes.historyRecord(r.historyId)),
           ),
       ],
     );
