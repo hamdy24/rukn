@@ -9,6 +9,7 @@ import '../../core/widgets/badge.dart';
 import '../../core/widgets/button.dart';
 import '../../core/widgets/card.dart';
 import '../../core/widgets/chip.dart';
+import '../../core/widgets/icon_disc.dart';
 import '../../core/widgets/nav_dock.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../auth/auth_providers.dart';
@@ -663,19 +664,7 @@ class _SpacesEmptyCard extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Container(
-              width: 56,
-              height: 56,
-              decoration: BoxDecoration(
-                color: scheme.primaryContainer,
-                shape: BoxShape.circle,
-              ),
-              child: Icon(
-                Icons.home_work,
-                size: 28,
-                color: scheme.onPrimaryContainer,
-              ),
-            ),
+            const IconDisc(Icons.home_work, size: 56),
             const SizedBox(height: AppTheme.gutterLg),
             Text(
               l10n.spacesEmptyTitle,

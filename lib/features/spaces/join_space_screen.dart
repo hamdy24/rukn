@@ -7,6 +7,7 @@ import '../../core/routing/app_routes.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/button.dart';
 import '../../core/widgets/card.dart';
+import '../../core/widgets/icon_disc.dart';
 import '../../core/widgets/toast.dart';
 import '../../l10n/generated/app_localizations.dart';
 import 'space_model.dart';
@@ -242,19 +243,7 @@ class _JoinSpaceScreenState extends ConsumerState<JoinSpaceScreen> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Container(
-              width: 64,
-              height: 64,
-              decoration: BoxDecoration(
-                color: scheme.primaryContainer,
-                shape: BoxShape.circle,
-              ),
-              child: Icon(
-                Icons.group_add,
-                size: 32,
-                color: scheme.onPrimaryContainer,
-              ),
-            ),
+            const IconDisc(Icons.group_add),
             const SizedBox(height: AppTheme.gutterLg),
             Text(
               joined == null

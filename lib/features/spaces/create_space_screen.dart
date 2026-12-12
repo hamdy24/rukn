@@ -7,6 +7,7 @@ import '../../core/theme/app_theme.dart';
 import '../../core/utils/currency.dart';
 import '../../core/widgets/button.dart';
 import '../../core/widgets/card.dart';
+import '../../core/widgets/icon_disc.dart';
 import '../../core/widgets/input_field.dart';
 import '../../core/widgets/toast.dart';
 import '../../l10n/generated/app_localizations.dart';
@@ -177,19 +178,7 @@ class _CreateSpaceScreenState extends ConsumerState<CreateSpaceScreen> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Container(
-              width: 64,
-              height: 64,
-              decoration: BoxDecoration(
-                color: scheme.primaryContainer,
-                shape: BoxShape.circle,
-              ),
-              child: Icon(
-                Icons.check_circle,
-                size: 32,
-                color: scheme.onPrimaryContainer,
-              ),
-            ),
+            const IconDisc(Icons.check_circle),
             const SizedBox(height: AppTheme.gutterLg),
             Text(
               l10n.spaceReady(created.name),

@@ -6,6 +6,7 @@ import '../../core/routing/app_routes.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/app_dialog.dart';
 import '../../core/widgets/button.dart';
+import '../../core/widgets/icon_disc.dart';
 import '../../core/widgets/ledger_art.dart';
 import '../../core/widgets/mistara.dart';
 import '../../core/widgets/toast.dart';
@@ -233,14 +234,11 @@ class _MembershipCard extends StatelessWidget {
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Container(
-                width: 40,
-                height: 40,
-                decoration: BoxDecoration(
-                  color: iconBackground,
-                  shape: BoxShape.circle,
-                ),
-                child: Icon(icon, size: 20, color: iconForeground),
+              IconDisc(
+                icon,
+                size: 40,
+                background: iconBackground,
+                foreground: iconForeground,
               ),
               const SizedBox(width: AppTheme.gutterMd),
               Expanded(

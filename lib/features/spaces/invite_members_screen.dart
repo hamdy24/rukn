@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/routing/app_routes.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/button.dart';
+import '../../core/widgets/icon_disc.dart';
 import '../../core/widgets/ledger_art.dart';
 import '../../core/widgets/mistara.dart';
 import '../../core/widgets/toast.dart';
@@ -91,20 +92,8 @@ class InviteMembersScreen extends ConsumerWidget {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Center(
-                child: Container(
-                  width: 56,
-                  height: 56,
-                  decoration: BoxDecoration(
-                    color: scheme.primaryContainer,
-                    shape: BoxShape.circle,
-                  ),
-                  child: Icon(
-                    Icons.qr_code_2,
-                    size: 28,
-                    color: scheme.onPrimaryContainer,
-                  ),
-                ),
+              const Center(
+                child: IconDisc(Icons.qr_code_2, size: 56),
               ),
               const SizedBox(height: AppTheme.gutterLg),
               Text(
