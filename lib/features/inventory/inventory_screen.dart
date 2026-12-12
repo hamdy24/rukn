@@ -16,6 +16,9 @@ import '../spaces/spaces_providers.dart';
 import 'inventory_item.dart';
 import 'inventory_providers.dart';
 
+/// Dismissal flag for the status toggle hint, persisted in prefs.
+const _kHintToggleFlag = 'hint_inv_toggle';
+
 /// Inventory list for the active space (FR-INV-01…03) — ruled ledger rows
 /// with status stamps, one hint at the point of use, illustrated empties.
 class InventoryScreen extends ConsumerWidget {
@@ -148,7 +151,7 @@ class _ItemList extends ConsumerWidget {
         return Column(
           children: [
             DismissibleHint(
-              flagKey: 'hint_inv_toggle',
+              flagKey: _kHintToggleFlag,
               message: 'Tap a row to flip its status (IN \u2194 LOW \u2194 '
                   'OUT). Anything not IN lands on Shopping automatically.',
             ),

@@ -209,7 +209,7 @@ abstract final class AppTheme {
   }
 
   static ThemeData _build(Brightness b, Locale? locale) {
-    final isAr = locale?.languageCode == 'ar';
+    final isAr = locale?.languageCode == kLocaleAr;
     final scheme = _scheme(b);
     // Locale-aware faces: Arabic gets Cairo everywhere except mono (numbers).
     final fDisplay = isAr ? arabic : display;

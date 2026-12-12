@@ -510,7 +510,7 @@ class _HistoryScreenState extends ConsumerState<_HistoryBody> {
         for (final r in filtered)
           _HistoryRow(
             record: r,
-            itemName: itemsById[r.itemId]?.name ?? 'Item',
+            itemName: itemsById[r.itemId]?.name ?? l10n.itemNameFallback,
             categoryLabel: categoryLabel(
               categories,
               itemsById[r.itemId]?.categoryId,

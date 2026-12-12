@@ -28,6 +28,9 @@ import '../spaces/spaces_screen.dart';
 /// Entries of the interim masthead gear popup (until Settings lands).
 enum _MastheadMenu { language, signOut }
 
+/// Dismissal flag for the Home "needed items" hint, persisted in prefs.
+const _kHintHomeNeededFlag = 'hint_home_needed';
+
 /// One-shot count of replay-pending offline writes for the sync pill
 /// (the queue exposes no stream — read when Home mounts, per B1 pill).
 final _queuedOpsProvider = FutureProvider.autoDispose<int>(
@@ -177,7 +180,7 @@ class HomeScreen extends ConsumerWidget {
                   )
           else ...[
             DismissibleHint(
-              flagKey: 'hint_home_needed',
+              flagKey: _kHintHomeNeededFlag,
               message: l10n.hintNeeded,
             ),
             if (itemsSnap.hasError)

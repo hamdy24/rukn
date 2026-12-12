@@ -7,6 +7,11 @@ import '../../core/widgets/toast.dart';
 import '../../l10n/generated/app_localizations.dart';
 import 'auth_providers.dart';
 
+/// Marker inside the raw Supabase auth error text that means the email and
+/// password pair did not match. Kept in one place so the comparison never
+/// spells out the server message inline.
+const _kInvalidLoginCredentialsMarker = 'Invalid login';
+
 /// Email/password sign-in and sign-up (FR-AUTH-01).
 class AuthScreen extends ConsumerStatefulWidget {
   const AuthScreen({super.key});
@@ -60,7 +65,7 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
   /// Maps raw auth errors to copy a person can act on (U5c).
   static String _humanize(Object e) {
     final raw = e.toString();
-    if (raw.contains('Invalid login')) {
+    if (raw.contains(_kInvalidLoginCredentialsMarker)) {
       return 'Email or password is incorrect.';
     }
     return 'Something went wrong — check your connection and try again.';

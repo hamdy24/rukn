@@ -18,6 +18,9 @@ import '../inventory/inventory_providers.dart';
 import '../spaces/spaces_providers.dart';
 import 'shopping_providers.dart';
 
+/// Dismissal flag for the checkout hint, persisted in prefs.
+const _kHintCheckoutFlag = 'hint_shp_checkout';
+
 /// Auto-filtered shopping list + checkout (FR-SHP-01…04).
 class ShoppingScreen extends ConsumerStatefulWidget {
   const ShoppingScreen({super.key});
@@ -123,7 +126,7 @@ class _ShoppingList extends ConsumerWidget {
         return Column(
           children: [
             DismissibleHint(
-              flagKey: 'hint_shp_checkout',
+              flagKey: _kHintCheckoutFlag,
               message: 'Tap an item to record what you paid at the till — '
                   'one tap updates stock and writes it to the ledger.',
             ),
