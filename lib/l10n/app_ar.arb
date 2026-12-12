@@ -218,5 +218,12 @@
   "offlineQueued": "بدون اتصال — ستتم المزامنة عند عودة الاتصال",
   "checkoutInvalidInput": "أدخل سعرًا وكمية صالحين",
   "itemPurchased": "تم شراء {name}",
-  "offlineSavedQueued": "بدون اتصال — تم حفظ {name} وستتم المزامنة عند عودة الاتصال"
+  "offlineSavedQueued": "بدون اتصال — تم حفظ {name} وستتم المزامنة عند عودة الاتصال",
+  "addItemTitle": "إضافة عنصر",
+  "itemNameLabel": "اسم العنصر",
+  "add": "إضافة",
+  "save": "حفظ",
+  "nameLabel": "الاسم",
+  "newCategoryTitle": "فئة جديدة",
+  "renameCategoryTitle": "إعادة تسمية الفئة"
 }

@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/offline/offline_queue.dart';
 import '../../core/routing/app_routes.dart';
 import '../../core/theme/app_theme.dart';
+import '../../core/widgets/app_dialog.dart';
 import '../../core/widgets/ledger_art.dart';
 import '../../core/widgets/mistara.dart';
 import '../../core/widgets/nav_dock.dart';
@@ -79,27 +80,13 @@ Future<void> promptAddItem(
   String spaceId,
 ) async {
   if (spaceId.isEmpty) return;
-  final controller = TextEditingController();
-  final name = await showDialog<String>(
+  final l10n = AppLocalizations.of(context);
+  final name = await AppDialog.prompt(
     context: context,
-    builder: (dialogContext) => AlertDialog(
-      title: const Text('Add item'),
-      content: TextField(
-        controller: controller,
-        autofocus: true,
-        decoration: const InputDecoration(labelText: 'Item name'),
-      ),
-      actions: [
-        TextButton(
-          onPressed: () => Navigator.pop(dialogContext),
-          child: const Text('Cancel'),
-        ),
-        FilledButton(
-          onPressed: () => Navigator.pop(dialogContext, controller.text),
-          child: const Text('Add'),
-        ),
-      ],
-    ),
+    title: l10n.addItemTitle,
+    fieldLabel: l10n.itemNameLabel,
+    confirmLabel: l10n.add,
+    cancelLabel: l10n.cancel,
   );
   if (!context.mounted || name == null || name.trim().isEmpty) return;
   try {

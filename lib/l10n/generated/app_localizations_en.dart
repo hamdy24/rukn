@@ -777,4 +777,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String offlineSavedQueued(String name) {
     return 'Offline — $name saved, will sync when back online';
   }
+
+  @override
+  String get addItemTitle => 'Add item';
+
+  @override
+  String get itemNameLabel => 'Item name';
+
+  @override
+  String get add => 'Add';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get nameLabel => 'Name';
+
+  @override
+  String get newCategoryTitle => 'New category';
+
+  @override
+  String get renameCategoryTitle => 'Rename category';
 }

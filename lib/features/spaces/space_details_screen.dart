@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/routing/app_routes.dart';
 import '../../core/theme/app_theme.dart';
+import '../../core/widgets/app_dialog.dart';
 import '../../core/widgets/badge.dart';
 import '../../core/widgets/button.dart';
 import '../../core/widgets/ledger_art.dart';
@@ -305,61 +306,15 @@ class SpaceDetailsScreen extends ConsumerWidget {
     SpaceMember member,
   ) async {
     final name = member.displayName ?? member.email ?? member.userId;
-    final confirmed = await showDialog<bool>(
+    final confirmed = await AppDialog.confirm(
       context: context,
-      builder: (dialogContext) {
-        final theme = Theme.of(dialogContext);
-        final scheme = theme.colorScheme;
-        return AlertDialog(
-          backgroundColor: scheme.surfaceContainerLowest,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(AppTheme.radiusLg),
-            side: BorderSide(color: scheme.error, width: 1.5),
-          ),
-          title: Text(
-            l10n.removeMemberTitle(name),
-            style: theme.textTheme.titleLarge,
-          ),
-          content: Text(
-            l10n.removeMemberBody,
-            style: theme.textTheme.bodyMedium?.copyWith(
-              color: scheme.onSurfaceVariant,
-            ),
-          ),
-          actionsPadding: const EdgeInsets.fromLTRB(
-            AppTheme.gutterLg,
-            0,
-            AppTheme.gutterLg,
-            AppTheme.gutterLg,
-          ),
-          actions: [
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: AppTheme.gutterSm,
-              children: [
-                SizedBox(
-                  height: 48,
-                  child: PillButton(
-                    l10n.removeMemberAction,
-                    variant: PillButtonVariant.destructive,
-                    onPressed: () => Navigator.pop(dialogContext, true),
-                  ),
-                ),
-                SizedBox(
-                  height: 48,
-                  child: PillButton(
-                    l10n.cancel,
-                    variant: PillButtonVariant.tertiary,
-                    onPressed: () => Navigator.pop(dialogContext, false),
-                  ),
-                ),
-              ],
-            ),
-          ],
-        );
-      },
+      title: l10n.removeMemberTitle(name),
+      body: l10n.removeMemberBody,
+      confirmLabel: l10n.removeMemberAction,
+      cancelLabel: l10n.cancel,
+      tone: ConfirmTone.destructive,
     );
-    if (confirmed != true || !context.mounted) return;
+    if (!confirmed || !context.mounted) return;
     try {
       await ref
           .read(spacesRepositoryProvider)

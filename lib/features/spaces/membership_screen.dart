@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/routing/app_routes.dart';
 import '../../core/theme/app_theme.dart';
+import '../../core/widgets/app_dialog.dart';
 import '../../core/widgets/button.dart';
 import '../../core/widgets/ledger_art.dart';
 import '../../core/widgets/mistara.dart';
@@ -141,15 +142,14 @@ class MembershipScreen extends ConsumerWidget {
     AppLocalizations l10n,
     Space space,
   ) async {
-    final confirmed = await _confirm(
+    final confirmed = await AppDialog.confirm(
       context: context,
-      l10n: l10n,
       title: l10n.leaveConfirmTitle(space.name),
       body: l10n.leaveConfirmBody,
       confirmLabel: l10n.leaveSpaceAction,
-      border: Theme.of(context).colorScheme.outlineVariant,
+      cancelLabel: l10n.cancel,
     );
-    if (confirmed != true || !context.mounted) return;
+    if (!confirmed || !context.mounted) return;
     try {
       await ref.read(spacesRepositoryProvider).leaveSpace(spaceId: space.id);
       ref.invalidate(spacesProvider);
@@ -167,16 +167,15 @@ class MembershipScreen extends ConsumerWidget {
     AppLocalizations l10n,
     Space space,
   ) async {
-    final confirmed = await _confirm(
+    final confirmed = await AppDialog.confirm(
       context: context,
-      l10n: l10n,
       title: l10n.deleteConfirmTitle(space.name),
       body: l10n.deleteConfirmBody,
       confirmLabel: l10n.deleteForever,
-      border: Theme.of(context).colorScheme.error,
-      confirmDestructive: true,
+      cancelLabel: l10n.cancel,
+      tone: ConfirmTone.destructive,
     );
-    if (confirmed != true || !context.mounted) return;
+    if (!confirmed || !context.mounted) return;
     try {
       await ref.read(spacesRepositoryProvider).deleteSpace(space.id);
       ref.invalidate(spacesProvider);
@@ -186,72 +185,6 @@ class MembershipScreen extends ConsumerWidget {
       if (!context.mounted) return;
       AppToast.show(context, '$e', tone: ToastTone.error);
     }
-  }
-
-  /// Styled confirmation dialog (B3: secondary-bordered Leave / error-
-  /// bordered Delete, Cancel + a primary PillButton action).
-  Future<bool?> _confirm({
-    required BuildContext context,
-    required AppLocalizations l10n,
-    required String title,
-    required String body,
-    required String confirmLabel,
-    required Color border,
-    bool confirmDestructive = false,
-  }) {
-    return showDialog<bool>(
-      context: context,
-      builder: (dialogContext) {
-        final theme = Theme.of(dialogContext);
-        final scheme = theme.colorScheme;
-        return AlertDialog(
-          backgroundColor: scheme.surfaceContainerLowest,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(AppTheme.radiusLg),
-            side: BorderSide(color: border, width: 1.5),
-          ),
-          title: Text(title, style: theme.textTheme.titleLarge),
-          content: Text(
-            body,
-            style: theme.textTheme.bodyMedium?.copyWith(
-              color: scheme.onSurfaceVariant,
-            ),
-          ),
-          actionsPadding: const EdgeInsets.fromLTRB(
-            AppTheme.gutterLg,
-            0,
-            AppTheme.gutterLg,
-            AppTheme.gutterLg,
-          ),
-          actions: [
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: AppTheme.gutterSm,
-              children: [
-                SizedBox(
-                  height: 48,
-                  child: PillButton(
-                    confirmLabel,
-                    variant: confirmDestructive
-                        ? PillButtonVariant.destructive
-                        : PillButtonVariant.primary,
-                    onPressed: () => Navigator.pop(dialogContext, true),
-                  ),
-                ),
-                SizedBox(
-                  height: 48,
-                  child: PillButton(
-                    l10n.cancel,
-                    variant: PillButtonVariant.tertiary,
-                    onPressed: () => Navigator.pop(dialogContext, false),
-                  ),
-                ),
-              ],
-            ),
-          ],
-        );
-      },
-    );
   }
 }
 

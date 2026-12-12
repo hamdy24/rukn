@@ -421,5 +421,12 @@
     "placeholders": {
       "name": { "type": "String" }
     }
-  }
+  },
+  "addItemTitle": "Add item",
+  "itemNameLabel": "Item name",
+  "add": "Add",
+  "save": "Save",
+  "nameLabel": "Name",
+  "newCategoryTitle": "New category",
+  "renameCategoryTitle": "Rename category"
 }

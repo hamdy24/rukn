@@ -801,4 +801,25 @@ class AppLocalizationsAr extends AppLocalizations {
   String offlineSavedQueued(String name) {
     return 'بدون اتصال — تم حفظ $name وستتم المزامنة عند عودة الاتصال';
   }
+
+  @override
+  String get addItemTitle => 'إضافة عنصر';
+
+  @override
+  String get itemNameLabel => 'اسم العنصر';
+
+  @override
+  String get add => 'إضافة';
+
+  @override
+  String get save => 'حفظ';
+
+  @override
+  String get nameLabel => 'الاسم';
+
+  @override
+  String get newCategoryTitle => 'فئة جديدة';
+
+  @override
+  String get renameCategoryTitle => 'إعادة تسمية الفئة';
 }
