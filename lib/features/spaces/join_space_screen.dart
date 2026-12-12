@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/offline/offline_queue.dart';
 import '../../core/routing/app_routes.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/button.dart';
@@ -10,6 +11,10 @@ import '../../l10n/generated/app_localizations.dart';
 import 'space_model.dart';
 import 'spaces_providers.dart';
 import 'spaces_screen.dart';
+
+/// The invite RPC's business error (server contract — the backend raises
+/// it verbatim, the join catch below matches on it).
+const _kInvalidInviteCodeMessage = 'Invalid invite code';
 
 /// B3 "Join Space" (FR-SPC-03): hero + 6-character mono code field with
 /// the design's invalid-code field error and offline banner, then the
@@ -38,15 +43,6 @@ class _JoinSpaceScreenState extends ConsumerState<JoinSpaceScreen> {
     _codeController.dispose();
     super.dispose();
   }
-
-  bool _looksOffline(String message) =>
-      message.contains('SocketException') ||
-      message.contains('ClientException') ||
-      message.contains('TimeoutException') ||
-      message.contains('Failed host lookup') ||
-      message.contains('Connection closed') ||
-      message.contains('Network is unreachable') ||
-      message.contains('No address associated');
 
   Future<void> _submit() async {
     final l10n = AppLocalizations.of(context);
@@ -82,12 +78,12 @@ class _JoinSpaceScreenState extends ConsumerState<JoinSpaceScreen> {
     } catch (e) {
       if (!mounted) return;
       final message = '$e';
-      if (message.contains('Invalid invite code')) {
+      if (message.contains(_kInvalidInviteCodeMessage)) {
         setState(() {
           _joining = false;
           _fieldError = l10n.joinInvalid;
         });
-      } else if (_looksOffline(message)) {
+      } else if (isNetworkError(e)) {
         setState(() {
           _joining = false;
           _offlineBanner = true;
