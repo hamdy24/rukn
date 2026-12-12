@@ -115,7 +115,7 @@ class _CreateSpaceScreenState extends ConsumerState<CreateSpaceScreen> {
               children: [
                 InputField(
                   label: l10n.spaceNameLabel,
-                  hint: 'Maadi Apartment',
+                  hint: l10n.spaceNameHint,
                   controller: _nameController,
                   autofocus: true,
                   errorText: _nameError,

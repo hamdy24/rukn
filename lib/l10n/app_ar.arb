@@ -225,5 +225,10 @@
   "save": "حفظ",
   "nameLabel": "الاسم",
   "newCategoryTitle": "فئة جديدة",
-  "renameCategoryTitle": "إعادة تسمية الفئة"
+  "renameCategoryTitle": "إعادة تسمية الفئة",
+  "loadFailed": "تعذّر التحميل: {error}",
+  "loadFailedHistory": "تعذّر تحميل سجل المشتريات: {error}",
+  "loadFailedPriceHistory": "تعذّر تحميل تاريخ الأسعار: {error}",
+  "itemNameFallback": "العنصر",
+  "spaceNameHint": "شقة المعادي"
 }

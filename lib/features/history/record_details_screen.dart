@@ -57,10 +57,11 @@ class RecordDetailsScreen extends ConsumerWidget {
       body: SafeArea(
         child: spacesAsync.when(
           loading: () => const Center(child: CircularProgressIndicator()),
-          error: (e, _) => Center(child: Text('Could not load: $e')),
+          error: (e, _) => Center(child: Text(l10n.loadFailed('$e'))),
           data: (_) => historyAsync.when(
             loading: () => const Center(child: CircularProgressIndicator()),
-            error: (e, _) => Center(child: Text('Could not load history: $e')),
+            error: (e, _) =>
+                Center(child: Text(l10n.loadFailedHistory('$e'))),
             data: (records) {
               PurchaseRecord? record;
               for (final r in records) {
@@ -136,7 +137,7 @@ class _RecordBody extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final locale = Localizations.localeOf(context);
 
-    final itemName = item?.name ?? 'Item';
+    final itemName = item?.name ?? l10n.itemNameFallback;
     final qtyText =
         '${formatQuantity(record.quantity)}${record.unit != null ? ' ${record.unit}' : ''}';
     final qty = record.quantity;

@@ -798,4 +798,25 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get renameCategoryTitle => 'Rename category';
+
+  @override
+  String loadFailed(String error) {
+    return 'Could not load: $error';
+  }
+
+  @override
+  String loadFailedHistory(String error) {
+    return 'Could not load history: $error';
+  }
+
+  @override
+  String loadFailedPriceHistory(String error) {
+    return 'Could not load price history: $error';
+  }
+
+  @override
+  String get itemNameFallback => 'Item';
+
+  @override
+  String get spaceNameHint => 'Maadi Apartment';
 }

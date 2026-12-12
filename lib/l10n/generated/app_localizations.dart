@@ -1399,6 +1399,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Rename category'**
   String get renameCategoryTitle;
+
+  /// Generic load failure with the technical error appended
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load: {error}'**
+  String loadFailed(String error);
+
+  /// Purchase history load failure
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load history: {error}'**
+  String loadFailedHistory(String error);
+
+  /// Price history load failure
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load price history: {error}'**
+  String loadFailedPriceHistory(String error);
+
+  /// No description provided for @itemNameFallback.
+  ///
+  /// In en, this message translates to:
+  /// **'Item'**
+  String get itemNameFallback;
+
+  /// No description provided for @spaceNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Maadi Apartment'**
+  String get spaceNameHint;
 }
 
 class _AppLocalizationsDelegate

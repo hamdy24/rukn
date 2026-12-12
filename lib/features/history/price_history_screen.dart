@@ -131,7 +131,7 @@ class PriceHistoryScreen extends ConsumerWidget {
               child: historyAsync.when(
                 loading: () => _skeleton(context),
                 error: (e, _) =>
-                    Center(child: Text('Could not load price history: $e')),
+                    Center(child: Text(l10n.loadFailedPriceHistory('$e'))),
                 data: (records) {
                   if (records.isEmpty) {
                     return EmptyLedger(

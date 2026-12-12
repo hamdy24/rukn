@@ -822,4 +822,25 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get renameCategoryTitle => 'إعادة تسمية الفئة';
+
+  @override
+  String loadFailed(String error) {
+    return 'تعذّر التحميل: $error';
+  }
+
+  @override
+  String loadFailedHistory(String error) {
+    return 'تعذّر تحميل سجل المشتريات: $error';
+  }
+
+  @override
+  String loadFailedPriceHistory(String error) {
+    return 'تعذّر تحميل تاريخ الأسعار: $error';
+  }
+
+  @override
+  String get itemNameFallback => 'العنصر';
+
+  @override
+  String get spaceNameHint => 'شقة المعادي';
 }

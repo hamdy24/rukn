@@ -428,5 +428,28 @@
   "save": "Save",
   "nameLabel": "Name",
   "newCategoryTitle": "New category",
-  "renameCategoryTitle": "Rename category"
+  "renameCategoryTitle": "Rename category",
+  "loadFailed": "Could not load: {error}",
+  "@loadFailed": {
+    "description": "Generic load failure with the technical error appended",
+    "placeholders": {
+      "error": { "type": "String" }
+    }
+  },
+  "loadFailedHistory": "Could not load history: {error}",
+  "@loadFailedHistory": {
+    "description": "Purchase history load failure",
+    "placeholders": {
+      "error": { "type": "String" }
+    }
+  },
+  "loadFailedPriceHistory": "Could not load price history: {error}",
+  "@loadFailedPriceHistory": {
+    "description": "Price history load failure",
+    "placeholders": {
+      "error": { "type": "String" }
+    }
+  },
+  "itemNameFallback": "Item",
+  "spaceNameHint": "Maadi Apartment"
 }
