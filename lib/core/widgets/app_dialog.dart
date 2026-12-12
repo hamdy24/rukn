@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../theme/app_theme.dart';
 import 'button.dart';
+import 'input_field.dart';
 
 /// Emphasis of a confirmation dialog: picks the confirm pill variant and
 /// the dialog's border color in one move.
@@ -174,11 +175,11 @@ class _PromptDialogState extends State<_PromptDialog> {
         borderRadius: BorderRadius.circular(AppTheme.radiusLg),
       ),
       title: Text(widget.title, style: theme.textTheme.titleLarge),
-      content: TextField(
+      content: InputField(
+        label: widget.fieldLabel,
         controller: _controller,
         autofocus: true,
         onSubmitted: (_) => _submit(),
-        decoration: InputDecoration(labelText: widget.fieldLabel),
       ),
       actionsPadding: const EdgeInsets.fromLTRB(
         AppTheme.gutterLg,

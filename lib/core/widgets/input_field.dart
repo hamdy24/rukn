@@ -9,8 +9,8 @@ import '../theme/app_theme.dart';
 /// comes from the theme).
 ///
 /// [mono] switches the entered text to the `mono-md` role (money/numeric
-/// fields per the sticker). Validation is explicit via [errorText]; Form /
-/// validator wiring is decided at Stage 3 call-site migration.
+/// fields per the sticker). Errors come from [errorText] when the call
+/// site owns them, or from a [validator] run by the surrounding Form.
 class InputField extends StatelessWidget {
   const InputField({
     super.key,
@@ -24,6 +24,9 @@ class InputField extends StatelessWidget {
     this.textInputAction,
     this.obscureText = false,
     this.onChanged,
+    this.onSubmitted,
+    this.validator,
+    this.autofillHints,
     this.enabled = true,
     this.readOnly = false,
     this.autofocus = false,
@@ -51,6 +54,17 @@ class InputField extends StatelessWidget {
   final TextInputAction? textInputAction;
   final bool obscureText;
   final ValueChanged<String>? onChanged;
+
+  /// Fires when the keyboard action completes (done / submit).
+  final ValueChanged<String>? onSubmitted;
+
+  /// Form wiring: runs with the surrounding [Form]'s validate pass, the
+  /// message lands in the field's error state.
+  final FormFieldValidator<String>? validator;
+
+  /// Autofill category hints (email / password / one time code).
+  final Iterable<String>? autofillHints;
+
   final bool enabled;
   final bool readOnly;
   final bool autofocus;
@@ -90,6 +104,9 @@ class InputField extends StatelessWidget {
           keyboardType: keyboardType,
           textInputAction: textInputAction,
           onChanged: onChanged,
+          onFieldSubmitted: onSubmitted,
+          validator: validator,
+          autofillHints: autofillHints,
           maxLines: maxLines,
           textAlign: textAlign,
           textCapitalization: textCapitalization,

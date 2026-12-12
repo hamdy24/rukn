@@ -184,6 +184,9 @@ class _JoinSpaceScreenState extends ConsumerState<JoinSpaceScreen> {
                             : scheme.error,
                       ),
                     ),
+                    // Bespoke by design: the 6-character code is centered
+                    // mono at 18/4 with a hidden counter, so the field keeps
+                    // its own decoration instead of stretching InputField.
                     TextFormField(
                       controller: _codeController,
                       autofocus: true,

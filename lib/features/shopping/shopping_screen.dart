@@ -6,6 +6,7 @@ import '../../core/offline/offline_queue.dart';
 import '../../core/routing/app_routes.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/utils/formatter.dart';
+import '../../core/widgets/input_field.dart';
 import '../../core/widgets/ledger_art.dart';
 import '../../core/widgets/mistara.dart';
 import '../../core/widgets/nav_dock.dart';
@@ -253,18 +254,20 @@ class _ShoppingTile extends ConsumerWidget {
           children: [
             Text(item.name, style: Theme.of(sheetContext).textTheme.titleLarge),
             const SizedBox(height: 16),
-            TextField(
+            InputField(
+              label: 'Price paid',
               controller: priceController,
               keyboardType:
                   const TextInputType.numberWithOptions(decimal: true),
-              decoration: const InputDecoration(labelText: 'Price paid'),
+              mono: true,
             ),
             const SizedBox(height: 12),
-            TextField(
+            InputField(
+              label: 'Quantity bought',
               controller: qtyController,
               keyboardType:
                   const TextInputType.numberWithOptions(decimal: true),
-              decoration: const InputDecoration(labelText: 'Quantity bought'),
+              mono: true,
             ),
             const SizedBox(height: 16),
             FilledButton(

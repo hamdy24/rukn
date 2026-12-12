@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/widgets/input_field.dart';
 import '../../core/widgets/ledger_art.dart';
 import '../../core/widgets/toast.dart';
 import '../../l10n/generated/app_localizations.dart';
@@ -125,20 +126,20 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
                     color: Theme.of(context).colorScheme.outline,
                   ),
                   const SizedBox(height: 28),
-                  TextFormField(
+                  InputField(
+                    label: 'Email',
                     controller: _emailController,
                     keyboardType: TextInputType.emailAddress,
                     autofillHints: const [AutofillHints.email],
-                    decoration: const InputDecoration(labelText: 'Email'),
                     validator: (v) =>
                         v != null && v.contains('@') ? null : 'Enter a valid email',
                   ),
                   const SizedBox(height: 16),
-                  TextFormField(
+                  InputField(
+                    label: 'Password',
                     controller: _passwordController,
                     obscureText: true,
                     autofillHints: const [AutofillHints.password],
-                    decoration: const InputDecoration(labelText: 'Password'),
                     validator: (v) => v != null && v.length >= 6
                         ? null
                         : 'At least 6 characters',
