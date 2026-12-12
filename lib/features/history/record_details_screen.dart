@@ -4,7 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/routing/app_routes.dart';
 import '../../core/theme/app_theme.dart';
-import '../../core/utils/currency.dart';
+import '../../core/utils/formatter.dart';
 import '../../core/widgets/badge.dart';
 import '../../core/widgets/button.dart';
 import '../../core/widgets/card.dart';
@@ -17,7 +17,6 @@ import '../inventory/inventory_item.dart';
 import '../inventory/inventory_providers.dart';
 import '../spaces/space_model.dart';
 import '../spaces/spaces_providers.dart';
-import 'history_format.dart';
 import 'history_providers.dart';
 import 'history_repository.dart';
 
@@ -139,12 +138,12 @@ class _RecordBody extends StatelessWidget {
 
     final itemName = item?.name ?? 'Item';
     final qtyText =
-        '${historyQty(record.quantity)}${record.unit != null ? ' ${record.unit}' : ''}';
+        '${formatQuantity(record.quantity)}${record.unit != null ? ' ${record.unit}' : ''}';
     final qty = record.quantity;
     final unitPrice = qty > 0 ? record.price / qty : record.price;
     final unitPriceText = record.unit == null
-        ? moneyDigits(unitPrice)
-        : '${moneyDigits(unitPrice)} / ${record.unit}';
+        ? formatMoneyDigits(unitPrice)
+        : '${formatMoneyDigits(unitPrice)} / ${record.unit}';
 
     return Column(
       children: [
@@ -286,7 +285,7 @@ class _RecordBody extends StatelessWidget {
                             _Attribute(
                               width: cellW,
                               label: l10n.purchaseDate,
-                              value: historyDate(record.purchasedAt, locale),
+                              value: formatDate(record.purchasedAt, locale),
                               mono: true,
                             ),
                             _Attribute(

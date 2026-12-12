@@ -4,7 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/routing/app_routes.dart';
 import '../../core/theme/app_theme.dart';
-import '../../core/utils/currency.dart';
+import '../../core/utils/formatter.dart';
 import '../../core/widgets/badge.dart';
 import '../../core/widgets/button.dart';
 import '../../core/widgets/card.dart';
@@ -15,7 +15,6 @@ import '../inventory/inventory_item.dart';
 import '../inventory/inventory_providers.dart';
 import '../spaces/space_model.dart';
 import '../spaces/spaces_providers.dart';
-import 'history_format.dart';
 import 'history_providers.dart';
 import 'history_repository.dart';
 
@@ -252,7 +251,7 @@ class PriceHistoryScreen extends ConsumerWidget {
     final delta = prevUnit == null ? null : newestUnit - prevUnit;
     final deltaText = delta == null
         ? null
-        : '${delta >= 0 ? '+' : '−'}${moneyDigits(delta.abs())} $currency';
+        : '${delta >= 0 ? '+' : '−'}${formatMoneyDigits(delta.abs())} $currency';
 
     return LedgerCard(
       variant: LedgerCardVariant.action,
@@ -268,7 +267,7 @@ class PriceHistoryScreen extends ConsumerWidget {
                 children: [
                   Text(
                     l10n.latestUnitPrice(
-                      historyDate(newest.purchasedAt, locale),
+                      formatDate(newest.purchasedAt, locale),
                     ),
                     style: theme.textTheme.bodySmall?.copyWith(
                       color: scheme.primaryContainer,
@@ -277,7 +276,7 @@ class PriceHistoryScreen extends ConsumerWidget {
                   Directionality(
                     textDirection: TextDirection.ltr,
                     child: Text(
-                      '${moneyDigits(newestUnit)} $currency',
+                      '${formatMoneyDigits(newestUnit)} $currency',
                       style: AppTheme.tabular(
                         theme.textTheme.displayMedium,
                       ).copyWith(color: scheme.onPrimary),
@@ -299,8 +298,8 @@ class PriceHistoryScreen extends ConsumerWidget {
         Container(height: 1, color: scheme.primaryContainer),
         Row(
           children: [
-            _stripCell(context, l10n.lowest, moneyDigits(low), scheme),
-            _stripCell(context, l10n.highest, moneyDigits(high), scheme),
+            _stripCell(context, l10n.lowest, formatMoneyDigits(low), scheme),
+            _stripCell(context, l10n.highest, formatMoneyDigits(high), scheme),
             _stripCell(context, l10n.recordsLabel, '$count', scheme),
           ],
         ),
@@ -372,7 +371,7 @@ class PriceHistoryScreen extends ConsumerWidget {
             ),
             const SizedBox(width: AppTheme.gutterSm),
             Text(
-              historyMonthRange(
+              formatMonthRange(
                 sorted.first.purchasedAt,
                 sorted.last.purchasedAt,
                 locale,
@@ -385,8 +384,8 @@ class PriceHistoryScreen extends ConsumerWidget {
         ),
         TrendChart(
           values: unitPrices,
-          labels: [for (final r in sorted) historyChartDate(r.purchasedAt)],
-          semanticLabel: '$currency ${moneyDigits(low)} – ${moneyDigits(high)}',
+          labels: [for (final r in sorted) formatMonthDay(r.purchasedAt)],
+          semanticLabel: '$currency ${formatMoneyDigits(low)} – ${formatMoneyDigits(high)}',
         ),
         Text(
           l10n.chartCurrencyNote(currency),
@@ -412,8 +411,8 @@ class PriceHistoryScreen extends ConsumerWidget {
     final scheme = theme.colorScheme;
     final unitPrice = _unitPrice(record);
     final qty = record.unit == null
-        ? historyQty(record.quantity)
-        : '${historyQty(record.quantity)} ${record.unit}';
+        ? formatQuantity(record.quantity)
+        : '${formatQuantity(record.quantity)} ${record.unit}';
     return LedgerCard(
       padding: const EdgeInsets.all(AppTheme.gutterLg),
       spacing: AppTheme.gutterSm,
@@ -428,8 +427,8 @@ class PriceHistoryScreen extends ConsumerWidget {
           textDirection: TextDirection.ltr,
           child: Text(
             record.unit == null
-                ? '${moneyDigits(unitPrice)} $currency'
-                : '${moneyDigits(unitPrice)} $currency / ${record.unit}',
+                ? '${formatMoneyDigits(unitPrice)} $currency'
+                : '${formatMoneyDigits(unitPrice)} $currency / ${record.unit}',
             style: AppTheme.tabular(
               theme.textTheme.displayMedium,
             ).copyWith(color: scheme.primary),
@@ -437,7 +436,7 @@ class PriceHistoryScreen extends ConsumerWidget {
         ),
         Text(
           l10n.recordedOn(
-            historyDate(record.purchasedAt, locale),
+            formatDate(record.purchasedAt, locale),
             qty,
             formatMoney(record.price, currency, locale),
           ),
@@ -514,8 +513,8 @@ class PriceHistoryScreen extends ConsumerWidget {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final qty = record.unit == null
-        ? historyQty(record.quantity)
-        : '${historyQty(record.quantity)} ${record.unit}';
+        ? formatQuantity(record.quantity)
+        : '${formatQuantity(record.quantity)} ${record.unit}';
     final unitPrice = _unitPrice(record);
     return Container(
       padding: const EdgeInsets.all(AppTheme.gutterMd),
@@ -531,7 +530,7 @@ class PriceHistoryScreen extends ConsumerWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  historyDate(record.purchasedAt, locale),
+                  formatDate(record.purchasedAt, locale),
                   style: theme.textTheme.titleLarge,
                 ),
                 Text(
@@ -551,8 +550,8 @@ class PriceHistoryScreen extends ConsumerWidget {
             textDirection: TextDirection.ltr,
             child: Text(
               record.unit == null
-                  ? '${moneyDigits(unitPrice)} $currency'
-                  : '${moneyDigits(unitPrice)} $currency / ${record.unit}',
+                  ? '${formatMoneyDigits(unitPrice)} $currency'
+                  : '${formatMoneyDigits(unitPrice)} $currency / ${record.unit}',
               style: AppTheme.tabular(
                 AppTheme.monoMdOf(context)?.copyWith(
                   fontWeight: FontWeight.w600,

@@ -6,7 +6,7 @@ import '../../core/l10n/locale_provider.dart';
 import '../../core/offline/offline_queue.dart';
 import '../../core/routing/app_routes.dart';
 import '../../core/theme/app_theme.dart';
-import '../../core/utils/currency.dart';
+import '../../core/utils/formatter.dart';
 import '../../core/widgets/badge.dart';
 import '../../core/widgets/button.dart';
 import '../../core/widgets/card.dart';

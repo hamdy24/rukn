@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rukn/core/utils/currency.dart';
+import 'package:rukn/core/utils/formatter.dart';
 import 'package:rukn/features/spaces/space_model.dart';
 
 void main() {

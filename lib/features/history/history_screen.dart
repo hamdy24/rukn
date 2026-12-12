@@ -4,7 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/routing/app_routes.dart';
 import '../../core/theme/app_theme.dart';
-import '../../core/utils/currency.dart';
+import '../../core/utils/formatter.dart';
 import '../../core/widgets/badge.dart';
 import '../../core/widgets/button.dart';
 import '../../core/widgets/card.dart';
@@ -18,7 +18,6 @@ import '../categories/category.dart';
 import '../inventory/inventory_item.dart';
 import '../inventory/inventory_providers.dart';
 import '../spaces/spaces_providers.dart';
-import 'history_format.dart';
 import 'history_providers.dart';
 import 'history_repository.dart';
 
@@ -310,8 +309,8 @@ class _HistoryScreenState extends ConsumerState<_HistoryBody> {
         _DateFilter.lastMonth => l10n.periodLastMonth,
         _DateFilter.custom =>
           (_customFrom != null && _customTo != null)
-              ? '${historyDate(_customFrom!, locale)} – '
-                    '${historyDate(_customTo!, locale)}'
+              ? '${formatDate(_customFrom!, locale)} – '
+                    '${formatDate(_customTo!, locale)}'
               : l10n.filterCustom,
       };
 
@@ -740,8 +739,8 @@ class _HistoryRow extends StatelessWidget {
     final scheme = theme.colorScheme;
     final radius = BorderRadius.circular(AppTheme.radiusMd);
     final qty = record.unit == null
-        ? l10n.qtyBare(historyQty(record.quantity))
-        : l10n.qtyUnit(historyQty(record.quantity), record.unit!);
+        ? l10n.qtyBare(formatQuantity(record.quantity))
+        : l10n.qtyUnit(formatQuantity(record.quantity), record.unit!);
 
     return DecoratedBox(
       decoration: BoxDecoration(
@@ -793,7 +792,7 @@ class _HistoryRow extends StatelessWidget {
                             ),
                           ),
                           Text(
-                            '${historyDate(record.purchasedAt, locale)} · $qty',
+                            '${formatDate(record.purchasedAt, locale)} · $qty',
                             style: AppTheme.tabular(
                               theme.textTheme.bodySmall,
                             ).copyWith(color: scheme.onSurfaceVariant),
@@ -966,7 +965,7 @@ class _DateField extends StatelessWidget {
               borderRadius: BorderRadius.circular(AppTheme.radiusSm),
             ),
             child: Text(
-              value == null ? '—' : historyDate(value!, locale),
+              value == null ? '—' : formatDate(value!, locale),
               style: theme.textTheme.bodySmall?.copyWith(
                 color: scheme.onSurface,
               ),
