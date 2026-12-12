@@ -69,6 +69,13 @@ class PillButton extends StatelessWidget {
       ),
     };
 
+    // D-012 responsive rule: labels ellipsize instead of overflowing when a
+    // PillButton gets a narrow slot (e.g. half a row at 320px widths).
+    final Widget labelWidget = Text(
+      label,
+      maxLines: 1,
+      overflow: TextOverflow.ellipsis,
+    );
     final Widget child = busy
         ? Row(
             mainAxisSize: MainAxisSize.min,
@@ -83,18 +90,18 @@ class PillButton extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: 6), // gap-1.5
-              Text(label),
+              Flexible(child: labelWidget),
             ],
           )
         : icon == null
-        ? Text(label)
+        ? labelWidget
         : Row(
             mainAxisSize: MainAxisSize.min,
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Icon(icon, size: 18),
               const SizedBox(width: 6), // gap-1.5
-              Text(label),
+              Flexible(child: labelWidget),
             ],
           );
 

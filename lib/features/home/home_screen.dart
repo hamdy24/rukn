@@ -136,7 +136,8 @@ class HomeScreen extends ConsumerWidget {
                     : '${l10n.membersCount(members.length)} · '
                           '${activeSpace.currency}',
                 queued: queued,
-                onSwitchSpace: () => showSpaceSwitchSheet(context),
+                onSwitchSpace: () =>
+                    showSpaceSwitchSheet(context, withNavDoc: false),
                 onActivity: () => context.push(AppRoutes.activity),
                 onSettings: () => context.push(AppRoutes.settings),
               ),

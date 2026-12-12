@@ -142,13 +142,35 @@ void main() {
 
     expect(find.text('Switch Space'), findsOneWidget);
     expect(find.text('Tap a household to make it active'), findsOneWidget);
-    // The sheet keeps the 4-item dock reachable (B3 design) — one dock in
-    // the sheet + the home branch's shell dock still mounted behind it.
-    expect(find.byType(NavDock), findsNWidgets(2));
+    // Home already shows the shell dock behind the scrim, so the sheet's
+    // own dock is hidden from the masthead entry (hamdy's fix for the
+    // double-dock). Activity (pushed off-shell) still passes the default
+    // and shows the sheet dock.
+    expect(find.byType(NavDock), findsOneWidget);
 
     await tester.tap(find.text('Manage all'));
     await tester.pumpAndSettle();
     expect(find.text('Settings · Shared households'), findsOneWidget);
+  });
+
+  testWidgets('quick-switch sheet: 320px width holds Create/Join labels', (
+    tester,
+  ) async {
+    // D-012: at 320px each action button gets ~138px, "Join with Code"
+    // with icon + padding overflowed the row before PillButton learned to
+    // ellipsize its label (hamdy's reported pixel overflow).
+    tester.view.physicalSize = const Size(320, 640);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
+
+    await pumpApp(tester, const [ownerSpace]);
+    await tester.tap(find.text('Al-Mansour'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+
+    expect(find.text('Join with Code'), findsOneWidget);
+    expect(find.text('Create Space'), findsOneWidget);
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('create: hero, name field, currency grid, submit', (

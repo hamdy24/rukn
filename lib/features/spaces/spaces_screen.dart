@@ -610,19 +610,25 @@ class _SpacesEmptyCard extends StatelessWidget {
 Future<void> showSpaceSwitchSheet(
   BuildContext context, {
   int currentIndex = 0,
+  bool withNavDoc = true,
 }) {
   return showModalBottomSheet<void>(
     context: context,
     isScrollControlled: true,
     backgroundColor: Colors.transparent,
-    builder: (_) => _QuickSwitchSheet(currentIndex: currentIndex),
+    builder: (_) =>
+        _QuickSwitchSheet(currentIndex: currentIndex, withNavDoc: withNavDoc),
   );
 }
 
 class _QuickSwitchSheet extends ConsumerWidget {
-  const _QuickSwitchSheet({required this.currentIndex});
+  const _QuickSwitchSheet({
+    required this.currentIndex,
+    required this.withNavDoc,
+  });
 
   final int currentIndex;
+  final bool withNavDoc;
 
   static const _dockPaths = [
     AppRoutes.home,
@@ -859,16 +865,20 @@ class _QuickSwitchSheet extends ConsumerWidget {
                   ),
                 ],
               ),
-              const SizedBox(height: AppTheme.gutterXs),
-              // 4-item dock preserved inside the sheet.
-              NavDock(
-                items: NavDock.ledgerItems(l10n),
-                selectedIndex: currentIndex,
-                onSelected: (index) {
-                  Navigator.pop(context);
-                  router.go(_dockPaths[index.clamp(0, _dockPaths.length - 1)]);
-                },
-              ),
+              if (withNavDoc) ...[
+                const SizedBox(height: AppTheme.gutterXs),
+                // 4-item dock preserved inside the sheet.
+                NavDock(
+                  items: NavDock.ledgerItems(l10n),
+                  selectedIndex: currentIndex,
+                  onSelected: (index) {
+                    Navigator.pop(context);
+                    router.go(
+                      _dockPaths[index.clamp(0, _dockPaths.length - 1)],
+                    );
+                  },
+                ),
+              ],
             ],
           ),
         ),
