@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../l10n/locale_codes.dart';
+
 /// Rukn visual world — the **Rukn Official Design System** (Stitch, D-010).
 ///
 /// Identity: warm oat-milk surfaces (`#FCF9F3`) over an emerald-pine primary
@@ -48,7 +50,7 @@ abstract final class AppTheme {
 
   /// Display/headline face for [context]'s locale (Cairo for Arabic).
   static String displayOf(BuildContext context) =>
-      Localizations.localeOf(context).languageCode == 'ar' ? arabic : display;
+      Localizations.localeOf(context).languageCode == kLocaleAr ? arabic : display;
 
   /// The `mono-md` type role (Material has no mono slot; titleSmall matches).
   static TextStyle? monoMdOf(BuildContext context) =>

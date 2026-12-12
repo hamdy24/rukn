@@ -2,10 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../core/routing/app_routes.dart';
-
 import '../../core/l10n/locale_provider.dart';
 import '../../core/offline/offline_queue.dart';
+import '../../core/routing/app_routes.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/utils/currency.dart';
 import '../../core/widgets/badge.dart';
@@ -25,6 +24,9 @@ import '../shopping/shopping_providers.dart';
 import '../spaces/space_model.dart';
 import '../spaces/spaces_providers.dart';
 import '../spaces/spaces_screen.dart';
+
+/// Entries of the interim masthead gear popup (until Settings lands).
+enum _MastheadMenu { language, signOut }
 
 /// One-shot count of replay-pending offline writes for the sync pill
 /// (the queue exposes no stream — read when Home mounts, per B1 pill).
@@ -513,17 +515,23 @@ class _Masthead extends StatelessWidget {
         const SizedBox(width: AppTheme.gutterXs),
         // Interim: the gear carries the language/sign-out menu until the
         // Settings screen lands (Stage 7 "home header cleanup").
-        PopupMenuButton<String>(
+        PopupMenuButton<_MastheadMenu>(
           onSelected: (value) {
-            if (value == 'language') {
+            if (value == _MastheadMenu.language) {
               onLanguage();
             } else {
               onSignOut();
             }
           },
           itemBuilder: (_) => [
-            PopupMenuItem(value: 'language', child: Text(l10n.languageToggle)),
-            PopupMenuItem(value: 'signout', child: Text(l10n.signOut)),
+            PopupMenuItem(
+              value: _MastheadMenu.language,
+              child: Text(l10n.languageToggle),
+            ),
+            PopupMenuItem(
+              value: _MastheadMenu.signOut,
+              child: Text(l10n.signOut),
+            ),
           ],
           child: Tooltip(
             message: l10n.moreOptions,

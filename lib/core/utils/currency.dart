@@ -1,15 +1,21 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
-/// Currencies allowed per Space (FRD NFR: EGP / SAR / USD).
-const List<String> kSpaceCurrencies = ['EGP', 'SAR', 'USD'];
+/// Currency codes allowed per Space (FRD NFR: EGP / SAR / USD) — the one
+/// place the codes are spelled, every comparison reads these.
+const kCurrencyEgp = 'EGP';
+const kCurrencySar = 'SAR';
+const kCurrencyUsd = 'USD';
+
+/// Allowed Space currencies in picker order.
+const List<String> kSpaceCurrencies = [kCurrencyEgp, kCurrencySar, kCurrencyUsd];
 
 /// Display symbol for a currency code (currency-picker legend only —
 /// money strings render the explicit code, see [formatMoney]).
 String currencySymbol(String code) => switch (code) {
-      'USD' => r'$',
-      'SAR' => 'SAR',
-      'EGP' => 'EGP',
+      kCurrencyUsd => r'$',
+      kCurrencySar => kCurrencySar,
+      kCurrencyEgp => kCurrencyEgp,
       _ => code,
     };
 

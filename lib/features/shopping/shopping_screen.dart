@@ -2,9 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../core/routing/app_routes.dart';
-
 import '../../core/offline/offline_queue.dart';
+import '../../core/routing/app_routes.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/utils/currency.dart';
 import '../../core/widgets/ledger_art.dart';
@@ -302,7 +301,7 @@ class _ShoppingTile extends ConsumerWidget {
       if (isNetworkError(e)) {
         // Offline mode (NFR-01): queue for replay when connectivity returns.
         await ref.read(offlineQueueProvider).enqueue({
-          'op': 'checkout',
+          'op': kOpCheckout,
           'item_id': item.itemId,
           'space_id': item.spaceId,
           'name': item.name,

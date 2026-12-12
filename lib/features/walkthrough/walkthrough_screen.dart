@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/routing/app_routes.dart';
-
 import '../../core/theme/app_theme.dart';
 import '../../core/utils/currency.dart';
 import '../../core/widgets/ledger_art.dart';
@@ -521,7 +520,7 @@ class _PriceLineDemoState extends State<_PriceLineDemo>
                           ?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
                   const SizedBox(width: 10),
                   Text(
-                    formatMoney(1240, 'EGP', Localizations.localeOf(context)),
+                    formatMoney(1240, kCurrencyEgp, Localizations.localeOf(context)),
                     style: AppTheme.tabular(theme.textTheme.titleLarge)
                         .copyWith(
                       color: theme.colorScheme.primary,

@@ -94,6 +94,11 @@ class OfflineQueue {
 
 final offlineQueueProvider = Provider<OfflineQueue>((ref) => OfflineQueue());
 
+/// Stable operation names in a queued payload (`enqueue` → replay
+/// contract) — the one place the op tags are spelled.
+const kOpCheckout = 'checkout';
+const kOpToggle = 'toggle';
+
 /// True when [error] looks like a transport failure (queue it) rather than
 /// a business/validation error (surface it).
 bool isNetworkError(Object error) {

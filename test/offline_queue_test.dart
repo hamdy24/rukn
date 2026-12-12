@@ -12,8 +12,8 @@ void main() {
       await queue.clear();
       expect(await queue.pendingCount(), 0);
 
-      await queue.enqueue({'op': 'checkout', 'item_id': 'i1', 'price': 10});
-      await queue.enqueue({'op': 'toggle', 'item_id': 'i2'});
+      await queue.enqueue({'op': kOpCheckout, 'item_id': 'i1', 'price': 10});
+      await queue.enqueue({'op': kOpToggle, 'item_id': 'i2'});
       expect(await queue.pendingCount(), 2);
 
       await queue.clear();

@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'locale_codes.dart';
+
 const _kLocaleKey = 'app_locale';
 
 /// User-selected app locale (NFR-02: full AR/EN support).
@@ -22,10 +24,10 @@ class LocaleNotifier extends AsyncNotifier<Locale?> {
     final prefs = await SharedPreferences.getInstance();
     final current = state.value;
     final next = switch (current?.languageCode) {
-      'ar' => 'en',
-      'en' => 'ar',
+      kLocaleAr => kLocaleEn,
+      kLocaleEn => kLocaleAr,
       // System or unknown: pick based on current direction — start with ar.
-      _ => 'ar',
+      _ => kLocaleAr,
     };
     await prefs.setString(_kLocaleKey, next);
     state = AsyncData(Locale(next));

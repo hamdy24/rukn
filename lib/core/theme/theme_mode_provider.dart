@@ -13,11 +13,13 @@ class ThemeModeNotifier extends AsyncNotifier<ThemeMode> {
   @override
   Future<ThemeMode> build() async {
     final prefs = await SharedPreferences.getInstance();
-    return switch (prefs.getString(_kThemeModeKey)) {
-      'light' => ThemeMode.light,
-      'dark' => ThemeMode.dark,
-      _ => ThemeMode.system,
-    };
+    // Round-trips through `mode.name` with no spelled-out literals: an
+    // absent or unknown stored value falls back to following the system.
+    final stored = prefs.getString(_kThemeModeKey);
+    return ThemeMode.values.firstWhere(
+      (mode) => mode.name == stored,
+      orElse: () => ThemeMode.system,
+    );
   }
 
   /// Persists and applies a explicit mode (Stage 7 Settings screen drives it).

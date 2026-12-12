@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/routing/app_routes.dart';
-
 import '../../core/theme/app_theme.dart';
 import '../../core/utils/currency.dart';
 import '../../core/widgets/button.dart';
@@ -233,9 +232,9 @@ class _CreateSpaceScreenState extends ConsumerState<CreateSpaceScreen> {
   }
 
   String _currencyName(AppLocalizations l10n, String code) => switch (code) {
-    'EGP' => l10n.currencyEgpName,
-    'SAR' => l10n.currencySarName,
-    'USD' => l10n.currencyUsdName,
+    kCurrencyEgp => l10n.currencyEgpName,
+    kCurrencySar => l10n.currencySarName,
+    kCurrencyUsd => l10n.currencyUsdName,
     _ => code,
   };
 }

@@ -2,9 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../core/routing/app_routes.dart';
-
 import '../../core/offline/offline_queue.dart';
+import '../../core/routing/app_routes.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/ledger_art.dart';
 import '../../core/widgets/mistara.dart';
@@ -255,7 +254,7 @@ Future<void> toggleItem(
   } catch (e) {
     if (isNetworkError(e)) {
       await ref.read(offlineQueueProvider).enqueue({
-        'op': 'toggle',
+        'op': kOpToggle,
         'item_id': item.itemId,
         'space_id': item.spaceId,
         'stock_status': item.nextStatus.stockStatus.value,

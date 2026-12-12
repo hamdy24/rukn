@@ -70,7 +70,7 @@ Future<void> _applyOp(
   InventoryRepository inventory,
 ) async {
   switch (op['op']) {
-    case 'checkout':
+    case kOpCheckout:
       await history.checkout(
         item: InventoryItem(
           itemId: op['item_id'] as String,
@@ -84,7 +84,7 @@ Future<void> _applyOp(
         quantityBought: op['quantity'] as num,
         updatedHomeStock: op['quantity'] as num,
       );
-    case 'toggle':
+    case kOpToggle:
       await inventory.updateItem(
         op['item_id'] as String,
         {'stock_status': op['stock_status'] as String},
