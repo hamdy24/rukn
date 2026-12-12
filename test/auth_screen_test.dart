@@ -82,9 +82,12 @@ void main() {
     );
     expect(find.byType(InputField), findsNWidgets(2));
     expect(find.widgetWithText(PillButton, 'Sign In'), findsOneWidget);
-    // Google path stays visible as the design's disabled placeholder.
-    expect(find.text('Google Sign-In'), findsOneWidget);
-    expect(find.text('Coming soon'), findsOneWidget);
+    // Google path is a live button now (no "Coming soon" badge, hamdy).
+    expect(
+      find.widgetWithText(ElevatedButton, 'Google Sign-In'),
+      findsOneWidget,
+    );
+    expect(find.text('Coming soon'), findsNothing);
     expect(find.text('Create an account'), findsOneWidget);
   });
 

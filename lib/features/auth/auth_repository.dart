@@ -1,3 +1,4 @@
+import 'package:firebase_auth/firebase_auth.dart' as firebase_auth;
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 /// Email/password authentication against Supabase Auth.
@@ -18,6 +19,34 @@ class AuthRepository {
 
   Future<void> signIn({required String email, required String password}) =>
       _auth.signInWithPassword(email: email, password: password);
+
+  /// Sign-in with Google. Firebase brokers the Google credential and
+  /// Supabase keeps the session: the Firebase ID token is exchanged for a
+  /// Supabase session via `signInWithIdToken`, so RLS and all app data
+  /// stay on the Supabase user. (Phase 4 replaces the browser-redirect
+  /// provider call with the native google_sign_in flow.)
+  Future<void> signInWithGoogle() async {
+    late final firebase_auth.UserCredential credential;
+    try {
+      credential = await firebase_auth.FirebaseAuth.instance.signInWithProvider(
+        firebase_auth.GoogleAuthProvider(),
+      );
+    } on firebase_auth.FirebaseAuthException catch (e) {
+      // Re-tag as Supabase's auth error type so the screen's failure
+      // handling classifies it as an auth error instead of a network
+      // fault. The message never renders: the UI shows ARB banner copy.
+      throw AuthException(e.message ?? e.code);
+    }
+    final String? idToken = await credential.user?.getIdToken();
+    if (idToken == null) {
+      // Never rendered. The UI maps failures to ARB banner copy.
+      throw StateError('google sign-in returned no id token');
+    }
+    await _auth.signInWithIdToken(
+      provider: OAuthProvider.google,
+      idToken: idToken,
+    );
+  }
 
   /// Creates the account. Returns `true` when a session came back
   /// immediately; `false` when the project requires email confirmation

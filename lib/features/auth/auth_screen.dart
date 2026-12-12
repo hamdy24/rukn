@@ -148,6 +148,18 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
     }
   }
 
+  Future<void> _signInWithGoogle() async {
+    setState(() => _busy = true);
+    try {
+      await ref.read(authRepositoryProvider).signInWithGoogle();
+      // Navigation happens via the auth-state route guard.
+    } catch (e) {
+      if (mounted) _handleFailure(e, _Mode.signIn);
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
   Future<void> _signUp() async {
     final l10n = AppLocalizations.of(context);
     final email = _emailController.text.trim();
@@ -486,7 +498,7 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
           ),
           _submit(l10n.authSignInAction, l10n.authSignInBusy, _signIn),
           _divider(l10n),
-          _googlePlaceholder(l10n.authGoogleSignIn, l10n.authComingSoon),
+          _googlePlaceholder(l10n.authGoogleSignIn),
         ]),
         const SizedBox(height: AppTheme.gutterMd),
         _footer(
@@ -581,7 +593,7 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
             ),
           ),
           _submit(l10n.authSignUpAction, l10n.authSignUpBusy, _signUp),
-          _googlePlaceholder(l10n.authGoogleSignUp, l10n.authComingSoon),
+          _googlePlaceholder(l10n.authGoogleSignUp),
         ]),
         const SizedBox(height: AppTheme.gutterMd),
         _footer(
@@ -888,75 +900,59 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
     );
   }
 
-  /// Disabled Google placeholder from the designs: G disc + label +
-  /// "Coming soon" badge — FR-AUTH-01's second path stays visible
-  /// (never-silently-remove) while OAuth client IDs are deferred.
-  Widget _googlePlaceholder(String label, String badge) {
+  /// Google sign-in path from the designs: G disc + label. The design's
+  /// "Coming soon" badge is gone now that the button is wired (hamdy).
+  /// Phase 4 swaps the G disc for the official Google logo asset.
+  Widget _googlePlaceholder(String label) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
-    return Semantics(
-      container: true,
-      button: true,
-      enabled: false,
-      label: '$label, $badge',
-      child: ExcludeSemantics(
-        child: Container(
-          height: 48,
-          width: double.infinity,
+    return SizedBox(
+      height: 48,
+      width: double.infinity,
+      child: ElevatedButton(
+        onPressed: _busy ? null : _signInWithGoogle,
+        style: ElevatedButton.styleFrom(
+          backgroundColor: scheme.surfaceContainer,
+          foregroundColor: scheme.onSurfaceVariant,
+          elevation: 0,
+          shadowColor: Colors.transparent,
           padding: const EdgeInsets.symmetric(horizontal: 14),
-          decoration: BoxDecoration(
-            color: scheme.surfaceContainer,
-            border: Border.all(color: scheme.outlineVariant),
+          shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(AppTheme.radiusFull),
+            side: BorderSide(color: scheme.outlineVariant),
           ),
-          child: Row(
-            children: [
-              Container(
-                width: 20,
-                height: 20,
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  color: scheme.surfaceContainerLowest,
-                  border: Border.all(color: scheme.outlineVariant),
-                  shape: BoxShape.circle,
-                ),
-                child: Text(
-                  'G',
-                  style: theme.textTheme.labelSmall?.copyWith(
-                    fontWeight: FontWeight.w700,
-                    color: scheme.onSurfaceVariant,
-                  ),
+        ),
+        child: Row(
+          children: [
+            Container(
+              width: 20,
+              height: 20,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                color: scheme.surfaceContainerLowest,
+                border: Border.all(color: scheme.outlineVariant),
+                shape: BoxShape.circle,
+              ),
+              child: Text(
+                'G',
+                style: theme.textTheme.labelSmall?.copyWith(
+                  fontWeight: FontWeight.w700,
+                  color: scheme.onSurfaceVariant,
                 ),
               ),
-              const SizedBox(width: AppTheme.gutterSm),
-              Expanded(
-                child: Text(
-                  label,
-                  overflow: TextOverflow.ellipsis,
-                  style: theme.textTheme.labelLarge?.copyWith(
-                    color: scheme.onSurfaceVariant,
-                  ),
+            ),
+            const SizedBox(width: AppTheme.gutterSm),
+            Expanded(
+              child: Text(
+                label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: theme.textTheme.labelLarge?.copyWith(
+                  color: scheme.onSurfaceVariant,
                 ),
               ),
-              const SizedBox(width: AppTheme.gutterSm),
-              Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 10,
-                  vertical: 4,
-                ),
-                decoration: BoxDecoration(
-                  color: scheme.surfaceContainerLowest,
-                  borderRadius: BorderRadius.circular(AppTheme.radiusFull),
-                ),
-                child: Text(
-                  badge,
-                  style: theme.textTheme.labelSmall?.copyWith(
-                    color: scheme.onSurfaceVariant,
-                  ),
-                ),
-              ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );

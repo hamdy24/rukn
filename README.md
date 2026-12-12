@@ -36,6 +36,8 @@ flutter run
 
 Requires Flutter 3.44+ . Supabase credentials are supplied via environment/local config — never committed (see `.gitignore`).
 
+Android builds additionally need `android/app/google-services.json` from FlutterFire. It is never committed either, so a fresh clone must add it (or run `flutterfire configure`) before `flutter build apk` or `flutter run` on Android.
+
 ## Project layout
 
 ```
