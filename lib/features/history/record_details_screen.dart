@@ -8,6 +8,7 @@ import '../../core/utils/formatter.dart';
 import '../../core/widgets/badge.dart';
 import '../../core/widgets/button.dart';
 import '../../core/widgets/card.dart';
+import '../../core/widgets/chip.dart';
 import '../../core/widgets/ledger_art.dart';
 import '../../core/widgets/mistara.dart';
 import '../../l10n/generated/app_localizations.dart';
@@ -171,7 +172,17 @@ class _RecordBody extends StatelessWidget {
                   style: theme.textTheme.titleLarge,
                 ),
               ),
-              _NeutralPill(label: l10n.immutableBadge, icon: Icons.lock),
+              QuietPill(
+                label: l10n.immutableBadge,
+                icon: Icons.lock,
+                iconSize: 14,
+                minHeight: null,
+                foreground: scheme.onSurfaceVariant,
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 10,
+                  vertical: 4,
+                ),
+              ),
             ],
           ),
         ),
@@ -200,10 +211,16 @@ class _RecordBody extends StatelessWidget {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             spacing: 6,
                             children: [
-                              _NeutralPill(
+                              QuietPill(
                                 label: categoryLabel(
                                   categories,
                                   item?.categoryId,
+                                ),
+                                minHeight: null,
+                                foreground: scheme.onSurfaceVariant,
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 10,
+                                  vertical: 4,
                                 ),
                               ),
                               Text(
@@ -382,41 +399,6 @@ class _RecordBody extends StatelessWidget {
 
 /// Quiet surface pill (category / Immutable) — B6 label-sm chips on the
 /// record card (`bg-surface-container-low`, optional 14px glyph).
-class _NeutralPill extends StatelessWidget {
-  const _NeutralPill({required this.label, this.icon});
-
-  final String label;
-  final IconData? icon;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final scheme = theme.colorScheme;
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-      decoration: BoxDecoration(
-        color: scheme.surfaceContainerLow,
-        borderRadius: BorderRadius.circular(AppTheme.radiusFull),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          if (icon != null) ...[
-            Icon(icon, size: 14, color: scheme.onSurfaceVariant),
-            const SizedBox(width: 4),
-          ],
-          Text(
-            label,
-            style: theme.textTheme.labelSmall?.copyWith(
-              color: scheme.onSurfaceVariant,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
 /// One label/value cell of the 2×2 record-attributes grid (design:
 /// body-sm label over mono-md value; [pinLtr] for qty/currency values
 /// that must not mirror in RTL).

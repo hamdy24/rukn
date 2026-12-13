@@ -9,6 +9,7 @@ import '../../core/widgets/button.dart';
 import '../../core/widgets/icon_disc.dart';
 import '../../core/widgets/ledger_art.dart';
 import '../../core/widgets/mistara.dart';
+import '../../core/widgets/skeleton.dart';
 import '../../core/widgets/toast.dart';
 import '../../l10n/generated/app_localizations.dart';
 import 'space_model.dart';
@@ -60,7 +61,21 @@ class InviteMembersScreen extends ConsumerWidget {
                       ),
                     )
                   : resolved == null
-                  ? const Center(child: _InviteSkeleton())
+                  ? const SkeletonPage(
+                      cards: [
+                        SkeletonCard(
+                          padding: EdgeInsets.all(AppTheme.gutterXl),
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              SkeletonCircle(),
+                              SizedBox(height: AppTheme.gutterLg),
+                              SkeletonBar(widthFactor: 0.6, height: 16),
+                            ],
+                          ),
+                        ),
+                      ],
+                    )
                   : _invite(context, l10n, theme, scheme, resolved),
             ),
           ],
@@ -202,54 +217,6 @@ class InviteMembersScreen extends ConsumerWidget {
                   ),
                 ),
               ],
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-/// Loading state: one static skeleton card (never a spinner — see
-/// [SpacesScreen]'s skeleton rule).
-class _InviteSkeleton extends StatelessWidget {
-  const _InviteSkeleton();
-
-  @override
-  Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(AppTheme.pageMargin),
-        child: Container(
-          padding: const EdgeInsets.all(AppTheme.gutterXl),
-          decoration: BoxDecoration(
-            color: scheme.surfaceContainerLowest,
-            borderRadius: BorderRadius.circular(AppTheme.radiusLg),
-            boxShadow: AppTheme.shadowSm,
-          ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Container(
-                width: 56,
-                height: 56,
-                decoration: BoxDecoration(
-                  color: scheme.surfaceContainerHigh,
-                  shape: BoxShape.circle,
-                ),
-              ),
-              const SizedBox(height: AppTheme.gutterLg),
-              FractionallySizedBox(
-                widthFactor: 0.6,
-                child: Container(
-                  height: 16,
-                  decoration: BoxDecoration(
-                    color: scheme.surfaceContainerHigh,
-                    borderRadius: BorderRadius.circular(AppTheme.radiusFull),
-                  ),
-                ),
-              ),
             ],
           ),
         ),

@@ -11,6 +11,7 @@ import '../../core/widgets/card.dart';
 import '../../core/widgets/chip.dart';
 import '../../core/widgets/icon_disc.dart';
 import '../../core/widgets/nav_dock.dart';
+import '../../core/widgets/skeleton.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../auth/auth_providers.dart';
 import 'space_model.dart';
@@ -122,7 +123,25 @@ class SpacesScreen extends ConsumerWidget {
 
             Expanded(
               child: spacesAsync.when(
-                loading: () => const _SpacesSkeleton(),
+                loading: () => SkeletonPage(
+                  cards: [
+                    for (var i = 0; i < 2; i++)
+                      SkeletonCard(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          spacing: AppTheme.gutterSm,
+                          children: [
+                            const SkeletonBar(widthFactor: 0.66, height: 16),
+                            SkeletonBar(
+                              widthFactor: 0.45,
+                              height: 12,
+                              tone: scheme.surfaceContainer,
+                            ),
+                          ],
+                        ),
+                      ),
+                  ],
+                ),
                 error: (_, _) => _SpacesErrorCard(
                   onRetry: () => ref.invalidate(spacesProvider),
                 ),
@@ -297,55 +316,6 @@ Widget spacesCenteredHeader(BuildContext context, String title) {
 
 /// Quiet surface pill (design `chip`-sized action: Invite / Switch /
 /// Manage all / Retry) — primary label on surface-container-low.
-class _QuietPill extends StatelessWidget {
-  const _QuietPill({
-    required this.label,
-    required this.onTap,
-    this.icon,
-    this.background,
-    this.color,
-  });
-
-  final String label;
-  final VoidCallback onTap;
-  final IconData? icon;
-  final Color? background;
-  final Color? color;
-
-  @override
-  Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    final fg = color ?? scheme.primary;
-    return Material(
-      color: background ?? scheme.surfaceContainerLow,
-      borderRadius: BorderRadius.circular(AppTheme.radiusFull),
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(AppTheme.radiusFull),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              if (icon != null) ...[
-                Icon(icon, size: 15, color: fg),
-                const SizedBox(width: 4),
-              ],
-              Text(
-                label,
-                style: Theme.of(
-                  context,
-                ).textTheme.labelSmall?.copyWith(color: fg),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
 /// Active Space card: 2px primary ring, Active badge, members/currency,
 /// hairline footer with the invite code + Invite action.
 class _ActiveSpaceCard extends StatelessWidget {
@@ -441,9 +411,11 @@ class _ActiveSpaceCard extends StatelessWidget {
                     ],
                   ),
                 ),
-                _QuietPill(
+                QuietPill(
                   label: l10n.inviteAction,
                   icon: Icons.person_add,
+                  iconSize: 15,
+                  minHeight: null,
                   onTap: () =>
                       context.push(AppRoutes.spaceInvite(space.id)),
                 ),
@@ -506,72 +478,14 @@ class _OtherSpaceCard extends StatelessWidget {
               ),
             ),
             const SizedBox(width: AppTheme.gutterSm),
-            _QuietPill(label: l10n.switchAction, onTap: onSwitch),
+            QuietPill(
+              label: l10n.switchAction,
+              minHeight: null,
+              onTap: onSwitch,
+            ),
           ],
         ),
       ],
-    );
-  }
-}
-
-/// Loading state: the design's static skeleton cards (never a spinner —
-/// an indeterminate loader would hang `pumpAndSettle` in tests).
-class _SpacesSkeleton extends StatelessWidget {
-  const _SpacesSkeleton();
-
-  @override
-  Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(AppTheme.pageMargin),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            for (var i = 0; i < 2; i++) ...[
-              if (i > 0) const SizedBox(height: AppTheme.gutterMd),
-              Container(
-                padding: const EdgeInsets.all(AppTheme.gutterLg),
-                decoration: BoxDecoration(
-                  color: scheme.surfaceContainerLowest,
-                  borderRadius: BorderRadius.circular(AppTheme.radiusLg),
-                  boxShadow: AppTheme.shadowSm,
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  spacing: AppTheme.gutterSm,
-                  children: [
-                    FractionallySizedBox(
-                      widthFactor: 0.66,
-                      child: Container(
-                        height: 16,
-                        decoration: BoxDecoration(
-                          color: scheme.surfaceContainerHigh,
-                          borderRadius: BorderRadius.circular(
-                            AppTheme.radiusFull,
-                          ),
-                        ),
-                      ),
-                    ),
-                    FractionallySizedBox(
-                      widthFactor: 0.45,
-                      child: Container(
-                        height: 12,
-                        decoration: BoxDecoration(
-                          color: scheme.surfaceContainer,
-                          borderRadius: BorderRadius.circular(
-                            AppTheme.radiusFull,
-                          ),
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ],
-        ),
-      ),
     );
   }
 }
@@ -627,10 +541,11 @@ class _SpacesErrorCard extends StatelessWidget {
               ),
               Align(
                 alignment: AlignmentDirectional.centerStart,
-                child: _QuietPill(
+                child: QuietPill(
                   label: l10n.retry,
                   background: scheme.surfaceContainerLowest,
-                  color: scheme.error,
+                  foreground: scheme.error,
+                  minHeight: null,
                   onTap: onRetry,
                 ),
               ),
@@ -783,8 +698,9 @@ class _QuickSwitchSheet extends ConsumerWidget {
                     ),
                   ),
                   const SizedBox(width: AppTheme.gutterSm),
-                  _QuietPill(
+                  QuietPill(
                     label: l10n.manageAll,
+                    minHeight: null,
                     onTap: () {
                       Navigator.pop(context);
                       router.push(AppRoutes.spaces);

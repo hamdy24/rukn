@@ -110,3 +110,82 @@ class PillChip extends StatelessWidget {
     );
   }
 }
+
+/// Quiet pill: the surface-container-low companion to [PillChip] — a primary
+/// label on the quiet surface with an optional leading icon, tappable when
+/// [onTap] is set. The selected, error, neutral and sync states pass their
+/// own [background] and [foreground] so one widget covers every quiet pill
+/// in the app.
+class QuietPill extends StatelessWidget {
+  const QuietPill({
+    super.key,
+    required this.label,
+    this.icon,
+    this.onTap,
+    this.background,
+    this.foreground,
+    this.iconSize = 16,
+    this.minHeight = 36,
+    this.padding = const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+  });
+
+  final String label;
+  final IconData? icon;
+  final VoidCallback? onTap;
+
+  /// Fill, defaults to the quiet surface.
+  final Color? background;
+
+  /// Label and icon color, defaults to primary.
+  final Color? foreground;
+
+  /// Leading icon size (15 in space cards, 14 in the dense record grid).
+  final double iconSize;
+
+  /// Minimum hit height, 36 per the sticker. Pass null for the natural
+  /// text-height variant used inside dense cards.
+  final double? minHeight;
+
+  final EdgeInsetsGeometry padding;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final bg = background ?? scheme.surfaceContainerLow;
+    final fg = foreground ?? scheme.primary;
+    final radius = BorderRadius.circular(AppTheme.radiusFull);
+
+    Widget content = Padding(
+      padding: padding,
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (icon != null) ...[
+            Icon(icon, size: iconSize, color: fg),
+            const SizedBox(width: 4),
+          ],
+          Text(
+            label,
+            style: theme.textTheme.labelSmall?.copyWith(color: fg),
+          ),
+        ],
+      ),
+    );
+    if (minHeight != null) {
+      content = ConstrainedBox(
+        constraints: BoxConstraints(minHeight: minHeight!),
+        child: content,
+      );
+    }
+
+    return Material(
+      color: bg,
+      borderRadius: radius,
+      clipBehavior: Clip.antiAlias,
+      child: onTap == null
+          ? content
+          : InkWell(onTap: onTap, borderRadius: radius, child: content),
+    );
+  }
+}

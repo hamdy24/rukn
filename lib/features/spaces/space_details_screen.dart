@@ -9,6 +9,7 @@ import '../../core/widgets/badge.dart';
 import '../../core/widgets/button.dart';
 import '../../core/widgets/ledger_art.dart';
 import '../../core/widgets/mistara.dart';
+import '../../core/widgets/skeleton.dart';
 import '../../core/widgets/toast.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../auth/auth_providers.dart';
@@ -91,7 +92,16 @@ class SpaceDetailsScreen extends ConsumerWidget {
                       ),
                     )
                   : resolved == null
-                  ? const Center(child: _DetailsSkeleton())
+                  ? const SkeletonPage(
+                      cards: [
+                        SkeletonCard(
+                          child: SkeletonBar(widthFactor: 0.6, height: 14),
+                        ),
+                        SkeletonCard(
+                          child: SkeletonBar(widthFactor: 0.6, height: 14),
+                        ),
+                      ],
+                    )
                   : _details(context, ref, l10n, resolved),
             ),
           ],
@@ -393,44 +403,4 @@ class _MemberRow extends StatelessWidget {
   }
 }
 
-/// Loading state: one static skeleton card (never a spinner — see
-/// [SpacesScreen]'s skeleton rule).
-class _DetailsSkeleton extends StatelessWidget {
-  const _DetailsSkeleton();
 
-  @override
-  Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(AppTheme.pageMargin),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            for (var i = 0; i < 2; i++) ...[
-              if (i > 0) const SizedBox(height: AppTheme.gutterMd),
-              Container(
-                padding: const EdgeInsets.all(AppTheme.gutterLg),
-                decoration: BoxDecoration(
-                  color: scheme.surfaceContainerLowest,
-                  borderRadius: BorderRadius.circular(AppTheme.radiusLg),
-                  boxShadow: AppTheme.shadowSm,
-                ),
-                child: FractionallySizedBox(
-                  widthFactor: 0.6,
-                  child: Container(
-                    height: 14,
-                    decoration: BoxDecoration(
-                      color: scheme.surfaceContainerHigh,
-                      borderRadius: BorderRadius.circular(AppTheme.radiusFull),
-                    ),
-                  ),
-                ),
-              ),
-            ],
-          ],
-        ),
-      ),
-    );
-  }
-}

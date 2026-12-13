@@ -9,6 +9,7 @@ import '../../core/widgets/button.dart';
 import '../../core/widgets/icon_disc.dart';
 import '../../core/widgets/ledger_art.dart';
 import '../../core/widgets/mistara.dart';
+import '../../core/widgets/skeleton.dart';
 import '../../core/widgets/toast.dart';
 import '../../l10n/generated/app_localizations.dart';
 import 'space_model.dart';
@@ -76,7 +77,13 @@ class MembershipScreen extends ConsumerWidget {
             spacesCenteredHeader(context, l10n.membershipTitle),
             Expanded(
               child: resolved == null
-                  ? const Center(child: _MembershipSkeleton())
+                  ? const SkeletonPage(
+                      cards: [
+                        SkeletonCard(
+                          child: SkeletonBar(widthFactor: 0.7, height: 14),
+                        ),
+                      ],
+                    )
                   : SingleChildScrollView(
                       padding: const EdgeInsets.all(AppTheme.pageMargin),
                       child: Column(
@@ -285,36 +292,4 @@ class _MembershipCard extends StatelessWidget {
   }
 }
 
-/// Loading state: one static skeleton card (never a spinner — see
-/// [SpacesScreen]'s skeleton rule).
-class _MembershipSkeleton extends StatelessWidget {
-  const _MembershipSkeleton();
 
-  @override
-  Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(AppTheme.pageMargin),
-        child: Container(
-          padding: const EdgeInsets.all(AppTheme.gutterLg),
-          decoration: BoxDecoration(
-            color: scheme.surfaceContainerLowest,
-            borderRadius: BorderRadius.circular(AppTheme.radiusLg),
-            boxShadow: AppTheme.shadowSm,
-          ),
-          child: FractionallySizedBox(
-            widthFactor: 0.7,
-            child: Container(
-              height: 14,
-              decoration: BoxDecoration(
-                color: scheme.surfaceContainerHigh,
-                borderRadius: BorderRadius.circular(AppTheme.radiusFull),
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}

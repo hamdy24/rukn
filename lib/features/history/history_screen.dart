@@ -354,8 +354,9 @@ class _HistoryScreenState extends ConsumerState<_HistoryBody> {
         ),
         const SizedBox(width: AppTheme.gutterSm),
         // B6 header pill (quiet surface chip — not a filter chip).
-        _TrendsPill(
+        QuietPill(
           label: l10n.trends,
+          icon: Icons.show_chart,
           onTap: () {
             // B6's trends surface is per-item: open the newest purchase
             // in the current view (empty list → the empty state).
@@ -371,6 +372,7 @@ class _HistoryScreenState extends ConsumerState<_HistoryBody> {
   }
 
   Widget _dateChips(AppLocalizations l10n) {
+    final scheme = Theme.of(context).colorScheme;
     return SingleChildScrollView(
       scrollDirection: Axis.horizontal,
       child: Row(
@@ -391,10 +393,15 @@ class _HistoryScreenState extends ConsumerState<_HistoryBody> {
             selected: _dateFilter == _DateFilter.lastMonth,
             onTap: () => _selectFilter(_DateFilter.lastMonth),
           ),
-          _QuietChip(
+          QuietPill(
             label: l10n.filterCustom,
             icon: Icons.calendar_today,
-            selected: _dateFilter == _DateFilter.custom,
+            background: _dateFilter == _DateFilter.custom
+                ? scheme.primary
+                : scheme.surfaceContainerLowest,
+            foreground: _dateFilter == _DateFilter.custom
+                ? scheme.onPrimary
+                : scheme.onSurface,
             onTap: () => _selectFilter(_DateFilter.custom),
           ),
         ],
@@ -833,97 +840,6 @@ class _HistoryRow extends StatelessWidget {
 
 /// B6 `Custom` date chip: neutral surface pill with a leading icon
 /// (PillChip's icon variant is primary-container — wrong here).
-class _QuietChip extends StatelessWidget {
-  const _QuietChip({
-    required this.label,
-    required this.icon,
-    required this.selected,
-    required this.onTap,
-  });
-
-  final String label;
-  final IconData icon;
-  final bool selected;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final scheme = theme.colorScheme;
-    final fg = selected ? scheme.onPrimary : scheme.onSurface;
-    final bg = selected ? scheme.primary : scheme.surfaceContainerLowest;
-    return Material(
-      color: bg,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(AppTheme.radiusFull),
-      ),
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: onTap,
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(minHeight: 36),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Icon(icon, size: 16, color: fg),
-                const SizedBox(width: 4),
-                Text(
-                  label,
-                  style: theme.textTheme.labelSmall?.copyWith(color: fg),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-/// B6 header Trends pill: quiet surface, primary label + chart icon.
-class _TrendsPill extends StatelessWidget {
-  const _TrendsPill({required this.label, required this.onTap});
-
-  final String label;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    return Material(
-      color: scheme.surfaceContainerLow,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(AppTheme.radiusFull),
-      ),
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: onTap,
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(minHeight: 36),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Icon(Icons.show_chart, size: 16, color: scheme.primary),
-                const SizedBox(width: 4),
-                Text(
-                  label,
-                  style: Theme.of(
-                    context,
-                  ).textTheme.labelSmall?.copyWith(color: scheme.primary),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
 /// `From` / `To` field in the custom range panel (B6 date input).
 class _DateField extends StatelessWidget {
   const _DateField({

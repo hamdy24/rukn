@@ -10,6 +10,7 @@ import '../../core/utils/formatter.dart';
 import '../../core/widgets/badge.dart';
 import '../../core/widgets/button.dart';
 import '../../core/widgets/card.dart';
+import '../../core/widgets/chip.dart';
 import '../../core/widgets/ledger_art.dart';
 import '../../core/widgets/mistara.dart';
 import '../../core/widgets/nav_dock.dart';
@@ -451,6 +452,7 @@ class _Masthead extends StatelessWidget {
     final theme = Theme.of(context);
     final l10n = AppLocalizations.of(context);
     final scheme = theme.colorScheme;
+    final pending = queued > 0;
     return Row(
       children: [
         Expanded(
@@ -507,7 +509,16 @@ class _Masthead extends StatelessWidget {
           ),
         ),
         const SizedBox(width: AppTheme.gutterSm),
-        _SyncPill(queued: queued),
+        QuietPill(
+          label: pending ? l10n.syncQueued(queued) : l10n.synced,
+          background: pending
+              ? scheme.secondaryContainer
+              : scheme.primaryContainer,
+          foreground: pending
+              ? scheme.onSecondaryContainer
+              : scheme.onPrimaryContainer,
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+        ),
         const SizedBox(width: AppTheme.gutterXs),
         _HeaderIcon(
           icon: Icons.notifications_outlined,
@@ -593,41 +604,6 @@ class _HeaderIcon extends StatelessWidget {
         onTap: onTap,
         customBorder: const CircleBorder(),
         child: _HeaderIconSurface(child: Icon(icon, size: 20, color: color)),
-      ),
-    );
-  }
-}
-
-/// Sync pill: `Synced` (primary-container) or `N Queued`
-/// (secondary-container) once offline writes are replay-pending (B1
-/// states; the app has no connectivity signal, so only the queue is
-/// observable — see OfflineQueue).
-class _SyncPill extends StatelessWidget {
-  const _SyncPill({required this.queued});
-
-  final int queued;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final l10n = AppLocalizations.of(context);
-    final pending = queued > 0;
-    final scheme = theme.colorScheme;
-    return Container(
-      constraints: const BoxConstraints(minHeight: 36),
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-      alignment: Alignment.center,
-      decoration: BoxDecoration(
-        color: pending ? scheme.secondaryContainer : scheme.primaryContainer,
-        borderRadius: BorderRadius.circular(AppTheme.radiusFull),
-      ),
-      child: Text(
-        pending ? l10n.syncQueued(queued) : l10n.synced,
-        style: theme.textTheme.labelSmall?.copyWith(
-          color: pending
-              ? scheme.onSecondaryContainer
-              : scheme.onPrimaryContainer,
-        ),
       ),
     );
   }
