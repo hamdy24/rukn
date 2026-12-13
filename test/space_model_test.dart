@@ -57,15 +57,15 @@ void main() {
 
   test('resolveActiveSpaceId prefers the stored id while it exists', () {
     const spaces = [
-      Space(id: 'a', name: 'A', ownerId: 'u', role: 'owner'),
-      Space(id: 'b', name: 'B', ownerId: 'u', role: 'editor'),
+      Space(id: 'a', name: 'A', ownerId: 'u', role: kRoleOwner),
+      Space(id: 'b', name: 'B', ownerId: 'u', role: kRoleEditor),
     ];
     expect(resolveActiveSpaceId(spaces, 'b'), 'b');
   });
 
   test('resolveActiveSpaceId falls back to the first space when stale', () {
     const spaces = [
-      Space(id: 'a', name: 'A', ownerId: 'u', role: 'owner'),
+      Space(id: 'a', name: 'A', ownerId: 'u', role: kRoleOwner),
     ];
     expect(resolveActiveSpaceId(spaces, 'gone'), 'a');
     expect(resolveActiveSpaceId(spaces, ''), 'a');

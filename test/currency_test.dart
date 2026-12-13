@@ -34,7 +34,7 @@ void main() {
         'owner_id': 'u1',
         'role': 'owner',
       });
-      expect(space.currency, 'EGP');
+      expect(space.currency, kCurrencyEgp);
     });
 
     test('round-trips an explicit currency', () {
@@ -45,8 +45,8 @@ void main() {
         'role': 'editor',
         'currency': 'SAR',
       });
-      expect(space.currency, 'SAR');
-      expect(Space.fromMap(space.toMap()).currency, 'SAR');
+      expect(space.currency, kCurrencySar);
+      expect(Space.fromMap(space.toMap()).currency, kCurrencySar);
     });
   });
 }

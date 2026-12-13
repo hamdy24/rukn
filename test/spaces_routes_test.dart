@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:rukn/app.dart';
 import 'package:rukn/core/routing/app_routes.dart';
 import 'package:rukn/core/routing/app_router.dart';
+import 'package:rukn/core/utils/currency.dart';
 import 'package:rukn/core/widgets/button.dart';
 import 'package:rukn/core/widgets/nav_dock.dart';
 import 'package:rukn/features/spaces/space_model.dart';
@@ -18,17 +19,17 @@ void main() {
     id: 'abc',
     name: 'Al-Mansour',
     ownerId: 'u1',
-    role: 'owner',
+    role: kRoleOwner,
     inviteCode: 'mk8r4p',
-    currency: 'EGP',
+    currency: kCurrencyEgp,
   );
   const editorSpace = Space(
     id: 'def',
     name: 'Parents Home',
     ownerId: 'u1',
-    role: 'editor',
+    role: kRoleEditor,
     inviteCode: 'q7w2e9',
-    currency: 'SAR',
+    currency: kCurrencySar,
   );
 
   Future<ProviderContainer> pumpApp(
