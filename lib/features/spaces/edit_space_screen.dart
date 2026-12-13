@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/routing/app_routes.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/utils/currency.dart';
 import '../../core/widgets/button.dart';
@@ -9,6 +10,7 @@ import '../../core/widgets/card.dart';
 import '../../core/widgets/input_field.dart';
 import '../../core/widgets/ledger_art.dart';
 import '../../core/widgets/mistara.dart';
+import '../../core/widgets/toast.dart';
 import '../../l10n/generated/app_localizations.dart';
 import 'space_model.dart';
 import 'spaces_providers.dart';
@@ -80,7 +82,7 @@ class _EditSpaceScreenState extends ConsumerState<EditSpaceScreen> {
     } catch (e) {
       if (!mounted) return;
       setState(() => _busy = false);
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('$e')));
+      AppToast.show(context, '$e', tone: ToastTone.error);
     }
   }
 
@@ -97,6 +99,9 @@ class _EditSpaceScreenState extends ConsumerState<EditSpaceScreen> {
 
   /// B3 currency-change confirmation: history keeps its recorded currency,
   /// new checkouts use the new one — gated before anything is written.
+  /// Bespoke by design: the warning border, the currency-exchange icon and
+  /// the bold before/after codes inside a rich-text body are real content
+  /// customization, so this one calls showDialog instead of AppDialog.
   Future<bool?> _confirmCurrency(AppLocalizations l10n, String target) {
     return showDialog<bool>(
       context: context,
@@ -163,7 +168,7 @@ class _EditSpaceScreenState extends ConsumerState<EditSpaceScreen> {
   }
 
   void _popBack() {
-    context.canPop() ? context.pop() : context.go('/spaces');
+    context.canPop() ? context.pop() : context.go(AppRoutes.spaces);
   }
 
   @override
@@ -207,7 +212,7 @@ class _EditSpaceScreenState extends ConsumerState<EditSpaceScreen> {
                       action: PillButton(
                         l10n.navHome,
                         variant: PillButtonVariant.tertiary,
-                        onPressed: () => context.go('/'),
+                        onPressed: () => context.go(AppRoutes.home),
                       ),
                     )
                   : resolved == null

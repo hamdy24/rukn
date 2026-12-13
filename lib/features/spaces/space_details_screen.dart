@@ -7,6 +7,7 @@ import '../../core/theme/app_theme.dart';
 import '../../core/widgets/app_dialog.dart';
 import '../../core/widgets/badge.dart';
 import '../../core/widgets/button.dart';
+import '../../core/widgets/chip.dart';
 import '../../core/widgets/ledger_art.dart';
 import '../../core/widgets/mistara.dart';
 import '../../core/widgets/skeleton.dart';
@@ -34,6 +35,7 @@ class SpaceDetailsScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
     final spacesAsync = ref.watch(spacesProvider);
     final spaces = spacesAsync.value ?? const <Space>[];
     Space? space;
@@ -79,10 +81,18 @@ class SpaceDetailsScreen extends ConsumerWidget {
                   ),
                   if (space != null) ...[
                     const SizedBox(width: AppTheme.gutterSm),
-                    _EditPill(
+                    QuietPill(
                       label: l10n.editAction,
+                      icon: Icons.edit,
+                      background: scheme.surfaceContainerLowest,
+                      minHeight: 40,
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 14,
+                        vertical: 6,
+                      ),
+                      shadow: AppTheme.shadowSm,
                       onTap: () =>
-                          context.push('/spaces/details/$spaceId/edit'),
+                          context.push(AppRoutes.spaceEdit(spaceId)),
                     ),
                   ],
                 ],
@@ -346,56 +356,7 @@ class SpaceDetailsScreen extends ConsumerWidget {
   }
 }
 
-/// B3 header Edit pill: lowest surface + shadow-sm + primary label/icon
-/// (design `Edit` chip, min-h-40). The sticker sheet's PillChip variants
-/// don't cover icon + primary text on white, so the pill is built here —
-/// flagged for the Stage 8 component audit.
-class _EditPill extends StatelessWidget {
-  const _EditPill({required this.label, required this.onTap});
 
-  final String label;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    final radius = BorderRadius.circular(AppTheme.radiusFull);
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        borderRadius: radius,
-        boxShadow: AppTheme.shadowSm,
-      ),
-      child: Material(
-        color: scheme.surfaceContainerLowest,
-        shape: RoundedRectangleBorder(borderRadius: radius),
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: onTap,
-          borderRadius: radius,
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(minHeight: 40),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Icon(Icons.edit, size: 16, color: scheme.primary),
-                  const SizedBox(width: 4),
-                  Text(
-                    label,
-                    style: Theme.of(
-                      context,
-                    ).textTheme.labelSmall?.copyWith(color: scheme.primary),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
 
 /// One member row: 36px tonal avatar + name (You) + equal-access line,
 /// with the owner-only trailing remove action.

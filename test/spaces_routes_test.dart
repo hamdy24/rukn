@@ -48,7 +48,7 @@ class _FakeSpacesRepository extends SpacesRepository {
       id: spaceId,
       name: name,
       ownerId: 'u1',
-      role: 'owner',
+      role: kRoleOwner,
       inviteCode: 'mk8r4p',
       currency: currency,
     );
@@ -293,7 +293,7 @@ void main() {
     tester,
   ) async {
     final container = await pumpApp(tester, const [ownerSpace]);
-    container.read(routerProvider).go('/spaces/details/abc/edit');
+    container.read(routerProvider).go(AppRoutes.spaceEdit('abc'));
     await tester.pumpAndSettle();
 
     expect(find.text('Edit Space'), findsOneWidget);
@@ -326,7 +326,7 @@ void main() {
       const [ownerSpace],
       overrides: [spacesRepositoryProvider.overrideWithValue(fake)],
     );
-    container.read(routerProvider).go('/spaces/details/abc/edit');
+    container.read(routerProvider).go(AppRoutes.spaceEdit('abc'));
     await tester.pumpAndSettle();
 
     await tester.enterText(find.byType(TextFormField), '');
@@ -346,7 +346,7 @@ void main() {
       const [ownerSpace],
       overrides: [spacesRepositoryProvider.overrideWithValue(fake)],
     );
-    container.read(routerProvider).go('/spaces/details/abc/edit');
+    container.read(routerProvider).go(AppRoutes.spaceEdit('abc'));
     await tester.pumpAndSettle();
 
     await tester.tap(find.text('SAR'));
@@ -382,7 +382,7 @@ void main() {
       const [ownerSpace],
       overrides: [spacesRepositoryProvider.overrideWithValue(fake)],
     );
-    container.read(routerProvider).go('/spaces/details/abc/edit');
+    container.read(routerProvider).go(AppRoutes.spaceEdit('abc'));
     await tester.pumpAndSettle();
 
     await tester.enterText(find.byType(TextFormField), 'Al-Mansour Home');
@@ -397,7 +397,7 @@ void main() {
     expect(fake.updateCalls, 1);
     expect(fake.lastSpaceId, 'abc');
     expect(fake.lastName, 'Al-Mansour Home');
-    expect(fake.lastCurrency, 'SAR');
+    expect(fake.lastCurrency, kCurrencySar);
   });
 
   testWidgets('edit: Save Changes persists the edited name', (tester) async {
@@ -407,7 +407,7 @@ void main() {
       const [ownerSpace],
       overrides: [spacesRepositoryProvider.overrideWithValue(fake)],
     );
-    container.read(routerProvider).go('/spaces/details/abc/edit');
+    container.read(routerProvider).go(AppRoutes.spaceEdit('abc'));
     await tester.pumpAndSettle();
 
     await tester.enterText(find.byType(TextFormField), 'Renamed Space');
@@ -417,6 +417,6 @@ void main() {
     expect(find.text('Space details updated.'), findsOneWidget);
     expect(fake.updateCalls, 1);
     expect(fake.lastName, 'Renamed Space');
-    expect(fake.lastCurrency, 'EGP');
+    expect(fake.lastCurrency, kCurrencyEgp);
   });
 }
