@@ -2,10 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/routing/app_routes.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/button.dart';
 import '../../core/widgets/card.dart';
 import '../../core/widgets/input_field.dart';
+import '../../core/widgets/toast.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../inventory/inventory_item.dart';
 import '../inventory/inventory_providers.dart';
@@ -75,7 +77,6 @@ class _CategoriesScreenState extends ConsumerState<CategoriesScreen> {
       _busy = true;
     });
     final repo = ref.read(categoriesRepositoryProvider);
-    final messenger = ScaffoldMessenger.of(context);
     try {
       final editing = _editing;
       if (editing == null) {
@@ -100,10 +101,10 @@ class _CategoriesScreenState extends ConsumerState<CategoriesScreen> {
       });
     } catch (e) {
       // Duplicate names are rejected by the DB unique index — no design
-      // error state exists for the form, so the answer rides a snackbar.
+      // error state exists for the form, so the answer rides a toast.
       if (!mounted) return;
       setState(() => _busy = false);
-      messenger.showSnackBar(SnackBar(content: Text('$e')));
+      AppToast.show(context, '$e', tone: ToastTone.error);
     }
   }
 
@@ -111,7 +112,6 @@ class _CategoriesScreenState extends ConsumerState<CategoriesScreen> {
     final target = _deleteTarget;
     if (target == null) return;
     setState(() => _busy = true);
-    final messenger = ScaffoldMessenger.of(context);
     try {
       await ref.read(categoriesRepositoryProvider).delete(target.id);
       if (!mounted) return;
@@ -123,7 +123,7 @@ class _CategoriesScreenState extends ConsumerState<CategoriesScreen> {
     } catch (e) {
       if (!mounted) return;
       setState(() => _busy = false);
-      messenger.showSnackBar(SnackBar(content: Text('$e')));
+      AppToast.show(context, '$e', tone: ToastTone.error);
     }
   }
 
@@ -137,7 +137,7 @@ class _CategoriesScreenState extends ConsumerState<CategoriesScreen> {
     return Scaffold(
       body: spacesAsync.when(
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (e, _) => Center(child: Text('Could not load: $e')),
+        error: (e, _) => Center(child: Text(l10n.loadFailed('$e'))),
         data: (spaces) {
           if (spaces.isEmpty) return noSpaceLedger(context, l10n);
           final spaceId = resolveActiveSpaceId(spaces, storedSpaceId);
@@ -155,7 +155,7 @@ class _CategoriesScreenState extends ConsumerState<CategoriesScreen> {
                     loading: () =>
                         const Center(child: CircularProgressIndicator()),
                     error: (e, _) =>
-                        Center(child: Text('Could not load categories: $e')),
+                        Center(child: Text(l10n.loadFailedCategories('$e'))),
                     data: (categories) => switch (_view) {
                       _CatView.list => _list(
                         l10n,
@@ -194,7 +194,7 @@ class _CategoriesScreenState extends ConsumerState<CategoriesScreen> {
             icon: Icons.arrow_back,
             tooltip: MaterialLocalizations.of(context).backButtonTooltip,
             onPressed: () =>
-                context.canPop() ? context.pop() : context.go('/inventory'),
+                context.canPop() ? context.pop() : context.go(AppRoutes.inventory),
           ),
           const SizedBox(width: AppTheme.gutterSm),
           Expanded(
@@ -253,7 +253,7 @@ class _CategoriesScreenState extends ConsumerState<CategoriesScreen> {
     if (categories.isEmpty) {
       // Unreachable in practice (every space seeds 7 defaults) — plain
       // answer like the other design-less states.
-      return const Center(child: Text('No categories yet.'));
+      return Center(child: Text(l10n.catEmptyTitle));
     }
     return ListView(
       padding: EdgeInsets.fromLTRB(

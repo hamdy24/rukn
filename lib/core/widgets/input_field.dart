@@ -36,7 +36,6 @@ class InputField extends StatelessWidget {
     this.textCapitalization = TextCapitalization.none,
     this.labelTrailing,
     this.suffixIcon,
-    this.autofillHints,
   });
 
   /// Persistent label above the field (never floats).
@@ -89,9 +88,6 @@ class InputField extends StatelessWidget {
   /// Widget inside the field's trailing edge (B2 password visibility
   /// toggle); gets the 36×36 touch constraints.
   final Widget? suffixIcon;
-
-  /// Autofill category hints (email/password on the auth screens).
-  final List<String>? autofillHints;
 
   @override
   Widget build(BuildContext context) {

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/routing/app_routes.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/button.dart';
 import '../../core/widgets/ledger_art.dart';
@@ -18,7 +19,7 @@ Widget noSpaceLedger(BuildContext context, AppLocalizations l10n) =>
       body: l10n.emptyCornerBody,
       action: PillButton(
         l10n.createSpace,
-        onPressed: () => context.push('/spaces'),
+        onPressed: () => context.push(AppRoutes.spaces),
       ),
     );
 

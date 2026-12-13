@@ -1547,4 +1547,27 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get arrangeByPriority => 'ترتيب حسب الأولوية';
+
+  @override
+  String loadFailedItem(String error) {
+    return 'تعذّر تحميل الصنف: $error';
+  }
+
+  @override
+  String loadFailedCategories(String error) {
+    return 'تعذّر تحميل التصنيفات: $error';
+  }
+
+  @override
+  String get catEmptyTitle => 'لا توجد تصنيفات بعد.';
+
+  @override
+  String get noSpaceTitle => 'لا توجد مساحة بعد';
+
+  @override
+  String get invNoSpaceBody =>
+      'يوجد المخزون داخل مساحة. أنشئ ركن منزلك أو انضم إلى ركن شريكك أولاً.';
+
+  @override
+  String get openSpacesAction => 'فتح المساحات';
 }

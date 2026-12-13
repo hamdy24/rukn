@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:supabase_flutter/supabase_flutter.dart' show AuthException;
 
 import '../../core/l10n/locale_provider.dart';
+import '../../core/offline/offline_queue.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/button.dart';
 import '../../core/widgets/chip.dart';
@@ -10,6 +10,11 @@ import '../../core/widgets/input_field.dart';
 import '../../core/widgets/ledger_art.dart';
 import '../../l10n/generated/app_localizations.dart';
 import 'auth_providers.dart';
+
+/// Marker inside the raw Supabase auth error text that means the email and
+/// password pair did not match. Kept in one place so the comparison never
+/// spells out the server message inline.
+const _kInvalidLoginCredentialsMarker = 'Invalid login';
 
 /// B2 auth (FR-AUTH-01): one screen, four reachable modes restyled to the
 /// Batch-2 designs — Sign In, Create Account, Password Recovery (form →
@@ -270,7 +275,8 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
   /// the generic error banner (copy not specified by the designs).
   void _handleFailure(Object e, _Mode mode) {
     final l10n = AppLocalizations.of(context);
-    if (mode == _Mode.signIn && e.toString().contains('Invalid login')) {
+    if (mode == _Mode.signIn &&
+        e.toString().contains(_kInvalidLoginCredentialsMarker)) {
       setState(
         () => _banner = _Banner(
           icon: Icons.lock_outline,
@@ -281,7 +287,7 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
       );
       return;
     }
-    if (_isOffline(e)) {
+    if (isNetworkError(e)) {
       final (String title, String body) = switch (mode) {
         _Mode.signIn => (l10n.authOfflineTitle, l10n.authOfflineSignIn),
         _Mode.signUp => (l10n.authOfflineSignUpTitle, l10n.authOfflineSignUp),
@@ -308,18 +314,6 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
         body: body,
       ),
     );
-  }
-
-  bool _isOffline(Object e) {
-    // Supabase unconfigured (StateError) is not a connectivity problem.
-    if (e is StateError) return false;
-    if (e is! AuthException) return true; // socket / timeout / client
-    final msg = e.message.toLowerCase();
-    return msg.contains('failed to fetch') ||
-        msg.contains('network') ||
-        msg.contains('connection') ||
-        msg.contains('timed out') ||
-        msg.contains('socket');
   }
 
   // ----------------------------------------------------------------- build

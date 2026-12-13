@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/offline/offline_queue.dart';
+import '../../core/routing/app_routes.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/button.dart';
 import '../../core/widgets/card.dart';
@@ -118,7 +119,7 @@ class _AddItemScreenState extends ConsumerState<AddItemScreen> {
         // "Saved locally" state — Save locks like a success so the row
         // cannot be queued twice.
         await ref.read(offlineQueueProvider).enqueue({
-          'op': 'create_item',
+          'op': kOpCreateItem,
           'space_id': spaceId,
           'name': name,
           'category_id': _categoryId,
@@ -156,7 +157,7 @@ class _AddItemScreenState extends ConsumerState<AddItemScreen> {
     return Scaffold(
       body: spacesAsync.when(
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (e, _) => Center(child: Text('Could not load: $e')),
+        error: (e, _) => Center(child: Text(l10n.loadFailed('$e'))),
         data: (spaces) {
           if (spaces.isEmpty) return noSpaceLedger(context, l10n);
           final spaceId = resolveActiveSpaceId(spaces, storedSpaceId);
@@ -226,7 +227,7 @@ class _AddItemScreenState extends ConsumerState<AddItemScreen> {
                             tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                           ),
                           onPressed: () =>
-                              context.push('/inventory/categories'),
+                              context.push(AppRoutes.inventoryCategories),
                           child: Text(
                             l10n.manageAction,
                             style: theme.textTheme.labelSmall?.copyWith(

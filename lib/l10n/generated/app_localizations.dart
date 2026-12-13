@@ -2587,6 +2587,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sort by priority'**
   String get arrangeByPriority;
+
+  /// Item details load failure
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load item: {error}'**
+  String loadFailedItem(String error);
+
+  /// Categories screen load failure
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load categories: {error}'**
+  String loadFailedCategories(String error);
+
+  /// No description provided for @catEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No categories yet.'**
+  String get catEmptyTitle;
+
+  /// No description provided for @noSpaceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No space yet'**
+  String get noSpaceTitle;
+
+  /// No description provided for @invNoSpaceBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Inventory lives inside a space. Create your home’s corner or join your partner’s first.'**
+  String get invNoSpaceBody;
+
+  /// No description provided for @openSpacesAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Open spaces'**
+  String get openSpacesAction;
 }
 
 class _AppLocalizationsDelegate

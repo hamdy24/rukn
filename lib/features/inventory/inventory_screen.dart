@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/offline/offline_queue.dart';
+import '../../core/routing/app_routes.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/button.dart';
 import '../../core/widgets/chip.dart';
@@ -10,15 +11,19 @@ import '../../core/widgets/input_field.dart';
 import '../../core/widgets/ledger_art.dart';
 import '../../core/widgets/mistara.dart';
 import '../../core/widgets/nav_dock.dart';
+import '../../core/widgets/toast.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../categories/categories_providers.dart';
 import '../categories/category.dart';
-import '../history/history_format.dart';
+import '../../core/utils/formatter.dart';
 import '../spaces/space_model.dart';
 import '../spaces/spaces_providers.dart';
 import 'inventory_item.dart';
 import 'inventory_providers.dart';
 import 'item_widgets.dart';
+
+/// Prefs flag: the "status toggle" hint shows once, then dismisses for good.
+const _kHintToggleFlag = 'hint_inv_toggle';
 
 /// One-shot count of replay-pending offline writes for the design's
 /// "N changes queued for sync" banner (the queue exposes no stream —
@@ -50,7 +55,7 @@ class InventoryScreen extends ConsumerWidget {
       // headline (the pre-refactor screen had an AppBar doing that job).
       body: spacesAsync.when(
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (e, _) => Center(child: Text('Could not load: $e')),
+        error: (e, _) => Center(child: Text(l10n.loadFailed('$e'))),
         data: (spaces) {
           if (spaces.isEmpty) return const _NoSpaces();
           final spaceId = resolveActiveSpaceId(spaces, storedSpaceId);
@@ -188,7 +193,7 @@ class _InventoryBodyState extends ConsumerState<_InventoryBody> {
         icon: Icons.inventory_2,
         title: l10n.invEmptyTitle,
         body: l10n.invEmptyBody,
-        onAdd: () => context.push('/inventory/add'),
+        onAdd: () => context.push(AppRoutes.inventoryAdd),
       );
     }
     if (visible.isEmpty) {
@@ -197,7 +202,7 @@ class _InventoryBodyState extends ConsumerState<_InventoryBody> {
           icon: Icons.search_off,
           title: l10n.invNoSearchTitle,
           body: l10n.invNoSearchBody,
-          onAdd: () => context.push('/inventory/add'),
+          onAdd: () => context.push(AppRoutes.inventoryAdd),
         );
       }
       var name = l10n.uncategorized;
@@ -208,16 +213,13 @@ class _InventoryBodyState extends ConsumerState<_InventoryBody> {
         icon: Icons.category,
         title: l10n.invNoCatTitle(name),
         body: l10n.invNoCatBody(name),
-        onAdd: () => context.push('/inventory/add'),
+        onAdd: () => context.push(AppRoutes.inventoryAdd),
       );
     }
 
     return Column(
       children: [
-        DismissibleHint(
-          flagKey: 'hint_inv_toggle',
-          message: l10n.hintInvToggle,
-        ),
+        DismissibleHint(flagKey: _kHintToggleFlag, message: l10n.hintInvToggle),
         Expanded(
           child: ListView(
             padding: EdgeInsets.fromLTRB(
@@ -235,7 +237,7 @@ class _InventoryBodyState extends ConsumerState<_InventoryBody> {
                   item: visible[i],
                   categories: categories,
                   onOpen: () =>
-                      context.push('/inventory/item/${visible[i].itemId}'),
+                      context.push(AppRoutes.inventoryItem(visible[i].itemId)),
                   onToggleStatus: () => toggleItem(context, ref, visible[i]),
                 ),
               ],
@@ -299,14 +301,14 @@ class _Header extends StatelessWidget {
             label: l10n.invCategories,
             icon: Icons.category_outlined,
             primary: false,
-            onTap: () => context.push('/inventory/categories'),
+            onTap: () => context.push(AppRoutes.inventoryCategories),
           ),
           const SizedBox(width: 6),
           _HeaderPill(
             label: l10n.invAdd,
             icon: Icons.add,
             primary: true,
-            onTap: () => context.push('/inventory/add'),
+            onTap: () => context.push(AppRoutes.inventoryAdd),
           ),
         ],
       ),
@@ -569,7 +571,7 @@ class _ItemCard extends StatelessWidget {
       categoryLabel(categories, item.categoryId, or: l10n.uncategorized),
     ];
     if (item.remainingQuantity != null) {
-      final qty = historyQty(item.remainingQuantity!);
+      final qty = formatQuantity(item.remainingQuantity!);
       final unit = item.remainingUnit;
       parts.add(
         unit == null || unit.isEmpty
@@ -793,15 +795,14 @@ class _NoSpaces extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return EmptyLedger(
       art: const CornerArt(),
-      title: 'No space yet',
-      body:
-          'Inventory lives inside a space. Create your home’s corner '
-          'or join your partner’s first.',
+      title: l10n.noSpaceTitle,
+      body: l10n.invNoSpaceBody,
       action: FilledButton(
-        onPressed: () => context.push('/spaces'),
-        child: const Text('Open spaces'),
+        onPressed: () => context.push(AppRoutes.spaces),
+        child: Text(l10n.openSpacesAction),
       ),
     );
   }
@@ -815,24 +816,23 @@ Future<void> toggleItem(
   WidgetRef ref,
   InventoryItem item,
 ) async {
-  final messenger = ScaffoldMessenger.of(context);
   final l10n = AppLocalizations.of(context);
   try {
     await ref.read(inventoryRepositoryProvider).toggleStatus(item);
   } catch (e) {
     if (isNetworkError(e)) {
       await ref.read(offlineQueueProvider).enqueue({
-        'op': 'toggle',
+        'op': kOpToggle,
         'item_id': item.itemId,
         'space_id': item.spaceId,
         'stock_status': item.nextStatus.stockStatus.value,
         'at': DateTime.now().toIso8601String(),
       });
-      messenger.showSnackBar(
-        SnackBar(content: Text(l10n.offlineQueuedSnackbar)),
-      );
+      if (!context.mounted) return;
+      AppToast.show(context, l10n.offlineQueuedSnackbar);
     } else {
-      messenger.showSnackBar(SnackBar(content: Text('$e')));
+      if (!context.mounted) return;
+      AppToast.show(context, '$e', tone: ToastTone.error);
     }
   }
 }

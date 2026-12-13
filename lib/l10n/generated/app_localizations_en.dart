@@ -1520,4 +1520,27 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get arrangeByPriority => 'Sort by priority';
+
+  @override
+  String loadFailedItem(String error) {
+    return 'Could not load item: $error';
+  }
+
+  @override
+  String loadFailedCategories(String error) {
+    return 'Could not load categories: $error';
+  }
+
+  @override
+  String get catEmptyTitle => 'No categories yet.';
+
+  @override
+  String get noSpaceTitle => 'No space yet';
+
+  @override
+  String get invNoSpaceBody =>
+      'Inventory lives inside a space. Create your home’s corner or join your partner’s first.';
+
+  @override
+  String get openSpacesAction => 'Open spaces';
 }

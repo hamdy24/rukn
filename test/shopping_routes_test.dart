@@ -4,6 +4,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:rukn/app.dart';
 import 'package:rukn/core/offline/offline_queue.dart';
 import 'package:rukn/core/routing/app_router.dart';
+import 'package:rukn/core/routing/app_routes.dart';
+import 'package:rukn/core/utils/currency.dart';
 import 'package:rukn/core/widgets/button.dart';
 import 'package:rukn/core/widgets/nav_dock.dart';
 import 'package:rukn/features/categories/categories_providers.dart';
@@ -85,9 +87,9 @@ const _space = Space(
   id: 'abc',
   name: 'Al-Mansour',
   ownerId: 'u1',
-  role: 'owner',
+  role: kRoleOwner,
   inviteCode: 'mk8r4p',
-  currency: 'EGP',
+  currency: kCurrencyEgp,
 );
 const _dairy = Category(
   id: 'c1',
@@ -205,7 +207,7 @@ void main() {
     tester,
   ) async {
     final container = await pumpApp(tester);
-    container.read(routerProvider).go('/shopping');
+    container.read(routerProvider).go(AppRoutes.shopping);
     await tester.pumpAndSettle();
 
     expect(find.text('Shopping List'), findsOneWidget);
@@ -238,7 +240,7 @@ void main() {
     tester,
   ) async {
     final container = await pumpApp(tester);
-    container.read(routerProvider).go('/shopping');
+    container.read(routerProvider).go(AppRoutes.shopping);
     await tester.pumpAndSettle();
 
     await tester.tap(find.text('Urgent (1)'));
@@ -259,7 +261,7 @@ void main() {
 
   testWidgets('empty derived list shows the design empty card', (tester) async {
     final container = await pumpApp(tester, withItems: const [_yogurt]);
-    container.read(routerProvider).go('/shopping');
+    container.read(routerProvider).go(AppRoutes.shopping);
     await tester.pumpAndSettle();
 
     expect(find.text('Everything is stocked'), findsOneWidget);
@@ -277,7 +279,7 @@ void main() {
     tester,
   ) async {
     final container = await pumpApp(tester);
-    container.read(routerProvider).go('/shopping');
+    container.read(routerProvider).go(AppRoutes.shopping);
     await tester.pumpAndSettle();
 
     await tester.tap(find.text('Whole Milk'));
@@ -320,7 +322,7 @@ void main() {
     tester,
   ) async {
     final container = await pumpApp(tester);
-    container.read(routerProvider).go('/shopping');
+    container.read(routerProvider).go(AppRoutes.shopping);
     await tester.pumpAndSettle();
 
     history.errorToThrow = Exception('SocketException: offline');
@@ -344,7 +346,7 @@ void main() {
     tester,
   ) async {
     final container = await pumpApp(tester);
-    container.read(routerProvider).go('/shopping');
+    container.read(routerProvider).go(AppRoutes.shopping);
     await tester.pumpAndSettle();
 
     history.errorToThrow = Exception('server exploded');

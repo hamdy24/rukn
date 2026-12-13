@@ -192,28 +192,28 @@ final routerProvider = Provider<GoRouter>((ref) {
       // same pattern as the B6 detail routes above: Add Item, Categories,
       // and Item Details with Edit nested under it (J-5 / J-6 / J-15).
       GoRoute(
-        path: '/inventory/add',
+        path: AppRoutes.inventoryAdd,
         name: 'inventory-add',
         builder: (context, state) => const AddItemScreen(),
       ),
       GoRoute(
-        path: '/inventory/categories',
+        path: AppRoutes.inventoryCategories,
         name: 'inventory-categories',
         builder: (context, state) => const CategoriesScreen(),
       ),
       GoRoute(
-        path: '/inventory/item/:itemId',
+        path: AppRoutes.inventoryItemPattern,
         name: 'inventory-item',
-        builder: (context, state) =>
-            ItemDetailsScreen(itemId: state.pathParameters['itemId']!),
-        routes: [
-          GoRoute(
-            path: 'edit',
-            name: 'inventory-item-edit',
-            builder: (context, state) =>
-                EditItemScreen(itemId: state.pathParameters['itemId']!),
-          ),
-        ],
+        builder: (context, state) => ItemDetailsScreen(
+          itemId: state.pathParameters[AppRoutes.itemIdParam]!,
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.inventoryItemEditPattern,
+        name: 'inventory-item-edit',
+        builder: (context, state) => EditItemScreen(
+          itemId: state.pathParameters[AppRoutes.itemIdParam]!,
+        ),
       ),
     ],
   );

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/routing/app_routes.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/button.dart';
 import '../../core/widgets/card.dart';
@@ -12,7 +13,7 @@ import '../../core/widgets/mistara.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../categories/categories_providers.dart';
 import '../categories/category.dart';
-import '../history/history_format.dart';
+import '../../core/utils/formatter.dart';
 import '../spaces/spaces_providers.dart';
 import 'inventory_item.dart';
 import 'inventory_providers.dart';
@@ -116,7 +117,7 @@ class _EditItemScreenState extends ConsumerState<EditItemScreen> {
     return Scaffold(
       body: spacesAsync.when(
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (e, _) => Center(child: Text('Could not load: $e')),
+        error: (e, _) => Center(child: Text(l10n.loadFailed('$e'))),
         data: (spaces) {
           if (spaces.isEmpty) return noSpaceLedger(context, l10n);
           final spaceId = resolveActiveSpaceId(spaces, storedSpaceId);
@@ -134,7 +135,7 @@ class _EditItemScreenState extends ConsumerState<EditItemScreen> {
                   child: itemsAsync.when(
                     loading: () =>
                         const Center(child: CircularProgressIndicator()),
-                    error: (e, _) => Center(child: Text('Could not load: $e')),
+                    error: (e, _) => Center(child: Text(l10n.loadFailed('$e'))),
                     data: (items) {
                       InventoryItem? item;
                       for (final i in items) {
@@ -152,7 +153,7 @@ class _EditItemScreenState extends ConsumerState<EditItemScreen> {
                           action: PillButton(
                             l10n.goBackInventory,
                             variant: PillButtonVariant.tertiary,
-                            onPressed: () => context.go('/inventory'),
+                            onPressed: () => context.go(AppRoutes.inventory),
                           ),
                         );
                       }
@@ -180,7 +181,7 @@ class _EditItemScreenState extends ConsumerState<EditItemScreen> {
       _name.text = seeded.name;
       _quantity.text = seeded.remainingQuantity == null
           ? ''
-          : historyQty(seeded.remainingQuantity!);
+          : formatQuantity(seeded.remainingQuantity!);
       _unit.text = seeded.remainingUnit ?? '';
       setState(() {
         _categoryId = seeded.categoryId;
@@ -329,7 +330,7 @@ class _EditItemScreenState extends ConsumerState<EditItemScreen> {
                               ? null
                               : () => context.canPop()
                                     ? context.pop()
-                                    : context.go('/inventory'),
+                                    : context.go(AppRoutes.inventory),
                         ),
                       ),
                     ),

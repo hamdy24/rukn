@@ -4,6 +4,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:rukn/app.dart';
 import 'package:rukn/core/offline/offline_queue.dart';
 import 'package:rukn/core/routing/app_router.dart';
+import 'package:rukn/core/routing/app_routes.dart';
+import 'package:rukn/core/utils/currency.dart';
 import 'package:rukn/core/widgets/button.dart';
 import 'package:rukn/core/widgets/nav_dock.dart';
 import 'package:rukn/features/categories/categories_providers.dart';
@@ -161,9 +163,9 @@ void main() {
     id: 'abc',
     name: 'Al-Mansour',
     ownerId: 'u1',
-    role: 'owner',
+    role: kRoleOwner,
     inviteCode: 'mk8r4p',
-    currency: 'EGP',
+    currency: kCurrencyEgp,
   );
   const dairy = Category(
     id: 'c1',
@@ -230,7 +232,7 @@ void main() {
     tester,
   ) async {
     final container = await pumpApp(tester);
-    container.read(routerProvider).go('/inventory');
+    container.read(routerProvider).go(AppRoutes.inventory);
     await tester.pumpAndSettle();
 
     // Header: subtitle (space + count), Categories + Add pills.
@@ -264,7 +266,7 @@ void main() {
     tester,
   ) async {
     final container = await pumpApp(tester);
-    container.read(routerProvider).go('/inventory');
+    container.read(routerProvider).go(AppRoutes.inventory);
     await tester.pumpAndSettle();
 
     await tester.enterText(find.byType(TextFormField).first, 'zzz');
@@ -276,7 +278,7 @@ void main() {
 
   testWidgets('add: validation error, save + success banner', (tester) async {
     final container = await pumpApp(tester);
-    container.read(routerProvider).go('/inventory/add');
+    container.read(routerProvider).go(AppRoutes.inventoryAdd);
     await tester.pumpAndSettle();
 
     expect(find.text('Add Inventory Item'), findsOneWidget);
@@ -312,7 +314,7 @@ void main() {
     tester,
   ) async {
     final container = await pumpApp(tester);
-    container.read(routerProvider).go('/inventory/add');
+    container.read(routerProvider).go(AppRoutes.inventoryAdd);
     await tester.pumpAndSettle();
 
     inv.throwNetworkError = true;
@@ -333,7 +335,7 @@ void main() {
     tester,
   ) async {
     final container = await pumpApp(tester);
-    container.read(routerProvider).go('/inventory/item/i1');
+    container.read(routerProvider).go(AppRoutes.inventoryItem('i1'));
     await tester.pumpAndSettle();
 
     expect(find.text('Item Details'), findsOneWidget);
@@ -372,7 +374,7 @@ void main() {
 
   testWidgets('edit: prefill from the row, save changes', (tester) async {
     final container = await pumpApp(tester);
-    container.read(routerProvider).go('/inventory/item/i1/edit');
+    container.read(routerProvider).go(AppRoutes.inventoryItemEdit('i1'));
     await tester.pumpAndSettle();
 
     expect(find.text('Edit Item'), findsOneWidget);
@@ -395,7 +397,7 @@ void main() {
     tester,
   ) async {
     final container = await pumpApp(tester);
-    container.read(routerProvider).go('/inventory/categories');
+    container.read(routerProvider).go(AppRoutes.inventoryCategories);
     await tester.pumpAndSettle();
 
     expect(find.text('Categories'), findsOneWidget);

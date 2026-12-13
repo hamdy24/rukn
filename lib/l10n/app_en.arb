@@ -731,7 +731,7 @@
   "deleteCategoryAction": "Delete Category",
   "offlineQueuedSnackbar": "Offline — will sync when back online",
   "save": "Save",
-"shopTitle": "Shopping List",
+  "shopTitle": "Shopping List",
   "shopSubtitle": "{space} · Auto-derived",
   "@shopSubtitle": {
     "description": "B5 list header subtitle under the title",
@@ -812,6 +812,24 @@
     "description": "Post-checkout confirmation (no B5 purchase-summary screen in approved scope)",
     "placeholders": { "name": { "type": "String" } }
   },
-"arrangeByCategory": "Group by category",
-  "arrangeByPriority": "Sort by priority"
+  "arrangeByCategory": "Group by category",
+  "arrangeByPriority": "Sort by priority",
+  "loadFailedItem": "Could not load item: {error}",
+  "@loadFailedItem": {
+    "description": "Item details load failure",
+    "placeholders": {
+      "error": { "type": "String" }
+    }
+  },
+  "loadFailedCategories": "Could not load categories: {error}",
+  "@loadFailedCategories": {
+    "description": "Categories screen load failure",
+    "placeholders": {
+      "error": { "type": "String" }
+    }
+  },
+  "catEmptyTitle": "No categories yet.",
+  "noSpaceTitle": "No space yet",
+  "invNoSpaceBody": "Inventory lives inside a space. Create your home’s corner or join your partner’s first.",
+  "openSpacesAction": "Open spaces"
 }

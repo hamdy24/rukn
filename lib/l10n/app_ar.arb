@@ -504,7 +504,7 @@
   "deleteCategoryAction": "حذف التصنيف",
   "offlineQueuedSnackbar": "بدون اتصال — ستتم المزامنة عند عودة الاتصال",
   "save": "حفظ",
-"shopTitle": "قائمة التسوق",
+  "shopTitle": "قائمة التسوق",
   "shopSubtitle": "{space} · مشتقة تلقائياً",
   "@shopSubtitle": {
     "description": "B5 list header subtitle under the title",
@@ -585,6 +585,12 @@
     "description": "Post-checkout confirmation (no B5 purchase-summary screen in approved scope)",
     "placeholders": { "name": { "type": "String" } }
   },
-"arrangeByCategory": "تجميع حسب التصنيف",
-  "arrangeByPriority": "ترتيب حسب الأولوية"
+  "arrangeByCategory": "تجميع حسب التصنيف",
+  "arrangeByPriority": "ترتيب حسب الأولوية",
+  "loadFailedItem": "تعذّر تحميل الصنف: {error}",
+  "loadFailedCategories": "تعذّر تحميل التصنيفات: {error}",
+  "catEmptyTitle": "لا توجد تصنيفات بعد.",
+  "noSpaceTitle": "لا توجد مساحة بعد",
+  "invNoSpaceBody": "يوجد المخزون داخل مساحة. أنشئ ركن منزلك أو انضم إلى ركن شريكك أولاً.",
+  "openSpacesAction": "فتح المساحات"
 }

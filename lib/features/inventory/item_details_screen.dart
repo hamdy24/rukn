@@ -4,15 +4,17 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
 import '../../core/offline/offline_queue.dart';
+import '../../core/routing/app_routes.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/button.dart';
 import '../../core/widgets/card.dart';
 import '../../core/widgets/ledger_art.dart';
 import '../../core/widgets/mistara.dart';
+import '../../core/widgets/toast.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../categories/categories_providers.dart';
 import '../categories/category.dart';
-import '../history/history_format.dart';
+import '../../core/utils/formatter.dart';
 import '../spaces/space_model.dart';
 import '../spaces/spaces_providers.dart';
 import 'inventory_item.dart';
@@ -57,8 +59,10 @@ class _ItemDetailsScreenState extends ConsumerState<ItemDetailsScreen> {
       });
     } catch (e) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(AppLocalizations.of(context).saveChangesFailed)),
+      AppToast.show(
+        context,
+        AppLocalizations.of(context).saveChangesFailed,
+        tone: ToastTone.error,
       );
     }
   }
@@ -76,20 +80,16 @@ class _ItemDetailsScreenState extends ConsumerState<ItemDetailsScreen> {
         // Same op shape the 1-tap list toggle queues — replay applies
         // `stock_status` verbatim, so any target status rides along.
         await ref.read(offlineQueueProvider).enqueue({
-          'op': 'toggle',
+          'op': kOpToggle,
           'item_id': widget.itemId,
           'space_id': item.spaceId,
           'stock_status': target.value,
           'at': DateTime.now().toIso8601String(),
         });
         if (!mounted) return;
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text(l10n.offlineQueuedSnackbar)));
+        AppToast.show(context, l10n.offlineQueuedSnackbar);
       } else {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text(l10n.saveChangesFailed)));
+        AppToast.show(context, l10n.saveChangesFailed, tone: ToastTone.error);
       }
     }
   }
@@ -98,12 +98,10 @@ class _ItemDetailsScreenState extends ConsumerState<ItemDetailsScreen> {
     try {
       await ref.read(inventoryRepositoryProvider).deleteItem(widget.itemId);
       if (!mounted) return;
-      context.go('/inventory');
+      context.go(AppRoutes.inventory);
     } catch (e) {
       if (!mounted) return;
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(l10n.saveChangesFailed)));
+      AppToast.show(context, l10n.saveChangesFailed, tone: ToastTone.error);
     }
   }
 
@@ -117,7 +115,7 @@ class _ItemDetailsScreenState extends ConsumerState<ItemDetailsScreen> {
     return Scaffold(
       body: spacesAsync.when(
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (e, _) => Center(child: Text('Could not load: $e')),
+        error: (e, _) => Center(child: Text(l10n.loadFailed('$e'))),
         data: (spaces) {
           if (spaces.isEmpty) return noSpaceLedger(context, l10n);
           final spaceId = resolveActiveSpaceId(spaces, storedSpaceId);
@@ -139,7 +137,7 @@ class _ItemDetailsScreenState extends ConsumerState<ItemDetailsScreen> {
               error: (e, _) => Center(
                 child: Padding(
                   padding: const EdgeInsets.all(AppTheme.pageMargin),
-                  child: Text('Could not load item: $e'),
+                  child: Text(l10n.loadFailedItem('$e')),
                 ),
               ),
               data: (items) {
@@ -160,7 +158,7 @@ class _ItemDetailsScreenState extends ConsumerState<ItemDetailsScreen> {
                     action: PillButton(
                       l10n.goBackInventory,
                       variant: PillButtonVariant.tertiary,
-                      onPressed: () => context.go('/inventory'),
+                      onPressed: () => context.go(AppRoutes.inventory),
                     ),
                   );
                 }
@@ -272,7 +270,7 @@ class _ItemDetailsScreenState extends ConsumerState<ItemDetailsScreen> {
             icon: Icons.arrow_back,
             tooltip: MaterialLocalizations.of(context).backButtonTooltip,
             onPressed: () =>
-                context.canPop() ? context.pop() : context.go('/inventory'),
+                context.canPop() ? context.pop() : context.go(AppRoutes.inventory),
           ),
           const SizedBox(width: AppTheme.gutterSm),
           Expanded(
@@ -289,7 +287,7 @@ class _ItemDetailsScreenState extends ConsumerState<ItemDetailsScreen> {
             shape: RoundedRectangleBorder(borderRadius: radius),
             clipBehavior: Clip.antiAlias,
             child: InkWell(
-              onTap: () => context.push('/inventory/item/${item.itemId}/edit'),
+              onTap: () => context.push(AppRoutes.inventoryItemEdit(item.itemId)),
               borderRadius: radius,
               child: Container(
                 constraints: const BoxConstraints(minHeight: 40),
@@ -332,7 +330,7 @@ class _ItemDetailsScreenState extends ConsumerState<ItemDetailsScreen> {
       item.categoryId,
       or: l10n.uncategorized,
     );
-    final qtyValue = historyQty(item.remainingQuantity ?? 0);
+    final qtyValue = formatQuantity(item.remainingQuantity ?? 0);
     final qtyText = item.remainingUnit == null || item.remainingUnit!.isEmpty
         ? qtyValue
         : '$qtyValue ${item.remainingUnit}';
@@ -534,10 +532,10 @@ class _ItemDetailsScreenState extends ConsumerState<ItemDetailsScreen> {
     }
     final locale = Localizations.localeOf(context).toString();
     final value =
-        '${moneyDigits(price)} ${space?.currency ?? ''} · '
+        '${formatMoneyDigits(price)} ${space?.currency ?? ''} · '
         '${DateFormat.MMMd(locale).format(date.toLocal())}';
     return InkWell(
-      onTap: () => context.push('/history/price/${item.itemId}'),
+      onTap: () => context.push(AppRoutes.historyPriceItem(item.itemId)),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

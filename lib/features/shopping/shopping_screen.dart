@@ -5,7 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/offline/offline_queue.dart';
 import '../../core/routing/app_routes.dart';
 import '../../core/theme/app_theme.dart';
-import '../../core/utils/currency.dart';
+import '../../core/utils/formatter.dart';
 import '../../core/widgets/button.dart';
 import '../../core/widgets/chip.dart';
 import '../../core/widgets/input_field.dart';
@@ -14,7 +14,6 @@ import '../../core/widgets/toast.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../categories/categories_providers.dart';
 import '../categories/category.dart';
-import '../history/history_format.dart';
 import '../inventory/inventory_item.dart';
 import '../inventory/inventory_providers.dart';
 import '../inventory/item_widgets.dart';
@@ -69,7 +68,7 @@ class _ShoppingScreenState extends ConsumerState<ShoppingScreen> {
       // headline (the pre-refactor screen had an AppBar doing that job).
       body: spacesAsync.when(
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (e, _) => Center(child: Text(l10n.loadFailed(e))),
+        error: (e, _) => Center(child: Text(l10n.loadFailed('$e'))),
         data: (spaces) {
           if (spaces.isEmpty) return noSpaceLedger(context, l10n);
           final spaceId = resolveActiveSpaceId(spaces, storedSpaceId);
@@ -604,7 +603,7 @@ class _ShoppingTile extends ConsumerWidget {
     final scheme = theme.colorScheme;
     final radius = BorderRadius.circular(12); // design `rounded-md`
 
-    final qty = historyQty(item.remainingQuantity ?? 0);
+    final qty = formatQuantity(item.remainingQuantity ?? 0);
     final remaining = item.remainingUnit == null || item.remainingUnit!.isEmpty
         ? qty
         : '$qty ${item.remainingUnit}';
@@ -842,7 +841,7 @@ class _CheckoutSheetState extends ConsumerState<_CheckoutSheet> {
         widget.item.remainingUnit ??
         widget.item.lastPurchasedUnit ??
         l10n.unitLabel;
-    final current = historyQty(widget.item.remainingQuantity ?? 0);
+    final current = formatQuantity(widget.item.remainingQuantity ?? 0);
 
     return Padding(
       padding: EdgeInsets.only(

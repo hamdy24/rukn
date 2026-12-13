@@ -55,4 +55,16 @@ abstract final class AppRoutes {
       '/history/record/$historyId';
 
   static String historyPriceItem(String itemId) => '/history/price/$itemId';
+
+  // Inventory sub-surfaces (B4) — pushed over the shell, no dock.
+  static const inventoryAdd = '/inventory/add';
+  static const inventoryCategories = '/inventory/categories';
+  static const inventoryItemPattern = '/inventory/item/:$itemIdParam';
+  static const inventoryItemEditPattern =
+      '/inventory/item/:$itemIdParam/edit';
+
+  static String inventoryItem(String itemId) => '/inventory/item/$itemId';
+
+  static String inventoryItemEdit(String itemId) =>
+      '/inventory/item/$itemId/edit';
 }

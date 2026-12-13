@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../l10n/locale_codes.dart';
 import '../theme/app_theme.dart';
 
 /// Linework illustrations for the ruled-board world — hand-drawn pantry
@@ -659,7 +660,7 @@ class RuknWordmark extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
-    final isAr = Localizations.localeOf(context).languageCode == 'ar';
+    final isAr = Localizations.localeOf(context).languageCode == kLocaleAr;
     return Text.rich(
       TextSpan(
         style:
