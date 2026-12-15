@@ -171,14 +171,14 @@ final routerProvider = Provider<GoRouter>((ref) {
       // B7 notification prefs (J-12) — extracted from Activity, pushed over
       // the shell like the other secondary surfaces.
       GoRoute(
-        path: '/notifications',
+        path: AppRoutes.notifications,
         name: 'notification-prefs',
         builder: (context, state) => const NotificationPrefsScreen(),
       ),
       // B8 Settings family (J-10…12 / J-20): gear → /settings; profile,
       // profile edit and language/appearance nested under it.
       GoRoute(
-        path: '/settings',
+        path: AppRoutes.settings,
         name: 'settings',
         builder: (context, state) => const SettingsScreen(),
         routes: [

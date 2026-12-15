@@ -1559,6 +1559,30 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String loadFailedActivity(String error) {
+    return 'تعذّر تحميل النشاط: $error';
+  }
+
+  @override
+  String get langNameEnglish => 'English';
+
+  @override
+  String get langNameArabic => 'العربية';
+
+  @override
+  String get aboutBrand => 'Rukn (ركن)';
+
+  @override
+  String loadFailedSpaces(String error) {
+    return 'تعذّر تحميل المساحات: $error';
+  }
+
+  @override
+  String loadFailedItems(String error) {
+    return 'تعذّر تحميل الأصناف: $error';
+  }
+
+  @override
   String get catEmptyTitle => 'لا توجد تصنيفات بعد.';
 
   @override

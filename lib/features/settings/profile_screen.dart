@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/routing/app_routes.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/button.dart';
 import '../../l10n/generated/app_localizations.dart';
@@ -49,7 +50,7 @@ class ProfileScreen extends ConsumerWidget {
                       ).backButtonTooltip,
                       onPressed: () => context.canPop()
                           ? context.pop()
-                          : context.go('/settings'),
+                          : context.go(AppRoutes.settings),
                     ),
                     const SizedBox(width: AppTheme.gutterSm),
                     Expanded(
@@ -59,7 +60,7 @@ class ProfileScreen extends ConsumerWidget {
                           l10n.editProfile,
                           icon: Icons.edit,
                           onPressed: () =>
-                              context.push('/settings/profile/edit'),
+                              context.push(AppRoutes.settingsProfileEdit),
                         ),
                       ),
                     ),
@@ -153,7 +154,7 @@ class ProfileScreen extends ConsumerWidget {
                           ),
                           const SizedBox(width: AppTheme.gutterSm),
                           TextButton(
-                            onPressed: () => context.push('/spaces'),
+                            onPressed: () => context.push(AppRoutes.spaces),
                             style: TextButton.styleFrom(
                               padding: const EdgeInsets.symmetric(
                                 horizontal: AppTheme.gutterSm,

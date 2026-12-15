@@ -2600,6 +2600,42 @@ abstract class AppLocalizations {
   /// **'Could not load categories: {error}'**
   String loadFailedCategories(String error);
 
+  /// Activity feed load failure
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load activity: {error}'**
+  String loadFailedActivity(String error);
+
+  /// No description provided for @langNameEnglish.
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get langNameEnglish;
+
+  /// No description provided for @langNameArabic.
+  ///
+  /// In en, this message translates to:
+  /// **'العربية'**
+  String get langNameArabic;
+
+  /// No description provided for @aboutBrand.
+  ///
+  /// In en, this message translates to:
+  /// **'Rukn (ركن)'**
+  String get aboutBrand;
+
+  /// Home space list load failure
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load spaces: {error}'**
+  String loadFailedSpaces(String error);
+
+  /// Home inventory items load failure
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load items: {error}'**
+  String loadFailedItems(String error);
+
   /// No description provided for @catEmptyTitle.
   ///
   /// In en, this message translates to:

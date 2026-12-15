@@ -3,8 +3,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/offline/offline_queue.dart';
+import '../../core/routing/app_routes.dart';
 import '../../core/theme/app_theme.dart';
-import '../../core/utils/currency.dart';
+import '../../core/utils/formatter.dart';
 import '../../core/widgets/badge.dart';
 import '../../core/widgets/button.dart';
 import '../../core/widgets/card.dart';
@@ -27,6 +28,9 @@ import '../spaces/spaces_screen.dart';
 final _queuedOpsProvider = FutureProvider.autoDispose<int>(
   (ref) => ref.watch(offlineQueueProvider).pendingCount(),
 );
+
+/// Prefs flag: the "needed items" hint shows once, then dismisses for good.
+const _kHintHomeNeededFlag = 'hint_home_needed';
 
 /// Home = the canonical B4 "Home Dashboard": space-switch masthead with
 /// sync pill and header actions, the emerald Market-Run summary card
@@ -133,8 +137,8 @@ class HomeScreen extends ConsumerWidget {
                           '${activeSpace.currency}',
                 queued: queued,
                 onSwitchSpace: () => showSpaceSwitchSheet(context),
-                onActivity: () => context.push('/activity'),
-                onSettings: () => context.push('/settings'),
+                onActivity: () => context.push(AppRoutes.activity),
+                onSettings: () => context.push(AppRoutes.settings),
               ),
             ),
             if (activeSpace == null)
@@ -149,7 +153,7 @@ class HomeScreen extends ConsumerWidget {
                         6,
                       ),
                       child: Text(
-                        'Could not load spaces: ${spacesSnap.error}',
+                        l10n.loadFailedSpaces('${spacesSnap.error}'),
                         style: theme.textTheme.bodyMedium?.copyWith(
                           color: scheme.onSurfaceVariant,
                         ),
@@ -164,14 +168,14 @@ class HomeScreen extends ConsumerWidget {
                         title: l10n.emptyCornerTitle,
                         body: l10n.emptyCornerBody,
                         action: FilledButton(
-                          onPressed: () => context.push('/spaces'),
+                          onPressed: () => context.push(AppRoutes.spaces),
                           child: Text(l10n.createOrJoinSpace),
                         ),
                       ),
                     )
             else ...[
               DismissibleHint(
-                flagKey: 'hint_home_needed',
+                flagKey: _kHintHomeNeededFlag,
                 message: l10n.hintNeeded,
               ),
               if (itemsSnap.hasError)
@@ -183,7 +187,7 @@ class HomeScreen extends ConsumerWidget {
                     6,
                   ),
                   child: Text(
-                    'Could not load items: ${itemsSnap.error}',
+                    l10n.loadFailedItems('${itemsSnap.error}'),
                     style: theme.textTheme.bodyMedium?.copyWith(
                       color: scheme.onSurfaceVariant,
                     ),
@@ -205,8 +209,8 @@ class HomeScreen extends ConsumerWidget {
                     inStock: inStock,
                     lowStock: lowStock,
                     outOfStock: outOfStock,
-                    onOpenList: () => context.go('/shopping'),
-                    onOpenInventory: () => context.go('/inventory'),
+                    onOpenList: () => context.go(AppRoutes.shopping),
+                    onOpenInventory: () => context.go(AppRoutes.inventory),
                   ),
                 ),
 
@@ -228,7 +232,7 @@ class HomeScreen extends ConsumerWidget {
                               ),
                             ),
                             InkWell(
-                              onTap: () => context.go('/inventory'),
+                              onTap: () => context.go(AppRoutes.inventory),
                               child: Padding(
                                 padding: const EdgeInsets.symmetric(
                                   vertical: 4,
@@ -249,7 +253,7 @@ class HomeScreen extends ConsumerWidget {
                             variant: LedgerCardVariant.elevated,
                             // Interim target: the B4 ItemDetails surface
                             // arrives with the inventory stage.
-                            onTap: () => context.go('/inventory'),
+                            onTap: () => context.go(AppRoutes.inventory),
                             children: [
                               Row(
                                 crossAxisAlignment: CrossAxisAlignment.start,

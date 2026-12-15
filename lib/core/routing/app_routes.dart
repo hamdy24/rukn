@@ -67,4 +67,13 @@ abstract final class AppRoutes {
 
   static String inventoryItemEdit(String itemId) =>
       '/inventory/item/$itemId/edit';
+
+  // Notifications prefs (B7) — pushed over the shell.
+  static const notifications = '/notifications';
+
+  // Settings family (B8) — gear surface with nested profile/language.
+  static const settings = '/settings';
+  static const settingsProfile = '/settings/profile';
+  static const settingsProfileEdit = '/settings/profile/edit';
+  static const settingsLanguage = '/settings/language';
 }

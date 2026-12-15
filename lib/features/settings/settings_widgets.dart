@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/routing/app_routes.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/button.dart';
 
@@ -10,7 +11,7 @@ Widget settingsHeader(
   BuildContext context, {
   required String title,
   required String subtitle,
-  String fallbackPath = '/settings',
+  String fallbackPath = AppRoutes.settings,
 }) {
   final theme = Theme.of(context);
   final scheme = theme.colorScheme;

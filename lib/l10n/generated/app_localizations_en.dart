@@ -1532,6 +1532,30 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String loadFailedActivity(String error) {
+    return 'Could not load activity: $error';
+  }
+
+  @override
+  String get langNameEnglish => 'English';
+
+  @override
+  String get langNameArabic => 'العربية';
+
+  @override
+  String get aboutBrand => 'Rukn (ركن)';
+
+  @override
+  String loadFailedSpaces(String error) {
+    return 'Could not load spaces: $error';
+  }
+
+  @override
+  String loadFailedItems(String error) {
+    return 'Could not load items: $error';
+  }
+
+  @override
   String get catEmptyTitle => 'No categories yet.';
 
   @override

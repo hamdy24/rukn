@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/routing/app_routes.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/button.dart';
 import '../../core/widgets/card.dart';
@@ -115,7 +116,7 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
                   context,
                   title: l10n.editProfile,
                   subtitle: l10n.accountDetails,
-                  fallbackPath: '/settings/profile',
+                  fallbackPath: AppRoutes.settingsProfile,
                 ),
               ),
               Padding(
@@ -156,7 +157,9 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
                                       ? null
                                       : () => context.canPop()
                                             ? context.pop()
-                                            : context.go('/settings/profile'),
+                                            : context.go(
+                                                AppRoutes.settingsProfile,
+                                              ),
                                 ),
                               ),
                             ),

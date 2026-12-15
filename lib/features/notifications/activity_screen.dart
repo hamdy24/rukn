@@ -3,7 +3,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
+import '../../core/l10n/locale_codes.dart';
 import '../../core/offline/offline_queue.dart';
+import '../../core/routing/app_routes.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/button.dart';
 import '../../core/widgets/ledger_art.dart';
@@ -42,7 +44,7 @@ class ActivityScreen extends ConsumerWidget {
       body: SafeArea(
         child: spacesAsync.when(
           loading: () => const Center(child: CircularProgressIndicator()),
-          error: (e, _) => Center(child: Text('Could not load: $e')),
+          error: (e, _) => Center(child: Text(l10n.loadFailed('$e'))),
           data: (spaces) {
             if (spaces.isEmpty) {
               return _NoSpace(l10n: l10n, theme: theme);
@@ -68,8 +70,9 @@ class ActivityScreen extends ConsumerWidget {
                         tooltip: MaterialLocalizations.of(
                           context,
                         ).backButtonTooltip,
-                        onPressed: () =>
-                            context.canPop() ? context.pop() : context.go('/'),
+                        onPressed: () => context.canPop()
+                            ? context.pop()
+                            : context.go(AppRoutes.home),
                       ),
                       const SizedBox(width: AppTheme.gutterSm),
                       Expanded(
@@ -114,7 +117,7 @@ class ActivityScreen extends ConsumerWidget {
                       PillIconButton(
                         icon: Icons.notifications_outlined,
                         tooltip: l10n.notificationPrefs,
-                        onPressed: () => context.push('/notifications'),
+                        onPressed: () => context.push(AppRoutes.notifications),
                       ),
                     ],
                   ),
@@ -181,7 +184,7 @@ class _EventList extends ConsumerWidget {
       error: (e, _) => Center(
         child: Padding(
           padding: const EdgeInsets.all(AppTheme.pageMargin),
-          child: Text('Could not load activity: $e'),
+          child: Text(l10n.loadFailedActivity('$e')),
         ),
       ),
       data: (events) {
@@ -327,7 +330,7 @@ class _EventCard extends StatelessWidget {
         child: InkWell(
           onTap: event.itemId == null
               ? null
-              : () => context.push('/inventory/item/${event.itemId}'),
+              : () => context.push(AppRoutes.inventoryItem(event.itemId!)),
           borderRadius: radius,
           child: Padding(
             padding: const EdgeInsets.all(AppTheme.gutterMd),
@@ -365,7 +368,7 @@ class _EventCard extends StatelessWidget {
                 if (event.itemId != null) ...[
                   const SizedBox(width: AppTheme.gutterSm),
                   Icon(
-                    Localizations.localeOf(context).languageCode == 'ar'
+                    Localizations.localeOf(context).languageCode == kLocaleAr
                         ? Icons.chevron_left
                         : Icons.chevron_right,
                     size: 18,
@@ -491,7 +494,7 @@ class _EmptyState extends StatelessWidget {
                 height: 44,
                 child: PillButton(
                   l10n.openInventory,
-                  onPressed: () => context.go('/inventory'),
+                  onPressed: () => context.go(AppRoutes.inventory),
                 ),
               ),
             ],
@@ -516,7 +519,7 @@ class _NoSpace extends StatelessWidget {
       body: l10n.activityNoSpaceBody,
       action: PillButton(
         l10n.chooseSpace,
-        onPressed: () => context.push('/spaces'),
+        onPressed: () => context.push(AppRoutes.spaces),
       ),
     );
   }

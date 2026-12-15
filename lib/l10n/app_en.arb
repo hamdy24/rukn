@@ -828,6 +828,30 @@
       "error": { "type": "String" }
     }
   },
+  "loadFailedActivity": "Could not load activity: {error}",
+  "@loadFailedActivity": {
+    "description": "Activity feed load failure",
+    "placeholders": {
+      "error": { "type": "String" }
+    }
+  },
+  "langNameEnglish": "English",
+  "langNameArabic": "العربية",
+  "aboutBrand": "Rukn (ركن)",
+  "loadFailedSpaces": "Could not load spaces: {error}",
+  "@loadFailedSpaces": {
+    "description": "Home space list load failure",
+    "placeholders": {
+      "error": { "type": "String" }
+    }
+  },
+  "loadFailedItems": "Could not load items: {error}",
+  "@loadFailedItems": {
+    "description": "Home inventory items load failure",
+    "placeholders": {
+      "error": { "type": "String" }
+    }
+  },
   "catEmptyTitle": "No categories yet.",
   "noSpaceTitle": "No space yet",
   "invNoSpaceBody": "Inventory lives inside a space. Create your home’s corner or join your partner’s first.",

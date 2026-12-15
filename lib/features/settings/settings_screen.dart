@@ -2,10 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/l10n/locale_codes.dart';
 import '../../core/offline/offline_queue.dart';
+import '../../core/routing/app_routes.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/theme/theme_mode_provider.dart';
-import '../../core/widgets/button.dart';
+import '../../core/widgets/app_dialog.dart';
+import '../../core/widgets/toast.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../auth/auth_providers.dart';
 import '../spaces/space_model.dart';
@@ -19,6 +22,9 @@ import 'settings_widgets.dart';
 final _settingsQueuedProvider = FutureProvider.autoDispose<int>(
   (ref) => ref.watch(offlineQueueProvider).pendingCount(),
 );
+
+/// About-row version line — matches pubspec's `version` (major.minor.patch).
+const _kAppVersionLabel = 'v1.0.0';
 
 /// B8 Settings & Sign Out (J-11 / J-20): the home gear now opens this real
 /// screen. Account / Preferences / Active Space / About groups follow the
@@ -49,7 +55,9 @@ class SettingsScreen extends ConsumerWidget {
         ? (user?.email ?? l10n.appTitle)
         : displayName;
     final locale = Localizations.localeOf(context).languageCode;
-    final languageValue = locale == 'ar' ? 'العربية' : 'English';
+    final languageValue = locale == kLocaleAr
+        ? l10n.langNameArabic
+        : l10n.langNameEnglish;
     final themeValue = switch (ref.watch(themeModeProvider).value) {
       ThemeMode.light => l10n.themeLight,
       ThemeMode.dark => l10n.themeDark,
@@ -68,7 +76,7 @@ class SettingsScreen extends ConsumerWidget {
                 context,
                 title: l10n.settingsTitle,
                 subtitle: l10n.settingsSubtitle,
-                fallbackPath: '/',
+                fallbackPath: AppRoutes.home,
               ),
               Padding(
                 padding: const EdgeInsets.symmetric(
@@ -88,12 +96,13 @@ class SettingsScreen extends ConsumerWidget {
                           icon: Icons.person,
                           label: name,
                           value: user?.email ?? l10n.emailPassword,
-                          onTap: () => context.push('/settings/profile'),
+                          onTap: () => context.push(AppRoutes.settingsProfile),
                         ),
                         SettingsRow(
                           icon: Icons.edit,
                           label: l10n.editProfile,
-                          onTap: () => context.push('/settings/profile/edit'),
+                          onTap: () =>
+                              context.push(AppRoutes.settingsProfileEdit),
                         ),
                         SettingsRow(
                           icon: Icons.account_circle,
@@ -117,18 +126,18 @@ class SettingsScreen extends ConsumerWidget {
                           icon: Icons.translate,
                           label: l10n.language,
                           value: languageValue,
-                          onTap: () => context.push('/settings/language'),
+                          onTap: () => context.push(AppRoutes.settingsLanguage),
                         ),
                         SettingsRow(
                           icon: Icons.palette,
                           label: l10n.appearance,
                           value: themeValue,
-                          onTap: () => context.push('/settings/language'),
+                          onTap: () => context.push(AppRoutes.settingsLanguage),
                         ),
                         SettingsRow(
                           icon: Icons.notifications,
                           label: l10n.notificationPrefs,
-                          onTap: () => context.push('/notifications'),
+                          onTap: () => context.push(AppRoutes.notifications),
                         ),
                         // J-10: moved off Home, reachable here instead.
                         SettingsRow(
@@ -149,7 +158,7 @@ class SettingsScreen extends ConsumerWidget {
                             icon: Icons.home_work,
                             label:
                                 '${activeSpace.name} · ${activeSpace.currency}',
-                            onTap: () => context.push('/spaces'),
+                            onTap: () => context.push(AppRoutes.spaces),
                           ),
                         ],
                       ),
@@ -160,7 +169,7 @@ class SettingsScreen extends ConsumerWidget {
                       rows: [
                         SettingsRow(
                           icon: Icons.info_outline,
-                          label: 'Rukn (ركن)',
+                          label: l10n.aboutBrand,
                           value: l10n.aboutBody,
                         ),
                       ],
@@ -168,7 +177,7 @@ class SettingsScreen extends ConsumerWidget {
                     Align(
                       alignment: Alignment.centerRight,
                       child: Text(
-                        'v1.0.0',
+                        _kAppVersionLabel,
                         style: theme.textTheme.labelSmall?.copyWith(
                           color: theme.colorScheme.onSurfaceVariant,
                         ),
@@ -187,36 +196,25 @@ class SettingsScreen extends ConsumerWidget {
   Future<void> _replayIntro(BuildContext context, WidgetRef ref) async {
     await ref.read(walkthroughSeenProvider.notifier).reset();
     if (!context.mounted) return;
-    context.go('/welcome');
+    context.go(AppRoutes.welcome);
   }
 
   Future<void> _confirmSignOut(BuildContext context, WidgetRef ref) async {
     final l10n = AppLocalizations.of(context);
-    final confirmed = await showDialog<bool>(
+    final confirmed = await AppDialog.confirm(
       context: context,
-      builder: (dialogContext) => AlertDialog(
-        title: Text(l10n.signOutTitle),
-        content: Text(l10n.signOutBody),
-        actions: [
-          PillButton(
-            l10n.cancel,
-            variant: PillButtonVariant.tertiary,
-            onPressed: () => Navigator.pop(dialogContext, false),
-          ),
-          PillButton(
-            l10n.signOut,
-            variant: PillButtonVariant.destructive,
-            onPressed: () => Navigator.pop(dialogContext, true),
-          ),
-        ],
-      ),
+      title: l10n.signOutTitle,
+      body: l10n.signOutBody,
+      confirmLabel: l10n.signOut,
+      cancelLabel: l10n.cancel,
+      tone: ConfirmTone.destructive,
     );
-    if (confirmed != true || !context.mounted) return;
+    if (!confirmed || !context.mounted) return;
     try {
       await ref.read(authRepositoryProvider).signOut();
     } catch (e) {
       if (!context.mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('$e')));
+      AppToast.show(context, '$e', tone: ToastTone.error);
     }
   }
 }

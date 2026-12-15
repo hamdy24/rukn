@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/l10n/locale_codes.dart';
 import '../../core/l10n/locale_provider.dart';
+import '../../core/routing/app_routes.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/theme/theme_mode_provider.dart';
 import '../../l10n/generated/app_localizations.dart';
@@ -33,7 +35,7 @@ class LanguageAppearanceScreen extends ConsumerWidget {
                 context,
                 title: l10n.languageAppearance,
                 subtitle: l10n.personalPrefs,
-                fallbackPath: '/settings',
+                fallbackPath: AppRoutes.settings,
               ),
               Padding(
                 padding: const EdgeInsets.symmetric(
@@ -50,20 +52,20 @@ class LanguageAppearanceScreen extends ConsumerWidget {
                       ),
                     ),
                     _ChoiceCard(
-                      title: 'English',
+                      title: l10n.langNameEnglish,
                       body: l10n.langEnglishBody,
-                      selected: locale != 'ar',
+                      selected: locale != kLocaleAr,
                       onTap: () => ref
                           .read(localeProvider.notifier)
-                          .setLocale(const Locale('en')),
+                          .setLocale(const Locale(kLocaleEn)),
                     ),
                     _ChoiceCard(
-                      title: 'العربية',
+                      title: l10n.langNameArabic,
                       body: l10n.langArabicBody,
-                      selected: locale == 'ar',
+                      selected: locale == kLocaleAr,
                       onTap: () => ref
                           .read(localeProvider.notifier)
-                          .setLocale(const Locale('ar')),
+                          .setLocale(const Locale(kLocaleAr)),
                     ),
                     const SizedBox(height: AppTheme.gutterXs),
                     Text(

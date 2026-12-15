@@ -1,12 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/routing/app_routes.dart';
 import '../../core/theme/app_theme.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../auth/auth_providers.dart';
 import '../settings/settings_widgets.dart';
 import '../spaces/spaces_providers.dart';
 import 'notifications_providers.dart';
+
+/// Widget key of the urgent-only switch — exercised by the settings routes
+/// test without spelling the string in the finder.
+const kPrefUrgentSwitchKey = Key('pref-urgent');
+
+/// Key prefix of a per-space mute switch: prefix + space name.
+const kPrefMuteKeyPrefix = 'pref-mute-';
 
 /// B7 Notification Preferences (J-12) — extracted from the Activity screen
 /// into its own `/notifications` route. The existing [notificationPrefsProvider]
@@ -77,7 +85,7 @@ class _NotificationPrefsScreenState
                 context,
                 title: l10n.notificationsTitle,
                 subtitle: l10n.notificationsSubtitle(name),
-                fallbackPath: '/settings',
+                fallbackPath: AppRoutes.settings,
               ),
               Padding(
                 padding: const EdgeInsets.symmetric(
@@ -133,7 +141,7 @@ class _NotificationPrefsScreenState
                               ),
                               const SizedBox(width: AppTheme.gutterSm),
                               _PrefSwitch(
-                                key: const Key('pref-urgent'),
+                                key: kPrefUrgentSwitchKey,
                                 label: l10n.urgentOnlyTitle,
                                 value: prefs?.urgentOnly ?? false,
                                 onChanged: (v) => _toggleUrgent(v, l10n),
@@ -318,7 +326,7 @@ class _SpaceMuteRow extends StatelessWidget {
           ),
           const SizedBox(width: AppTheme.gutterSm),
           _PrefSwitch(
-            key: Key('pref-mute-$name'),
+            key: Key('$kPrefMuteKeyPrefix$name'),
             label: '$name · ${l10n.mutePerSpace}',
             value: muted,
             onChanged: (_) => onChanged(),

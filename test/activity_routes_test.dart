@@ -1,7 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rukn/app.dart';
+import 'package:rukn/core/routing/app_routes.dart';
 import 'package:rukn/core/routing/app_router.dart';
+import 'package:rukn/core/utils/currency.dart';
 import 'package:rukn/features/auth/auth_providers.dart';
 import 'package:rukn/features/notifications/notifications_providers.dart';
 import 'package:rukn/features/spaces/space_model.dart';
@@ -15,9 +17,9 @@ void main() {
     id: 'abc',
     name: 'Al-Mansour',
     ownerId: 'u1',
-    role: 'owner',
+    role: kRoleOwner,
     inviteCode: 'mk8r4p',
-    currency: 'EGP',
+    currency: kCurrencyEgp,
   );
   final events = <ActivityEvent>[
     ActivityEvent(
@@ -66,7 +68,7 @@ void main() {
     final container = ProviderScope.containerOf(
       tester.element(find.byType(RuknApp)),
     );
-    container.read(routerProvider).go('/activity');
+    container.read(routerProvider).go(AppRoutes.activity);
     await tester.pumpAndSettle();
 
     expect(find.text('Activity'), findsOneWidget);
@@ -106,7 +108,7 @@ void main() {
     final container = ProviderScope.containerOf(
       tester.element(find.byType(RuknApp)),
     );
-    container.read(routerProvider).go('/activity');
+    container.read(routerProvider).go(AppRoutes.activity);
     await tester.pumpAndSettle();
 
     expect(find.text('No activity yet'), findsOneWidget);

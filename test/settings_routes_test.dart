@@ -3,11 +3,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rukn/app.dart';
 import 'package:rukn/core/l10n/locale_provider.dart';
+import 'package:rukn/core/routing/app_routes.dart';
 import 'package:rukn/core/routing/app_router.dart';
 import 'package:rukn/core/theme/theme_mode_provider.dart';
+import 'package:rukn/core/utils/currency.dart';
 import 'package:rukn/core/widgets/button.dart';
 import 'package:rukn/features/auth/auth_providers.dart';
 import 'package:rukn/features/auth/auth_repository.dart';
+import 'package:rukn/features/notifications/notification_prefs_screen.dart';
 import 'package:rukn/features/notifications/notifications_providers.dart';
 import 'package:rukn/features/spaces/space_model.dart';
 import 'package:rukn/features/spaces/spaces_providers.dart';
@@ -45,9 +48,9 @@ const _space = Space(
   id: 'abc',
   name: 'Al-Mansour',
   ownerId: 'u1',
-  role: 'owner',
+  role: kRoleOwner,
   inviteCode: 'mk8r4p',
-  currency: 'EGP',
+  currency: kCurrencyEgp,
 );
 
 void main() {
@@ -99,7 +102,7 @@ void main() {
     tester,
   ) async {
     final container = await pumpApp(tester);
-    container.read(routerProvider).go('/settings');
+    container.read(routerProvider).go(AppRoutes.settings);
     await tester.pumpAndSettle();
 
     await tester.ensureVisible(find.text('Sign out'));
@@ -122,7 +125,7 @@ void main() {
     tester,
   ) async {
     final container = await pumpApp(tester);
-    container.read(routerProvider).go('/settings/profile');
+    container.read(routerProvider).go(AppRoutes.settingsProfile);
     await tester.pumpAndSettle();
 
     expect(find.text('Edit Profile'), findsOneWidget);
@@ -138,7 +141,7 @@ void main() {
     tester,
   ) async {
     final container = await pumpApp(tester);
-    container.read(routerProvider).go('/settings/profile/edit');
+    container.read(routerProvider).go(AppRoutes.settingsProfileEdit);
     await tester.pumpAndSettle();
 
     await tester.ensureVisible(find.widgetWithText(PillButton, 'Save Changes'));
@@ -160,7 +163,7 @@ void main() {
     tester,
   ) async {
     final container = await pumpApp(tester);
-    container.read(routerProvider).go('/settings/language');
+    container.read(routerProvider).go(AppRoutes.settingsLanguage);
     await tester.pumpAndSettle();
 
     expect(find.text('Language & Theme'), findsOneWidget);
@@ -184,7 +187,7 @@ void main() {
     tester,
   ) async {
     final container = await pumpApp(tester);
-    container.read(routerProvider).go('/notifications');
+    container.read(routerProvider).go(AppRoutes.notifications);
     await tester.pumpAndSettle();
 
     expect(find.text('Notifications'), findsOneWidget);
@@ -196,12 +199,12 @@ void main() {
     expect(find.text('Planned'), findsOneWidget);
 
     // Switch semantics (checked state) drive the existing notifier.
-    final urgentSwitch = find.byKey(const Key('pref-urgent'));
+    final urgentSwitch = find.byKey(kPrefUrgentSwitchKey);
     await tester.tap(urgentSwitch);
     await tester.pumpAndSettle();
     expect(container.read(notificationPrefsProvider).value?.urgentOnly, true);
 
-    final muteSwitch = find.byKey(const Key('pref-mute-Al-Mansour'));
+    final muteSwitch = find.byKey(Key('${kPrefMuteKeyPrefix}Al-Mansour'));
     await tester.tap(muteSwitch);
     await tester.pumpAndSettle();
     expect(
