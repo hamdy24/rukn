@@ -3,14 +3,21 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/offline/offline_queue.dart';
+import '../../core/routing/app_routes.dart';
 import '../../core/theme/app_theme.dart';
+import '../../core/widgets/app_dialog.dart';
 import '../../core/widgets/ledger_art.dart';
 import '../../core/widgets/mistara.dart';
+import '../../core/widgets/nav_dock.dart';
+import '../../core/widgets/toast.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../categories/manage_categories_dialog.dart';
 import '../spaces/spaces_providers.dart';
 import 'inventory_item.dart';
 import 'inventory_providers.dart';
+
+/// Dismissal flag for the status toggle hint, persisted in prefs.
+const _kHintToggleFlag = 'hint_inv_toggle';
 
 /// Inventory list for the active space (FR-INV-01…03) — ruled ledger rows
 /// with status stamps, one hint at the point of use, illustrated empties.
@@ -27,6 +34,14 @@ class InventoryScreen extends ConsumerWidget {
         resolveActiveSpaceId(spacesAsync.value ?? const [], storedSpaceId);
 
     return Scaffold(
+      // The floating shell dock anchors this screen's FAB via contentBottom,
+      // so reserve the dock slot height (0 while the keyboard is up) — the
+      // FAB then rests 16px above the pill instead of behind it. extendBody
+      // keeps the list scrolling under the dock.
+      extendBody: true,
+      bottomNavigationBar: SizedBox(
+        height: MediaQuery.of(context).padding.bottom,
+      ),
       appBar: AppBar(
         title: const Text('Inventory'),
         actions: [
@@ -68,36 +83,22 @@ Future<void> promptAddItem(
   String spaceId,
 ) async {
   if (spaceId.isEmpty) return;
-  final controller = TextEditingController();
-  final name = await showDialog<String>(
+  final l10n = AppLocalizations.of(context);
+  final name = await AppDialog.prompt(
     context: context,
-    builder: (dialogContext) => AlertDialog(
-      title: const Text('Add item'),
-      content: TextField(
-        controller: controller,
-        autofocus: true,
-        decoration: const InputDecoration(labelText: 'Item name'),
-      ),
-      actions: [
-        TextButton(
-          onPressed: () => Navigator.pop(dialogContext),
-          child: const Text('Cancel'),
-        ),
-        FilledButton(
-          onPressed: () => Navigator.pop(dialogContext, controller.text),
-          child: const Text('Add'),
-        ),
-      ],
-    ),
+    title: l10n.addItemTitle,
+    fieldLabel: l10n.itemNameLabel,
+    confirmLabel: l10n.add,
+    cancelLabel: l10n.cancel,
   );
   if (!context.mounted || name == null || name.trim().isEmpty) return;
-  final messenger = ScaffoldMessenger.of(context);
   try {
     await ref
         .read(inventoryRepositoryProvider)
         .createItem(spaceId: spaceId, name: name.trim());
   } catch (e) {
-    messenger.showSnackBar(SnackBar(content: Text('$e')));
+    if (!context.mounted) return;
+    AppToast.show(context, '$e', tone: ToastTone.error);
   }
 }
 
@@ -112,7 +113,7 @@ class _NoSpaces extends StatelessWidget {
       body: 'Inventory lives inside a space. Create your home\u2019s corner '
           'or join your partner\u2019s first.',
       action: FilledButton(
-        onPressed: () => context.push('/spaces'),
+        onPressed: () => context.push(AppRoutes.spaces),
         child: const Text('Open spaces'),
       ),
     );
@@ -150,7 +151,7 @@ class _ItemList extends ConsumerWidget {
         return Column(
           children: [
             DismissibleHint(
-              flagKey: 'hint_inv_toggle',
+              flagKey: _kHintToggleFlag,
               message: 'Tap a row to flip its status (IN \u2194 LOW \u2194 '
                   'OUT). Anything not IN lands on Shopping automatically.',
             ),
@@ -162,6 +163,10 @@ class _ItemList extends ConsumerWidget {
                 )),
             Expanded(
               child: ListView.separated(
+                // Dock clearance (design page `pb-24`): last row ends above
+                // the floating pill, scaling with the system inset.
+                padding:
+                    EdgeInsets.only(bottom: NavDock.clearanceOf(context)),
                 itemCount: items.length,
                 separatorBuilder: (_, _) =>
                     Divider(indent: 20, endIndent: 20, height: 1),
@@ -234,25 +239,26 @@ Future<void> toggleItem(
   WidgetRef ref,
   InventoryItem item,
 ) async {
-  final messenger = ScaffoldMessenger.of(context);
   try {
     await ref.read(inventoryRepositoryProvider).toggleStatus(item);
   } catch (e) {
     if (isNetworkError(e)) {
       await ref.read(offlineQueueProvider).enqueue({
-        'op': 'toggle',
+        'op': kOpToggle,
         'item_id': item.itemId,
         'space_id': item.spaceId,
         'stock_status': item.nextStatus.stockStatus.value,
         'at': DateTime.now().toIso8601String(),
       });
-      messenger.showSnackBar(
-        const SnackBar(
-          content: Text('Offline — will sync when back online'),
-        ),
+      if (!context.mounted) return;
+      AppToast.show(
+        context,
+        AppLocalizations.of(context).offlineQueued,
+        tone: ToastTone.info,
       );
     } else {
-      messenger.showSnackBar(SnackBar(content: Text('$e')));
+      if (!context.mounted) return;
+      AppToast.show(context, '$e', tone: ToastTone.error);
     }
   }
 }

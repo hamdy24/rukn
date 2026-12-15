@@ -1,5 +1,6 @@
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../core/utils/currency.dart';
 import 'space_model.dart';
 
 /// Spaces CRUD + join-by-code (FR-SPC-01…05).
@@ -25,7 +26,7 @@ class SpacesRepository {
 
   Future<Space> createSpace({
     required String name,
-    String currency = 'EGP',
+    String currency = kCurrencyEgp,
   }) async {
     final userId = _client.auth.currentUser?.id ??
         (throw StateError('Cannot create a space while signed out'));
@@ -98,7 +99,7 @@ class SpacesRepository {
       final member = row['role'];
       final role = (member is Map && member['role'] != null)
           ? member['role'] as String
-          : (row['owner_id'] == uid ? 'owner' : 'editor');
+          : (row['owner_id'] == uid ? kRoleOwner : kRoleEditor);
       return Space.fromMap({...row, 'role': role});
     }).toList();
   }

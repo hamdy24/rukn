@@ -3,15 +3,23 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/offline/offline_queue.dart';
-import '../../core/utils/currency.dart';
+import '../../core/routing/app_routes.dart';
+import '../../core/theme/app_theme.dart';
+import '../../core/utils/formatter.dart';
+import '../../core/widgets/input_field.dart';
 import '../../core/widgets/ledger_art.dart';
 import '../../core/widgets/mistara.dart';
+import '../../core/widgets/nav_dock.dart';
+import '../../core/widgets/toast.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../categories/categories_providers.dart';
 import '../inventory/inventory_item.dart';
 import '../inventory/inventory_providers.dart';
 import '../spaces/spaces_providers.dart';
 import 'shopping_providers.dart';
+
+/// Dismissal flag for the checkout hint, persisted in prefs.
+const _kHintCheckoutFlag = 'hint_shp_checkout';
 
 /// Auto-filtered shopping list + checkout (FR-SHP-01…04).
 class ShoppingScreen extends ConsumerStatefulWidget {
@@ -55,7 +63,7 @@ class _ShoppingScreenState extends ConsumerState<ShoppingScreen> {
               body: 'Shopping lists live inside a space — create your '
                   'corner or join your partner\u2019s.',
               action: FilledButton(
-                onPressed: () => context.push('/spaces'),
+                onPressed: () => context.push(AppRoutes.spaces),
                 child: const Text('Open spaces'),
               ),
             );
@@ -107,7 +115,7 @@ class _ShoppingList extends ConsumerWidget {
             body: 'You are fully stocked. Anything that runs low in '
                 'Inventory appears here by itself — no list to maintain.',
             action: FilledButton(
-              onPressed: () => context.go('/inventory'),
+              onPressed: () => context.go(AppRoutes.inventory),
               child: const Text('View inventory'),
             ),
           );
@@ -118,7 +126,7 @@ class _ShoppingList extends ConsumerWidget {
         return Column(
           children: [
             DismissibleHint(
-              flagKey: 'hint_shp_checkout',
+              flagKey: _kHintCheckoutFlag,
               message: 'Tap an item to record what you paid at the till — '
                   'one tap updates stock and writes it to the ledger.',
             ),
@@ -126,14 +134,19 @@ class _ShoppingList extends ConsumerWidget {
               'Estimated total',
               trailing: Text(
                 formatMoney(total, currency, Localizations.localeOf(context)),
-                style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                      color: Theme.of(context).colorScheme.primary,
-                      fontWeight: FontWeight.w700,
-                    ),
+                style: AppTheme.tabular(Theme.of(context).textTheme.titleLarge)
+                    .copyWith(
+                  color: Theme.of(context).colorScheme.primary,
+                  fontWeight: FontWeight.w700,
+                ),
               ),
             ),
             Expanded(
               child: ListView(
+                // Dock clearance (design page `pb-24`): last tile ends above
+                // the floating pill, scaling with the system inset.
+                padding:
+                    EdgeInsets.only(bottom: NavDock.clearanceOf(context)),
                 children: [
                   for (final entry in groups) ...[
                     SectionHeading(
@@ -244,18 +257,20 @@ class _ShoppingTile extends ConsumerWidget {
           children: [
             Text(item.name, style: Theme.of(sheetContext).textTheme.titleLarge),
             const SizedBox(height: 16),
-            TextField(
+            InputField(
+              label: 'Price paid',
               controller: priceController,
               keyboardType:
                   const TextInputType.numberWithOptions(decimal: true),
-              decoration: const InputDecoration(labelText: 'Price paid'),
+              mono: true,
             ),
             const SizedBox(height: 12),
-            TextField(
+            InputField(
+              label: 'Quantity bought',
               controller: qtyController,
               keyboardType:
                   const TextInputType.numberWithOptions(decimal: true),
-              decoration: const InputDecoration(labelText: 'Quantity bought'),
+              mono: true,
             ),
             const SizedBox(height: 16),
             FilledButton(
@@ -271,13 +286,14 @@ class _ShoppingTile extends ConsumerWidget {
     final price = num.tryParse(priceController.text.trim());
     final qty = num.tryParse(qtyController.text.trim());
     if (price == null || qty == null) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Enter a valid price and quantity')),
+      AppToast.show(
+        context,
+        AppLocalizations.of(context).checkoutInvalidInput,
+        tone: ToastTone.error,
       );
       return;
     }
 
-    final messenger = ScaffoldMessenger.of(context);
     try {
       // FR-SHP-04: IN_STOCK + lastPurchased* update + immutable history row.
       await ref.read(historyRepositoryProvider).checkout(
@@ -286,14 +302,17 @@ class _ShoppingTile extends ConsumerWidget {
             quantityBought: qty,
             updatedHomeStock: qty,
           );
-      messenger.showSnackBar(
-        SnackBar(content: Text('${item.name} purchased')),
+      if (!context.mounted) return;
+      AppToast.show(
+        context,
+        AppLocalizations.of(context).itemPurchased(item.name),
+        tone: ToastTone.success,
       );
     } catch (e) {
       if (isNetworkError(e)) {
         // Offline mode (NFR-01): queue for replay when connectivity returns.
         await ref.read(offlineQueueProvider).enqueue({
-          'op': 'checkout',
+          'op': kOpCheckout,
           'item_id': item.itemId,
           'space_id': item.spaceId,
           'name': item.name,
@@ -302,15 +321,15 @@ class _ShoppingTile extends ConsumerWidget {
           'quantity': qty,
           'at': DateTime.now().toIso8601String(),
         });
-        messenger.showSnackBar(
-          SnackBar(
-            content: Text(
-              'Offline — ${item.name} saved, will sync when back online',
-            ),
-          ),
+        if (!context.mounted) return;
+        AppToast.show(
+          context,
+          AppLocalizations.of(context).offlineSavedQueued(item.name),
+          tone: ToastTone.info,
         );
       } else {
-        messenger.showSnackBar(SnackBar(content: Text('$e')));
+        if (!context.mounted) return;
+        AppToast.show(context, '$e', tone: ToastTone.error);
       }
     }
   }

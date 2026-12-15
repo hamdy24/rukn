@@ -94,13 +94,27 @@ class OfflineQueue {
 
 final offlineQueueProvider = Provider<OfflineQueue>((ref) => OfflineQueue());
 
+/// Stable operation names in a queued payload (`enqueue` → replay
+/// contract) — the one place the op tags are spelled.
+const kOpCheckout = 'checkout';
+const kOpToggle = 'toggle';
+
+/// Failure markers of a transport-level error, lowercased — the one
+/// place the sniffing strings live (the queue, checkout/toggle screens
+/// and the join-space offline banner all classify through this).
+const _transportFailureMarkers = [
+  'socketexception',
+  'clientexception',
+  'failed host lookup',
+  'no address associated',
+  'connection',
+  'timeout',
+  'network',
+];
+
 /// True when [error] looks like a transport failure (queue it) rather than
 /// a business/validation error (surface it).
 bool isNetworkError(Object error) {
   final text = error.toString().toLowerCase();
-  return text.contains('socketexception') ||
-      text.contains('failed host lookup') ||
-      text.contains('connection') ||
-      text.contains('timeout') ||
-      text.contains('network');
+  return _transportFailureMarkers.any(text.contains);
 }

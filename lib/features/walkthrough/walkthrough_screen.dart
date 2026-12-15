@@ -2,8 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/routing/app_routes.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/utils/currency.dart';
+import '../../core/utils/formatter.dart';
 import '../../core/widgets/ledger_art.dart';
 import '../../core/widgets/mistara.dart';
 import '../../l10n/generated/app_localizations.dart';
@@ -31,7 +33,7 @@ class _WalkthroughScreenState extends ConsumerState<WalkthroughScreen> {
 
   Future<void> _finish() async {
     await ref.read(walkthroughSeenProvider.notifier).markSeen();
-    if (mounted) context.go('/');
+    if (mounted) context.go(AppRoutes.home);
   }
 
   void _next() {
@@ -316,7 +318,7 @@ class _DeriveDemoState extends State<_DeriveDemo>
           child: Text(
             l10n.demoInventory,
             style: theme.textTheme.titleMedium?.copyWith(
-              fontFamily: AppTheme.display,
+              fontFamily: AppTheme.displayOf(context),
               fontSize: 16,
               fontWeight: FontWeight.w700,
               color: theme.colorScheme.primary,
@@ -334,7 +336,7 @@ class _DeriveDemoState extends State<_DeriveDemo>
           child: Text(
             l10n.demoShoppingDerived,
             style: theme.textTheme.titleMedium?.copyWith(
-              fontFamily: AppTheme.display,
+              fontFamily: AppTheme.displayOf(context),
               fontSize: 16,
               fontWeight: FontWeight.w700,
               color: theme.colorScheme.primary,
@@ -519,8 +521,9 @@ class _PriceLineDemoState extends State<_PriceLineDemo>
                           ?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
                   const SizedBox(width: 10),
                   Text(
-                    formatMoney(1240, 'EGP', Localizations.localeOf(context)),
-                    style: theme.textTheme.titleLarge?.copyWith(
+                    formatMoney(1240, kCurrencyEgp, Localizations.localeOf(context)),
+                    style: AppTheme.tabular(theme.textTheme.titleLarge)
+                        .copyWith(
                       color: theme.colorScheme.primary,
                       fontWeight: FontWeight.w700,
                     ),
@@ -614,7 +617,7 @@ class _InviteStamp extends StatelessWidget {
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 26, vertical: 18),
           decoration: BoxDecoration(
-            border: Border.all(color: AppTheme.gold, width: 1),
+            border: Border.all(color: AppTheme.accent, width: 1),
             borderRadius: BorderRadius.circular(6),
             color: theme.colorScheme.surfaceContainerLow,
           ),

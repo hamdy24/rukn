@@ -12,8 +12,8 @@ void main() {
       await queue.clear();
       expect(await queue.pendingCount(), 0);
 
-      await queue.enqueue({'op': 'checkout', 'item_id': 'i1', 'price': 10});
-      await queue.enqueue({'op': 'toggle', 'item_id': 'i2'});
+      await queue.enqueue({'op': kOpCheckout, 'item_id': 'i1', 'price': 10});
+      await queue.enqueue({'op': kOpToggle, 'item_id': 'i2'});
       expect(await queue.pendingCount(), 2);
 
       await queue.clear();
@@ -35,6 +35,12 @@ void main() {
       expect(isNetworkError('Connection closed before full header was received'),
           isTrue);
       expect(isNetworkError('operation timeout'), isTrue);
+      expect(
+          isNetworkError(
+              'ClientException: No address associated with host example.com'),
+          isTrue);
+      expect(isNetworkError('No address associated with host example.com'),
+          isTrue);
     });
 
     test('business errors are not queued', () {

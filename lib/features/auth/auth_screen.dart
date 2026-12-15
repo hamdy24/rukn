@@ -1,8 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/widgets/input_field.dart';
 import '../../core/widgets/ledger_art.dart';
+import '../../core/widgets/toast.dart';
+import '../../l10n/generated/app_localizations.dart';
 import 'auth_providers.dart';
+
+/// Marker inside the raw Supabase auth error text that means the email and
+/// password pair did not match. Kept in one place so the comparison never
+/// spells out the server message inline.
+const _kInvalidLoginCredentialsMarker = 'Invalid login';
 
 /// Email/password sign-in and sign-up (FR-AUTH-01).
 class AuthScreen extends ConsumerStatefulWidget {
@@ -57,7 +65,7 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
   /// Maps raw auth errors to copy a person can act on (U5c).
   static String _humanize(Object e) {
     final raw = e.toString();
-    if (raw.contains('Invalid login')) {
+    if (raw.contains(_kInvalidLoginCredentialsMarker)) {
       return 'Email or password is incorrect.';
     }
     return 'Something went wrong — check your connection and try again.';
@@ -76,8 +84,10 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
     try {
       await ref.read(authRepositoryProvider).resetPassword(email: email);
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Reset link sent to $email')),
+      AppToast.show(
+        context,
+        AppLocalizations.of(context).authResetSent(email),
+        tone: ToastTone.success,
       );
     } catch (e) {
       if (mounted) setState(() => _error = _humanize(e));
@@ -121,20 +131,20 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
                     color: Theme.of(context).colorScheme.outline,
                   ),
                   const SizedBox(height: 28),
-                  TextFormField(
+                  InputField(
+                    label: 'Email',
                     controller: _emailController,
                     keyboardType: TextInputType.emailAddress,
                     autofillHints: const [AutofillHints.email],
-                    decoration: const InputDecoration(labelText: 'Email'),
                     validator: (v) =>
                         v != null && v.contains('@') ? null : 'Enter a valid email',
                   ),
                   const SizedBox(height: 16),
-                  TextFormField(
+                  InputField(
+                    label: 'Password',
                     controller: _passwordController,
                     obscureText: true,
                     autofillHints: const [AutofillHints.password],
-                    decoration: const InputDecoration(labelText: 'Password'),
                     validator: (v) => v != null && v.length >= 6
                         ? null
                         : 'At least 6 characters',

@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/widgets/app_dialog.dart';
+import '../../core/widgets/toast.dart';
+import '../../l10n/generated/app_localizations.dart';
 import 'categories_providers.dart';
 import 'category.dart';
 
@@ -68,15 +71,20 @@ class ManageCategoriesDialog extends ConsumerWidget {
   }
 
   Future<void> _add(BuildContext context, WidgetRef ref) async {
-    final name = await _prompt(context, title: 'New category', initial: '');
+    final l10n = AppLocalizations.of(context);
+    final name = await _prompt(
+      context,
+      title: l10n.newCategoryTitle,
+      initial: '',
+    );
     if (!context.mounted || name == null || name.trim().isEmpty) return;
-    final messenger = ScaffoldMessenger.of(context);
     try {
       await ref
           .read(categoriesRepositoryProvider)
           .create(spaceId: spaceId, name: name);
     } catch (e) {
-      messenger.showSnackBar(SnackBar(content: Text('$e')));
+      if (!context.mounted) return;
+      AppToast.show(context, '$e', tone: ToastTone.error);
     }
   }
 
@@ -85,20 +93,21 @@ class ManageCategoriesDialog extends ConsumerWidget {
     WidgetRef ref,
     Category category,
   ) async {
+    final l10n = AppLocalizations.of(context);
     final name = await _prompt(
       context,
-      title: 'Rename category',
+      title: l10n.renameCategoryTitle,
       initial: category.name,
     );
     if (!context.mounted || name == null || name.trim().isEmpty) return;
     if (name.trim() == category.name) return;
-    final messenger = ScaffoldMessenger.of(context);
     try {
       await ref
           .read(categoriesRepositoryProvider)
           .rename(categoryId: category.id, name: name);
     } catch (e) {
-      messenger.showSnackBar(SnackBar(content: Text('$e')));
+      if (!context.mounted) return;
+      AppToast.show(context, '$e', tone: ToastTone.error);
     }
   }
 
@@ -107,11 +116,11 @@ class ManageCategoriesDialog extends ConsumerWidget {
     WidgetRef ref,
     Category category,
   ) async {
-    final messenger = ScaffoldMessenger.of(context);
     try {
       await ref.read(categoriesRepositoryProvider).delete(category.id);
     } catch (e) {
-      messenger.showSnackBar(SnackBar(content: Text('$e')));
+      if (!context.mounted) return;
+      AppToast.show(context, '$e', tone: ToastTone.error);
     }
   }
 
@@ -120,27 +129,14 @@ class ManageCategoriesDialog extends ConsumerWidget {
     required String title,
     required String initial,
   }) {
-    final controller = TextEditingController(text: initial);
-    return showDialog<String>(
+    final l10n = AppLocalizations.of(context);
+    return AppDialog.prompt(
       context: context,
-      builder: (dialogContext) => AlertDialog(
-        title: Text(title),
-        content: TextField(
-          controller: controller,
-          autofocus: true,
-          decoration: const InputDecoration(labelText: 'Name'),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(dialogContext),
-            child: const Text('Cancel'),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(dialogContext, controller.text),
-            child: const Text('Save'),
-          ),
-        ],
-      ),
+      title: title,
+      fieldLabel: l10n.nameLabel,
+      confirmLabel: l10n.save,
+      cancelLabel: l10n.cancel,
+      initial: initial,
     );
   }
 
