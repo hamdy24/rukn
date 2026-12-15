@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
+import '../l10n/locale_codes.dart';
+
 /// Central formatting utility (PR #1 review): every money, date and
 /// quantity string the app renders comes from here, so the design's digit
 /// and layout rules (D-010 / D-011 / D-015) live in one core place.
@@ -36,22 +38,25 @@ String formatDate(DateTime dateTime, Locale locale) =>
 String formatMonthDay(DateTime dateTime) =>
     DateFormat.MMMd('en_US').format(dateTime.toLocal());
 
-/// Card range label: `Sep – Dec 2026`, or `Dec 2025 – Feb 2026` when the
-/// ends fall in different years (design: `Sep – Dec 2026`).
+/// Card range label: EN `Sep – Dec 2026`, or `Dec 2025 – Feb 2026` when
+/// the ends fall in different years (design: `Sep – Dec 2026`). The AR
+/// design omits the year for a same-year range (`سبتمبر – ديسمبر`) — Stage 8
+/// copy pass follows the design; cross-year ranges keep both years.
 String formatMonthRange(DateTime first, DateTime last, Locale locale) {
   final localeTag = locale.toString();
   final firstMonth = DateFormat.MMM(localeTag).format(first.toLocal());
   final lastMonth = DateFormat.MMM(localeTag).format(last.toLocal());
   if (first.year == last.year) {
-    return '$firstMonth – $lastMonth '
-        '${DateFormat.y(localeTag).format(last.toLocal())}';
+    return locale.languageCode == kLocaleAr
+        ? '$firstMonth – $lastMonth'
+        : '$firstMonth – $lastMonth '
+              '${DateFormat.y(localeTag).format(last.toLocal())}';
   }
   return '$firstMonth ${DateFormat.y(localeTag).format(first.toLocal())} – '
       '$lastMonth ${DateFormat.y(localeTag).format(last.toLocal())}';
 }
 
 /// Quantity without trailing-zero noise: `2`, `1.5` (never `2.0`).
-String formatQuantity(num quantity) =>
-    quantity == quantity.roundToDouble()
-        ? quantity.toInt().toString()
-        : '$quantity';
+String formatQuantity(num quantity) => quantity == quantity.roundToDouble()
+    ? quantity.toInt().toString()
+    : '$quantity';
