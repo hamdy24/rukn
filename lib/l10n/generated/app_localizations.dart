@@ -128,22 +128,28 @@ abstract class AppLocalizations {
   /// **'Next'**
   String get walkNext;
 
-  /// No description provided for @walkOpenHome.
+  /// No description provided for @walkGetStarted.
   ///
   /// In en, this message translates to:
-  /// **'Open my home'**
-  String get walkOpenHome;
+  /// **'Get Started'**
+  String get walkGetStarted;
+
+  /// Walkthrough dot-indicator accessibility label
+  ///
+  /// In en, this message translates to:
+  /// **'Step {n} of 4'**
+  String walkStep(int n);
 
   /// No description provided for @walk1Title.
   ///
   /// In en, this message translates to:
-  /// **'Your home’s corner'**
+  /// **'Welcome to Rukn'**
   String get walk1Title;
 
   /// No description provided for @walk1Body.
   ///
   /// In en, this message translates to:
-  /// **'Rukn keeps what you have, what you need, and what it cost — one ledger both of you trust.'**
+  /// **'One calm, shared record for what is at home, what needs buying, and what you paid—built for couples, families, and flatmates.'**
   String get walk1Body;
 
   /// No description provided for @walk2Title.
@@ -155,86 +161,548 @@ abstract class AppLocalizations {
   /// No description provided for @walk2Body.
   ///
   /// In en, this message translates to:
-  /// **'Anything out of stock or running low lands on the shopping list by itself. No negotiating over chat.'**
+  /// **'Mark an item as Low Stock or Out of Stock and it appears on your Shopping List automatically—even without internet.'**
   String get walk2Body;
 
   /// No description provided for @walk3Title.
   ///
   /// In en, this message translates to:
-  /// **'The ledger never forgets'**
+  /// **'A ledger that never forgets'**
   String get walk3Title;
 
   /// No description provided for @walk3Body.
   ///
   /// In en, this message translates to:
-  /// **'Every checkout records the real price you paid — totals build from what you actually paid.'**
+  /// **'Record actual prices at checkout to build a permanent purchase history and spot price changes over time.'**
   String get walk3Body;
 
   /// No description provided for @walk4Title.
   ///
   /// In en, this message translates to:
-  /// **'Share the corner'**
+  /// **'Share your household'**
   String get walk4Title;
 
   /// No description provided for @walk4Body.
   ///
   /// In en, this message translates to:
-  /// **'Send your invite code. Your partner joins and both of you shop from the same list. Free, forever.'**
+  /// **'Create a Space for your home, invite family or flatmates, and coordinate shopping with equal capabilities for everyone.'**
   String get walk4Body;
 
-  /// No description provided for @demoInventory.
+  /// No description provided for @walkMockSharedHome.
   ///
   /// In en, this message translates to:
-  /// **'Inventory'**
-  String get demoInventory;
+  /// **'Shared Home'**
+  String get walkMockSharedHome;
 
-  /// No description provided for @demoShoppingDerived.
+  /// No description provided for @walkMockMembers.
   ///
   /// In en, this message translates to:
-  /// **'Shopping — derived'**
-  String get demoShoppingDerived;
+  /// **'3 members'**
+  String get walkMockMembers;
 
-  /// No description provided for @demoBread.
+  /// No description provided for @walkMockPantry.
   ///
   /// In en, this message translates to:
-  /// **'Bread'**
-  String get demoBread;
+  /// **'Pantry'**
+  String get walkMockPantry;
 
-  /// No description provided for @demoMilk.
+  /// No description provided for @walkMockMarket.
   ///
   /// In en, this message translates to:
-  /// **'Milk'**
-  String get demoMilk;
+  /// **'Market'**
+  String get walkMockMarket;
 
-  /// No description provided for @demoDetergent.
+  /// No description provided for @walkMockLedger.
   ///
   /// In en, this message translates to:
-  /// **'Detergent'**
-  String get demoDetergent;
+  /// **'Ledger'**
+  String get walkMockLedger;
 
-  /// No description provided for @demoChartCaption.
+  /// No description provided for @walkMockMilk.
   ///
   /// In en, this message translates to:
-  /// **'Milk — last 5 checkouts'**
-  String get demoChartCaption;
+  /// **'Whole Milk · 2L'**
+  String get walkMockMilk;
 
-  /// No description provided for @demoThisMonth.
+  /// No description provided for @walkMockDairyPantry.
   ///
   /// In en, this message translates to:
-  /// **'This month'**
-  String get demoThisMonth;
+  /// **'Dairy · Pantry'**
+  String get walkMockDairyPantry;
 
-  /// No description provided for @demoInviteCode.
+  /// No description provided for @walkMockOutOfStock.
   ///
   /// In en, this message translates to:
-  /// **'INVITE CODE'**
-  String get demoInviteCode;
+  /// **'OUT OF STOCK'**
+  String get walkMockOutOfStock;
 
-  /// No description provided for @demoPartnerJoins.
+  /// No description provided for @walkMockOliveOil.
   ///
   /// In en, this message translates to:
-  /// **'Your partner joins with this code'**
-  String get demoPartnerJoins;
+  /// **'Olive Oil · 1L'**
+  String get walkMockOliveOil;
+
+  /// No description provided for @walkMockLowLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Pantry · 0.2 L left'**
+  String get walkMockLowLeft;
+
+  /// No description provided for @walkMockLowStock.
+  ///
+  /// In en, this message translates to:
+  /// **'LOW STOCK'**
+  String get walkMockLowStock;
+
+  /// No description provided for @walkMockListReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Shopping List · 2 items ready'**
+  String get walkMockListReady;
+
+  /// No description provided for @walkMockAuto.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto'**
+  String get walkMockAuto;
+
+  /// No description provided for @walkMockPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid at checkout'**
+  String get walkMockPaid;
+
+  /// No description provided for @walkMockSpaceName.
+  ///
+  /// In en, this message translates to:
+  /// **'Al-Mansour Home'**
+  String get walkMockSpaceName;
+
+  /// No description provided for @walkMockSpaceLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Household Space · EGP'**
+  String get walkMockSpaceLine;
+
+  /// No description provided for @walkMockEqual.
+  ///
+  /// In en, this message translates to:
+  /// **'Equal Access'**
+  String get walkMockEqual;
+
+  /// No description provided for @walkMockInvite.
+  ///
+  /// In en, this message translates to:
+  /// **'+ Invite member'**
+  String get walkMockInvite;
+
+  /// No description provided for @authBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get authBack;
+
+  /// No description provided for @showPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Show password'**
+  String get showPassword;
+
+  /// No description provided for @hidePassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide password'**
+  String get hidePassword;
+
+  /// No description provided for @authOr.
+  ///
+  /// In en, this message translates to:
+  /// **'or'**
+  String get authOr;
+
+  /// No description provided for @authComingSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming soon'**
+  String get authComingSoon;
+
+  /// No description provided for @authGoogleSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Google Sign-In'**
+  String get authGoogleSignIn;
+
+  /// No description provided for @authGoogleSignUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Google Sign-Up'**
+  String get authGoogleSignUp;
+
+  /// No description provided for @authErrTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong'**
+  String get authErrTitle;
+
+  /// No description provided for @authErrBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Please try again in a moment.'**
+  String get authErrBody;
+
+  /// No description provided for @authSignInHead.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome back'**
+  String get authSignInHead;
+
+  /// No description provided for @authSignInSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to open your shared household Space.'**
+  String get authSignInSub;
+
+  /// No description provided for @authSignInAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign In'**
+  String get authSignInAction;
+
+  /// No description provided for @authSignInBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'Signing in…'**
+  String get authSignInBusy;
+
+  /// No description provided for @authEmailLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Email address'**
+  String get authEmailLabel;
+
+  /// No description provided for @authEmailHint.
+  ///
+  /// In en, this message translates to:
+  /// **'omar@almansour.home'**
+  String get authEmailHint;
+
+  /// No description provided for @authPwLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get authPwLabel;
+
+  /// No description provided for @authPwHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your password'**
+  String get authPwHint;
+
+  /// No description provided for @authForgotLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot password?'**
+  String get authForgotLink;
+
+  /// No description provided for @authErrEmailInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid email address, like omar@almansour.home.'**
+  String get authErrEmailInvalid;
+
+  /// No description provided for @authErrEmailRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Email address is required.'**
+  String get authErrEmailRequired;
+
+  /// No description provided for @authErrPwRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Password is required.'**
+  String get authErrPwRequired;
+
+  /// No description provided for @authWrongCreds.
+  ///
+  /// In en, this message translates to:
+  /// **'Email or password didn’t match'**
+  String get authWrongCreds;
+
+  /// No description provided for @authWrongCredsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Double-check your details or reset your password below.'**
+  String get authWrongCredsBody;
+
+  /// No description provided for @authFailTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t sign you in right now'**
+  String get authFailTitle;
+
+  /// No description provided for @authFailBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Something interrupted the sign-in request. Please try again in a moment.'**
+  String get authFailBody;
+
+  /// No description provided for @authOfflineTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No internet connection'**
+  String get authOfflineTitle;
+
+  /// No description provided for @authOfflineSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Signing in needs a connection once. After that, Rukn works offline in the supermarket.'**
+  String get authOfflineSignIn;
+
+  /// No description provided for @authNewHere.
+  ///
+  /// In en, this message translates to:
+  /// **'New to Rukn?'**
+  String get authNewHere;
+
+  /// No description provided for @authCreateAccountLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Create an account'**
+  String get authCreateAccountLink;
+
+  /// No description provided for @authSignUpTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Create Account'**
+  String get authSignUpTitle;
+
+  /// No description provided for @authSignUpHead.
+  ///
+  /// In en, this message translates to:
+  /// **'Join your household'**
+  String get authSignUpHead;
+
+  /// No description provided for @authSignUpSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Create your account to start or join a shared Space.'**
+  String get authSignUpSub;
+
+  /// No description provided for @authFullNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Full name'**
+  String get authFullNameLabel;
+
+  /// No description provided for @authFullNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Layla Al-Mansour'**
+  String get authFullNameHint;
+
+  /// No description provided for @authRegEmailHint.
+  ///
+  /// In en, this message translates to:
+  /// **'layla@almansour.home'**
+  String get authRegEmailHint;
+
+  /// No description provided for @authRegPwHint.
+  ///
+  /// In en, this message translates to:
+  /// **'At least 8 characters'**
+  String get authRegPwHint;
+
+  /// No description provided for @authPw2Label.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm password'**
+  String get authPw2Label;
+
+  /// No description provided for @authPw2Hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Re-enter password'**
+  String get authPw2Hint;
+
+  /// No description provided for @authSignUpAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Create Account'**
+  String get authSignUpAction;
+
+  /// No description provided for @authSignUpBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'Creating account…'**
+  String get authSignUpBusy;
+
+  /// No description provided for @authErrEmailShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid email address.'**
+  String get authErrEmailShort;
+
+  /// No description provided for @authErrWeakPw.
+  ///
+  /// In en, this message translates to:
+  /// **'Use at least 8 characters with a mix of letters and numbers.'**
+  String get authErrWeakPw;
+
+  /// No description provided for @authErrMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Passwords do not match. Check both fields.'**
+  String get authErrMismatch;
+
+  /// No description provided for @authCreatedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Account created!'**
+  String get authCreatedTitle;
+
+  /// No description provided for @authCreatedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Next: confirm your email to open your household Space.'**
+  String get authCreatedBody;
+
+  /// No description provided for @authOpenConfirmation.
+  ///
+  /// In en, this message translates to:
+  /// **'Open confirmation'**
+  String get authOpenConfirmation;
+
+  /// No description provided for @authOfflineSignUpTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Network unavailable'**
+  String get authOfflineSignUpTitle;
+
+  /// No description provided for @authOfflineSignUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect to the internet to create your account.'**
+  String get authOfflineSignUp;
+
+  /// No description provided for @authHasAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Already have an account?'**
+  String get authHasAccount;
+
+  /// No description provided for @authSignInLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get authSignInLink;
+
+  /// No description provided for @authForgotTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Password Recovery'**
+  String get authForgotTitle;
+
+  /// No description provided for @authForgotHead.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset your password'**
+  String get authForgotHead;
+
+  /// No description provided for @authForgotSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the email linked to your Rukn account and we’ll send a reset link.'**
+  String get authForgotSub;
+
+  /// No description provided for @authSendReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Send Reset Link'**
+  String get authSendReset;
+
+  /// No description provided for @authSending.
+  ///
+  /// In en, this message translates to:
+  /// **'Sending…'**
+  String get authSending;
+
+  /// No description provided for @authResetSentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset email sent'**
+  String get authResetSentTitle;
+
+  /// No description provided for @authResetSentPrefix.
+  ///
+  /// In en, this message translates to:
+  /// **'We sent a password reset link to'**
+  String get authResetSentPrefix;
+
+  /// No description provided for @authResendReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Resend reset email'**
+  String get authResendReset;
+
+  /// No description provided for @authBackToSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to Sign In'**
+  String get authBackToSignIn;
+
+  /// No description provided for @authResetResent.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset email resent. Please check your inbox.'**
+  String get authResetResent;
+
+  /// No description provided for @authOfflineForgot.
+  ///
+  /// In en, this message translates to:
+  /// **'No internet connection. Connect to send a reset email.'**
+  String get authOfflineForgot;
+
+  /// No description provided for @authConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm Email'**
+  String get authConfirmTitle;
+
+  /// No description provided for @authConfirmHead.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your inbox'**
+  String get authConfirmHead;
+
+  /// No description provided for @authConfirmPrefix.
+  ///
+  /// In en, this message translates to:
+  /// **'We sent a confirmation link to'**
+  String get authConfirmPrefix;
+
+  /// No description provided for @authConfirmSuffix.
+  ///
+  /// In en, this message translates to:
+  /// **'. Open the link to activate your account.'**
+  String get authConfirmSuffix;
+
+  /// No description provided for @authResendConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Resend confirmation email'**
+  String get authResendConfirm;
+
+  /// No description provided for @authConfirmResent.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmation email resent. Check your inbox or spam folder.'**
+  String get authConfirmResent;
+
+  /// No description provided for @authConfirmResendErr.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t resend right now. Check your connection and try again.'**
+  String get authConfirmResendErr;
 
   /// No description provided for @stampIn.
   ///
@@ -1022,6 +1490,12 @@ abstract class AppLocalizations {
   /// **'Enter a Space name (at least 2 characters).'**
   String get spaceNameError;
 
+  /// No description provided for @spaceNameEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Space name cannot be empty.'**
+  String get spaceNameEmpty;
+
   /// No description provided for @currencyLabel.
   ///
   /// In en, this message translates to:
@@ -1045,6 +1519,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'US Dollar'**
   String get currencyUsdName;
+
+  /// No description provided for @editSpace.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Space'**
+  String get editSpace;
+
+  /// No description provided for @editAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get editAction;
+
+  /// No description provided for @saveChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'Save Changes'**
+  String get saveChanges;
+
+  /// No description provided for @currencyChangeNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Changing currency applies to new purchases only.'**
+  String get currencyChangeNote;
+
+  /// No description provided for @editSpaceSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Space details updated.'**
+  String get editSpaceSaved;
+
+  /// Edit Space currency-change confirmation dialog title
+  ///
+  /// In en, this message translates to:
+  /// **'Change Space currency to {currency}?'**
+  String currencyChangeDialogTitle(String currency);
+
+  /// No description provided for @currencyDlgBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'Historical purchases will remain recorded in '**
+  String get currencyDlgBefore;
+
+  /// No description provided for @currencyDlgMiddle.
+  ///
+  /// In en, this message translates to:
+  /// **' and will not be converted or rewritten. New checkouts will use '**
+  String get currencyDlgMiddle;
+
+  /// No description provided for @currencyDlgAfter.
+  ///
+  /// In en, this message translates to:
+  /// **'.'**
+  String get currencyDlgAfter;
+
+  /// No description provided for @currencyChangeConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm Change'**
+  String get currencyChangeConfirm;
 
   /// Create Space success view headline
   ///
@@ -1286,6 +1820,18 @@ abstract class AppLocalizations {
   /// **'Invitation code copied'**
   String get codeCopied;
 
+  /// No description provided for @shareInvitation.
+  ///
+  /// In en, this message translates to:
+  /// **'Share Invitation'**
+  String get shareInvitation;
+
+  /// Text handed to share_plus from Invite Members
+  ///
+  /// In en, this message translates to:
+  /// **'Join my Rukn Space {name}! Use the invitation code {code} under Join Space in Rukn.'**
+  String shareInviteText(String name, String code);
+
   /// No description provided for @spaceNotFoundTitle.
   ///
   /// In en, this message translates to:
@@ -1352,11 +1898,143 @@ abstract class AppLocalizations {
   /// **'{name} purchased'**
   String itemPurchased(String name);
 
+  /// No description provided for @invTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Inventory'**
+  String get invTitle;
+
+  /// Inventory header subtitle: space name + total item count
+  ///
+  /// In en, this message translates to:
+  /// **'{space} · {count,plural, =1{1 item} other{{count} items}}'**
+  String invSubtitle(String space, int count);
+
+  /// No description provided for @invAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get invAdd;
+
+  /// No description provided for @invCategories.
+  ///
+  /// In en, this message translates to:
+  /// **'Categories'**
+  String get invCategories;
+
+  /// No description provided for @invSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search items...'**
+  String get invSearchHint;
+
+  /// No description provided for @invSortStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get invSortStatus;
+
+  /// First category filter chip on Inventory
+  ///
+  /// In en, this message translates to:
+  /// **'All ({count})'**
+  String invAllChip(int count);
+
+  /// Pending-sync banner on Inventory (offline queue depth)
+  ///
+  /// In en, this message translates to:
+  /// **'{count,plural, =1{1 change queued for sync} other{{count} changes queued for sync}}'**
+  String invQueuedSync(int count);
+
+  /// No description provided for @offlineOk.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline OK'**
+  String get offlineOk;
+
+  /// No description provided for @statusInStock.
+  ///
+  /// In en, this message translates to:
+  /// **'In Stock'**
+  String get statusInStock;
+
+  /// No description provided for @statusLowStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Low Stock'**
+  String get statusLowStock;
+
+  /// No description provided for @statusOutOfStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Out of Stock'**
+  String get statusOutOfStock;
+
+  /// No description provided for @onShoppingList.
+  ///
+  /// In en, this message translates to:
+  /// **'On Shopping List'**
+  String get onShoppingList;
+
+  /// No description provided for @notOnShopping.
+  ///
+  /// In en, this message translates to:
+  /// **'Not on Shopping'**
+  String get notOnShopping;
+
+  /// Item row subtitle segment when a unit is set
+  ///
+  /// In en, this message translates to:
+  /// **'Qty: {qty} {unit}'**
+  String invQtyPart(String qty, String unit);
+
+  /// Item row subtitle segment without a unit
+  ///
+  /// In en, this message translates to:
+  /// **'Qty: {qty}'**
+  String invQtyPartBare(String qty);
+
+  /// No description provided for @invEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your inventory is empty'**
+  String get invEmptyTitle;
+
+  /// No description provided for @invEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Add household items to start tracking stock and building your shopping list automatically.'**
+  String get invEmptyBody;
+
+  /// No description provided for @invNoSearchTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching items'**
+  String get invNoSearchTitle;
+
+  /// No description provided for @invNoSearchBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Try another item name or clear your search filter.'**
+  String get invNoSearchBody;
+
+  /// Empty state when the selected category has no items
+  ///
+  /// In en, this message translates to:
+  /// **'No items in {name}'**
+  String invNoCatTitle(String name);
+
   /// Checkout was queued for replay while offline
   ///
   /// In en, this message translates to:
   /// **'Offline — {name} saved, will sync when back online'**
   String offlineSavedQueued(String name);
+
+  /// No description provided for @invNoCatBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Items assigned to {name} will appear here.'**
+  String invNoCatBody(String name);
 
   /// No description provided for @addItemTitle.
   ///
@@ -1364,23 +2042,11 @@ abstract class AppLocalizations {
   /// **'Add item'**
   String get addItemTitle;
 
-  /// No description provided for @itemNameLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Item name'**
-  String get itemNameLabel;
-
   /// No description provided for @add.
   ///
   /// In en, this message translates to:
   /// **'Add'**
   String get add;
-
-  /// No description provided for @save.
-  ///
-  /// In en, this message translates to:
-  /// **'Save'**
-  String get save;
 
   /// No description provided for @nameLabel.
   ///
@@ -1429,6 +2095,1026 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Maadi Apartment'**
   String get spaceNameHint;
+
+  /// No description provided for @addFirstItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Add First Item'**
+  String get addFirstItem;
+
+  /// No description provided for @hintInvToggle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the status pill to cycle Out → Low → In — anything not In lands on the Shopping List. Tap a row to open item details.'**
+  String get hintInvToggle;
+
+  /// No description provided for @uncategorized.
+  ///
+  /// In en, this message translates to:
+  /// **'Uncategorized'**
+  String get uncategorized;
+
+  /// No description provided for @addTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Inventory Item'**
+  String get addTitle;
+
+  /// No description provided for @editTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Item'**
+  String get editTitle;
+
+  /// No description provided for @itemDetailsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Item Details'**
+  String get itemDetailsTitle;
+
+  /// No description provided for @itemNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Item name'**
+  String get itemNameLabel;
+
+  /// No description provided for @itemNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g., Greek Yogurt'**
+  String get itemNameHint;
+
+  /// No description provided for @itemNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Item name is required.'**
+  String get itemNameRequired;
+
+  /// No description provided for @itemNameEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Item name cannot be empty.'**
+  String get itemNameEmpty;
+
+  /// No description provided for @categoryFieldLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get categoryFieldLabel;
+
+  /// No description provided for @manageAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage'**
+  String get manageAction;
+
+  /// No description provided for @quantityLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity'**
+  String get quantityLabel;
+
+  /// No description provided for @unitLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Unit'**
+  String get unitLabel;
+
+  /// No description provided for @thresholdLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Low-stock threshold'**
+  String get thresholdLabel;
+
+  /// Helper under the threshold field (echoes the entered qty/unit)
+  ///
+  /// In en, this message translates to:
+  /// **'At or below {qty} {unit}, item moves to Low Stock & Shopping List.'**
+  String thresholdHelper(String qty, String unit);
+
+  /// No description provided for @priorityFieldLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Priority'**
+  String get priorityFieldLabel;
+
+  /// No description provided for @priorityUrgentLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Urgent'**
+  String get priorityUrgentLabel;
+
+  /// No description provided for @priorityEssentialLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Essential'**
+  String get priorityEssentialLabel;
+
+  /// No description provided for @priorityOptionalLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional'**
+  String get priorityOptionalLabel;
+
+  /// No description provided for @saveItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Save Item'**
+  String get saveItem;
+
+  /// Add-item success banner when a category was picked
+  ///
+  /// In en, this message translates to:
+  /// **'{name} saved to {category}.'**
+  String itemSavedTo(String name, String category);
+
+  /// Add-item success banner without a category
+  ///
+  /// In en, this message translates to:
+  /// **'{name} saved.'**
+  String itemSaved(String name);
+
+  /// No description provided for @savedOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved locally. Will sync when back online.'**
+  String get savedOffline;
+
+  /// No description provided for @saveItemFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t save item right now. Try again.'**
+  String get saveItemFailed;
+
+  /// No description provided for @saveChangesFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t save changes. Try again.'**
+  String get saveChangesFailed;
+
+  /// No description provided for @changesSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes saved.'**
+  String get changesSaved;
+
+  /// No description provided for @currentQtyLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Current quantity'**
+  String get currentQtyLabel;
+
+  /// No description provided for @decreaseQty.
+  ///
+  /// In en, this message translates to:
+  /// **'Decrease quantity'**
+  String get decreaseQty;
+
+  /// No description provided for @increaseQty.
+  ///
+  /// In en, this message translates to:
+  /// **'Increase quantity'**
+  String get increaseQty;
+
+  /// No description provided for @shoppingNoticeA.
+  ///
+  /// In en, this message translates to:
+  /// **'Included on the Shopping List automatically while status is '**
+  String get shoppingNoticeA;
+
+  /// No description provided for @shoppingNoticeB.
+  ///
+  /// In en, this message translates to:
+  /// **' or '**
+  String get shoppingNoticeB;
+
+  /// No description provided for @lastPurchaseLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Last purchase · Price history'**
+  String get lastPurchaseLabel;
+
+  /// No description provided for @deleteItemAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Item'**
+  String get deleteItemAction;
+
+  /// In-page delete confirmation body on Item Details
+  ///
+  /// In en, this message translates to:
+  /// **'Removes this item from {space}’s inventory. Past purchase records remain in History.'**
+  String deleteItemBody(String space);
+
+  /// No description provided for @deleteAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get deleteAction;
+
+  /// No description provided for @itemNotFoundTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Item not found'**
+  String get itemNotFoundTitle;
+
+  /// No description provided for @itemNotFoundBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This item may have been deleted, or it no longer belongs to this Space.'**
+  String get itemNotFoundBody;
+
+  /// No description provided for @goBackInventory.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to Inventory'**
+  String get goBackInventory;
+
+  /// No description provided for @newAction.
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get newAction;
+
+  /// No description provided for @categoriesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Categories'**
+  String get categoriesTitle;
+
+  /// Category card item count
+  ///
+  /// In en, this message translates to:
+  /// **'{count,plural, =1{1 item} other{{count} items}}'**
+  String catItemsCount(int count);
+
+  /// No description provided for @editCategoryTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit {name}'**
+  String editCategoryTooltip(String name);
+
+  /// No description provided for @deleteCategoryTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {name}'**
+  String deleteCategoryTooltip(String name);
+
+  /// No description provided for @addEditCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Add or Edit Category'**
+  String get addEditCategory;
+
+  /// No description provided for @categoryNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Category name'**
+  String get categoryNameLabel;
+
+  /// No description provided for @iconColorLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Icon & color'**
+  String get iconColorLabel;
+
+  /// No description provided for @categoryNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Category name is required.'**
+  String get categoryNameRequired;
+
+  /// Delete confirmation body when items still use the category
+  ///
+  /// In en, this message translates to:
+  /// **'{count,plural, =1{1 item currently uses this category. Move or edit that item first, or confirm if you want to remove the category label.} other{{count} items currently use this category. Move or edit those items first, or confirm if you want to remove the category label.}}'**
+  String catDeleteUsedBody(int count);
+
+  /// No description provided for @catDeleteEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'No items use this category. Deleting it will remove it from your Space.'**
+  String get catDeleteEmptyBody;
+
+  /// No description provided for @deleteCategoryAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Category'**
+  String get deleteCategoryAction;
+
+  /// No description provided for @offlineQueuedSnackbar.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline — will sync when back online'**
+  String get offlineQueuedSnackbar;
+
+  /// No description provided for @save.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get save;
+
+  /// No description provided for @shopTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Shopping List'**
+  String get shopTitle;
+
+  /// B5 list header subtitle under the title
+  ///
+  /// In en, this message translates to:
+  /// **'{space} · Auto-derived'**
+  String shopSubtitle(String space);
+
+  /// No description provided for @derivedBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Derived'**
+  String get derivedBadge;
+
+  /// Summary-card sub-line urgent count
+  ///
+  /// In en, this message translates to:
+  /// **'{count,plural, =1{1 Urgent} other{{count} Urgent}}'**
+  String shopUrgentCount(int count);
+
+  /// No description provided for @tapAnyItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap any item to checkout'**
+  String get tapAnyItem;
+
+  /// B5 shopping filter chip
+  ///
+  /// In en, this message translates to:
+  /// **'All ({count})'**
+  String shopAllChip(int count);
+
+  /// B5 shopping filter chip
+  ///
+  /// In en, this message translates to:
+  /// **'Urgent ({count})'**
+  String shopUrgentChip(int count);
+
+  /// B5 shopping filter chip
+  ///
+  /// In en, this message translates to:
+  /// **'Out of Stock ({count})'**
+  String shopOutChip(int count);
+
+  /// B5 shopping filter chip
+  ///
+  /// In en, this message translates to:
+  /// **'Low Stock ({count})'**
+  String shopLowChip(int count);
+
+  /// B5 item-card meta line; design's numeric threshold omitted (no column)
+  ///
+  /// In en, this message translates to:
+  /// **'Remaining: {remaining} · Why: {why}'**
+  String shopCardMeta(String remaining, String why);
+
+  /// B5 pending-sync banner (queue count)
+  ///
+  /// In en, this message translates to:
+  /// **'{count,plural, =1{1 purchase queued for sync} other{{count} purchases queued for sync}}'**
+  String shopQueuedSync(int count);
+
+  /// No description provided for @shopEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything is stocked'**
+  String get shopEmptyTitle;
+
+  /// No description provided for @shopEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Items appear here automatically when their inventory status becomes LOW STOCK or OUT OF STOCK.'**
+  String get shopEmptyBody;
+
+  /// No description provided for @reviewInventory.
+  ///
+  /// In en, this message translates to:
+  /// **'Review Inventory'**
+  String get reviewInventory;
+
+  /// No description provided for @checkoutItemLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Checkout Item'**
+  String get checkoutItemLabel;
+
+  /// Checkout sheet item meta; design's threshold omitted (no column)
+  ///
+  /// In en, this message translates to:
+  /// **'{category} · Current: {current}'**
+  String checkoutMeta(String category, String current);
+
+  /// No description provided for @actualPurchasePrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Actual Purchase Price'**
+  String get actualPurchasePrice;
+
+  /// No description provided for @priceInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid purchase price greater than 0.'**
+  String get priceInvalid;
+
+  /// Checkout sheet quantity-bought label
+  ///
+  /// In en, this message translates to:
+  /// **'Qty Bought ({unit})'**
+  String qtyBoughtWithUnit(String unit);
+
+  /// Checkout sheet updated remaining-quantity label
+  ///
+  /// In en, this message translates to:
+  /// **'Updated Qty ({unit})'**
+  String updatedQtyWithUnit(String unit);
+
+  /// No description provided for @qtyInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter qty > 0.'**
+  String get qtyInvalid;
+
+  /// No description provided for @resultingStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Resulting Inventory Status'**
+  String get resultingStatus;
+
+  /// No description provided for @leavesShoppingList.
+  ///
+  /// In en, this message translates to:
+  /// **'Leaves Shopping List'**
+  String get leavesShoppingList;
+
+  /// No description provided for @confirmPurchase.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm Purchase'**
+  String get confirmPurchase;
+
+  /// No description provided for @checkoutOfflineBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Network unavailable. Purchase will save locally and sync automatically.'**
+  String get checkoutOfflineBanner;
+
+  /// No description provided for @checkoutFailBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not record purchase. Please try again.'**
+  String get checkoutFailBanner;
+
+  /// Post-checkout confirmation (no B5 purchase-summary screen in approved scope)
+  ///
+  /// In en, this message translates to:
+  /// **'{name} purchased'**
+  String purchasedSnackbar(String name);
+
+  /// No description provided for @arrangeByCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Group by category'**
+  String get arrangeByCategory;
+
+  /// No description provided for @arrangeByPriority.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort by priority'**
+  String get arrangeByPriority;
+
+  /// Item details load failure
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load item: {error}'**
+  String loadFailedItem(String error);
+
+  /// Categories screen load failure
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load categories: {error}'**
+  String loadFailedCategories(String error);
+
+  /// Activity feed load failure
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load activity: {error}'**
+  String loadFailedActivity(String error);
+
+  /// No description provided for @langNameEnglish.
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get langNameEnglish;
+
+  /// No description provided for @langNameArabic.
+  ///
+  /// In en, this message translates to:
+  /// **'العربية'**
+  String get langNameArabic;
+
+  /// No description provided for @aboutBrand.
+  ///
+  /// In en, this message translates to:
+  /// **'Rukn (ركن)'**
+  String get aboutBrand;
+
+  /// Home space list load failure
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load spaces: {error}'**
+  String loadFailedSpaces(String error);
+
+  /// Home inventory items load failure
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load items: {error}'**
+  String loadFailedItems(String error);
+
+  /// No description provided for @catEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No categories yet.'**
+  String get catEmptyTitle;
+
+  /// No description provided for @noSpaceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No space yet'**
+  String get noSpaceTitle;
+
+  /// No description provided for @invNoSpaceBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Inventory lives inside a space. Create your home’s corner or join your partner’s first.'**
+  String get invNoSpaceBody;
+
+  /// No description provided for @openSpacesAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Open spaces'**
+  String get openSpacesAction;
+
+  /// No description provided for @activityLatest50.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest 50 events'**
+  String get activityLatest50;
+
+  /// No description provided for @activityToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get activityToday;
+
+  /// No description provided for @activityYesterday.
+  ///
+  /// In en, this message translates to:
+  /// **'Yesterday'**
+  String get activityYesterday;
+
+  /// No description provided for @activityNoTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No activity yet'**
+  String get activityNoTitle;
+
+  /// No description provided for @activityNoBody.
+  ///
+  /// In en, this message translates to:
+  /// **'When household members add, edit, or purchase items in this Space, a chronological record appears here.'**
+  String get activityNoBody;
+
+  /// No description provided for @openInventory.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Inventory'**
+  String get openInventory;
+
+  /// No description provided for @activityNoSpaceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No Space selected'**
+  String get activityNoSpaceTitle;
+
+  /// No description provided for @activityNoSpaceBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity is scoped to an active household Space. Choose or create a Space to view its record.'**
+  String get activityNoSpaceBody;
+
+  /// No description provided for @chooseSpace.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose Space'**
+  String get chooseSpace;
+
+  /// No description provided for @eventAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'{actor} added {item}'**
+  String eventAdded(String actor, String item);
+
+  /// No description provided for @eventEdited.
+  ///
+  /// In en, this message translates to:
+  /// **'{actor} changed {item} to {status}'**
+  String eventEdited(String actor, String item, String status);
+
+  /// No description provided for @eventPurchased.
+  ///
+  /// In en, this message translates to:
+  /// **'{actor} purchased {item}'**
+  String eventPurchased(String actor, String item);
+
+  /// No description provided for @eventMemberJoined.
+  ///
+  /// In en, this message translates to:
+  /// **'{actor} joined {space}'**
+  String eventMemberJoined(String actor, String space);
+
+  /// No description provided for @eventRemovedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Item removed from inventory'**
+  String get eventRemovedNote;
+
+  /// No description provided for @equalMemberNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Equal household member'**
+  String get equalMemberNote;
+
+  /// No description provided for @showingUpTo50.
+  ///
+  /// In en, this message translates to:
+  /// **'Showing up to 50 most recent events for {space}.'**
+  String showingUpTo50(String space);
+
+  /// No description provided for @notificationsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get notificationsTitle;
+
+  /// No description provided for @notificationsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal preferences for {name}'**
+  String notificationsSubtitle(String name);
+
+  /// No description provided for @priorityFilter.
+  ///
+  /// In en, this message translates to:
+  /// **'Priority Filter'**
+  String get priorityFilter;
+
+  /// No description provided for @urgentOnlyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'URGENT-only notifications'**
+  String get urgentOnlyTitle;
+
+  /// No description provided for @urgentOnlyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Suppresses non-urgent events. Refers to item purchase priority (URGENT), not stock status.'**
+  String get urgentOnlyBody;
+
+  /// No description provided for @mutePerSpace.
+  ///
+  /// In en, this message translates to:
+  /// **'Mute per Space'**
+  String get mutePerSpace;
+
+  /// No description provided for @independent.
+  ///
+  /// In en, this message translates to:
+  /// **'Independent'**
+  String get independent;
+
+  /// No description provided for @activeNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Active notifications'**
+  String get activeNotifications;
+
+  /// No description provided for @muted.
+  ///
+  /// In en, this message translates to:
+  /// **'Muted'**
+  String get muted;
+
+  /// No description provided for @muteInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Muting silences alerts for that Space only. You remain an equal household member and still see all activity in the feed.'**
+  String get muteInfo;
+
+  /// No description provided for @pushTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Push Notifications'**
+  String get pushTitle;
+
+  /// No description provided for @planned.
+  ///
+  /// In en, this message translates to:
+  /// **'Planned'**
+  String get planned;
+
+  /// No description provided for @pushBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Push delivery is a planned future capability and is not required to use Rukn. When available, it will cover these four events:'**
+  String get pushBody;
+
+  /// No description provided for @pushItemAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Item added'**
+  String get pushItemAdded;
+
+  /// No description provided for @pushItemEdited.
+  ///
+  /// In en, this message translates to:
+  /// **'Item edited'**
+  String get pushItemEdited;
+
+  /// No description provided for @pushItemPurchased.
+  ///
+  /// In en, this message translates to:
+  /// **'Item purchased'**
+  String get pushItemPurchased;
+
+  /// No description provided for @pushMemberJoined.
+  ///
+  /// In en, this message translates to:
+  /// **'Member joined'**
+  String get pushMemberJoined;
+
+  /// No description provided for @prefsSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Preferences saved to your account.'**
+  String get prefsSaved;
+
+  /// No description provided for @prefSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save preference. Check connection and try again.'**
+  String get prefSaveFailed;
+
+  /// No description provided for @settingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settingsTitle;
+
+  /// No description provided for @settingsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Account & personal preferences'**
+  String get settingsSubtitle;
+
+  /// No description provided for @accountGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get accountGroup;
+
+  /// No description provided for @emailPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Email & Password'**
+  String get emailPassword;
+
+  /// No description provided for @editProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Profile'**
+  String get editProfile;
+
+  /// No description provided for @googleSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Google Sign-In'**
+  String get googleSignIn;
+
+  /// No description provided for @preferencesGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Preferences'**
+  String get preferencesGroup;
+
+  /// No description provided for @language.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get language;
+
+  /// No description provided for @appearance.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance'**
+  String get appearance;
+
+  /// No description provided for @notificationPrefs.
+  ///
+  /// In en, this message translates to:
+  /// **'Notification Preferences'**
+  String get notificationPrefs;
+
+  /// No description provided for @activeHouseholdSpace.
+  ///
+  /// In en, this message translates to:
+  /// **'Active Household Space'**
+  String get activeHouseholdSpace;
+
+  /// No description provided for @manageSpaceBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage Space name, currency & members'**
+  String get manageSpaceBody;
+
+  /// No description provided for @aboutRukn.
+  ///
+  /// In en, this message translates to:
+  /// **'About Rukn'**
+  String get aboutRukn;
+
+  /// No description provided for @aboutBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared household inventory & price ledger'**
+  String get aboutBody;
+
+  /// No description provided for @signOutTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out of Rukn?'**
+  String get signOutTitle;
+
+  /// No description provided for @signOutBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You will be signed out on this device. Your account, household Spaces, and purchase history remain safely preserved.'**
+  String get signOutBody;
+
+  /// No description provided for @signOutBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'Signing out...'**
+  String get signOutBusy;
+
+  /// No description provided for @languageAppearance.
+  ///
+  /// In en, this message translates to:
+  /// **'Language & Theme'**
+  String get languageAppearance;
+
+  /// No description provided for @personalPrefs.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal app preferences'**
+  String get personalPrefs;
+
+  /// No description provided for @langEnglishBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Left-to-right (LTR) layout'**
+  String get langEnglishBody;
+
+  /// No description provided for @langArabicBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Switches interface to Arabic RTL'**
+  String get langArabicBody;
+
+  /// No description provided for @themeLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get themeLight;
+
+  /// No description provided for @themeDark.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get themeDark;
+
+  /// No description provided for @themeSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'System'**
+  String get themeSystem;
+
+  /// No description provided for @themeLightBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Warm cream & deep sage'**
+  String get themeLightBody;
+
+  /// No description provided for @themeDarkBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Deep neutral dark theme'**
+  String get themeDarkBody;
+
+  /// No description provided for @themeSystemBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow device appearance'**
+  String get themeSystemBody;
+
+  /// No description provided for @profileTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get profileTitle;
+
+  /// No description provided for @profilePhotoPlanned.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile photo upload: Planned'**
+  String get profilePhotoPlanned;
+
+  /// No description provided for @accountDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Account Details'**
+  String get accountDetails;
+
+  /// No description provided for @displayName.
+  ///
+  /// In en, this message translates to:
+  /// **'Display Name'**
+  String get displayName;
+
+  /// No description provided for @signInMethod.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign-in Method'**
+  String get signInMethod;
+
+  /// No description provided for @householdSpaces.
+  ///
+  /// In en, this message translates to:
+  /// **'Household Spaces'**
+  String get householdSpaces;
+
+  /// No description provided for @spaceNamesBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Space names & currencies are managed in Spaces.'**
+  String get spaceNamesBody;
+
+  /// No description provided for @openSpaces.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Spaces'**
+  String get openSpaces;
+
+  /// No description provided for @nameEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Display name cannot be empty.'**
+  String get nameEmpty;
+
+  /// No description provided for @emailIdentifier.
+  ///
+  /// In en, this message translates to:
+  /// **'Email (Account Identifier)'**
+  String get emailIdentifier;
+
+  /// No description provided for @emailReadonlyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Email changes are not supported in this version.'**
+  String get emailReadonlyBody;
+
+  /// No description provided for @profileSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile updated successfully.'**
+  String get profileSaved;
+
+  /// No description provided for @profileFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save profile. Please try again.'**
+  String get profileFailed;
+
+  /// No description provided for @someone.
+  ///
+  /// In en, this message translates to:
+  /// **'Someone'**
+  String get someone;
 }
 
 class _AppLocalizationsDelegate

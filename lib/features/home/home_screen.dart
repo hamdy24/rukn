@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../core/l10n/locale_provider.dart';
 import '../../core/offline/offline_queue.dart';
 import '../../core/routing/app_routes.dart';
 import '../../core/theme/app_theme.dart';
@@ -10,12 +9,10 @@ import '../../core/utils/formatter.dart';
 import '../../core/widgets/badge.dart';
 import '../../core/widgets/button.dart';
 import '../../core/widgets/card.dart';
-import '../../core/widgets/chip.dart';
 import '../../core/widgets/ledger_art.dart';
 import '../../core/widgets/mistara.dart';
 import '../../core/widgets/nav_dock.dart';
 import '../../l10n/generated/app_localizations.dart';
-import '../auth/auth_providers.dart';
 import '../categories/categories_providers.dart';
 import '../categories/category.dart';
 import '../inventory/inventory_item.dart';
@@ -26,29 +23,24 @@ import '../spaces/space_model.dart';
 import '../spaces/spaces_providers.dart';
 import '../spaces/spaces_screen.dart';
 
-/// Entries of the interim masthead gear popup (until Settings lands).
-enum _MastheadMenu { language, signOut }
-
-/// Dismissal flag for the Home "needed items" hint, persisted in prefs.
-const _kHintHomeNeededFlag = 'hint_home_needed';
-
 /// One-shot count of replay-pending offline writes for the sync pill
 /// (the queue exposes no stream — read when Home mounts, per B1 pill).
 final _queuedOpsProvider = FutureProvider.autoDispose<int>(
   (ref) => ref.watch(offlineQueueProvider).pendingCount(),
 );
 
+/// Prefs flag: the "needed items" hint shows once, then dismisses for good.
+const _kHintHomeNeededFlag = 'hint_home_needed';
+
 /// Home = the canonical B4 "Home Dashboard": space-switch masthead with
 /// sync pill and header actions, the emerald Market-Run summary card
 /// (derived from Low & Out of Stock), Recently Updated cards, and
 /// Household Updates. Responsive by D-012 — gutters and constraints only.
 ///
-/// Interim affordances kept alive until their stages land (Feature
-/// Impact Register): the gear carries the language/sign-out popup (moves
-/// to Settings in Stage 7 "home header cleanup"), the masthead opens the
-/// B3 quick-switch sheet (Stage 6; "Manage all" inside it opens Spaces),
-/// the Replay-intro row stays until Settings exists (J-10 "keep both"),
-/// and the B1 bell keeps Activity one tap away (J-20).
+/// Affordances (Feature Impact Register): the gear opens the B8 Settings
+/// screen (Stage 7; language / sign-out / replay-intro moved there, J-10…12),
+/// the masthead opens the B3 quick-switch sheet (Stage 6; "Manage all"
+/// inside it opens Spaces), and the B1 bell keeps Activity one tap away (J-20).
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
 
@@ -119,246 +111,246 @@ class HomeScreen extends ConsumerWidget {
     final scheme = theme.colorScheme;
 
     return Scaffold(
-      body: ListView(
-        // Dock clearance (design page `pb-24`): last section ends above
-        // the floating pill, scaling with the system inset.
-        padding: EdgeInsets.only(bottom: NavDock.clearanceOf(context)),
-        children: [
-          // Masthead: space quick-switch + sync pill + bell + gear.
-          Padding(
-            padding: const EdgeInsets.fromLTRB(
-              AppTheme.pageMargin,
-              AppTheme.gutterLg,
-              AppTheme.pageMargin,
-              0,
-            ),
-            child: _Masthead(
-              space: activeSpace,
-              memberLabel: activeSpace == null
-                  ? null
-                  : members == null
-                  ? activeSpace.currency
-                  : '${l10n.membersCount(members.length)} · '
-                        '${activeSpace.currency}',
-              queued: queued,
-              onSwitchSpace: () => showSpaceSwitchSheet(context),
-              onActivity: () => context.push(AppRoutes.activity),
-              onLanguage: () => ref.read(localeProvider.notifier).toggle(),
-              onSignOut: () => ref.read(authRepositoryProvider).signOut(),
-            ),
-          ),
-          if (activeSpace == null)
-            // No space yet: the empty/loading/error answer takes the
-            // content slot (there is nothing to switch to or summarize).
-            spacesSnap.hasError
-                ? Padding(
-                    padding: const EdgeInsets.fromLTRB(
-                      AppTheme.pageMargin,
-                      10,
-                      AppTheme.pageMargin,
-                      6,
-                    ),
-                    child: Text(
-                      'Could not load spaces: ${spacesSnap.error}',
-                      style: theme.textTheme.bodyMedium?.copyWith(
-                        color: scheme.onSurfaceVariant,
-                      ),
-                    ),
-                  )
-                : !spacesSnap.hasValue
-                ? const _SkeletonRows()
-                : Padding(
-                    padding: _sectionInsets,
-                    child: EmptyLedger(
-                      art: const CornerArt(),
-                      title: l10n.emptyCornerTitle,
-                      body: l10n.emptyCornerBody,
-                      action: FilledButton(
-                        onPressed: () => context.push(AppRoutes.spaces),
-                        child: Text(l10n.createOrJoinSpace),
-                      ),
-                    ),
-                  )
-          else ...[
-            DismissibleHint(
-              flagKey: _kHintHomeNeededFlag,
-              message: l10n.hintNeeded,
-            ),
-            if (itemsSnap.hasError)
-              Padding(
-                padding: const EdgeInsets.fromLTRB(
-                  AppTheme.pageMargin,
-                  10,
-                  AppTheme.pageMargin,
-                  6,
-                ),
-                child: Text(
-                  'Could not load items: ${itemsSnap.error}',
-                  style: theme.textTheme.bodyMedium?.copyWith(
-                    color: scheme.onSurfaceVariant,
-                  ),
-                ),
-              )
-            else if (!itemsSnap.hasValue)
-              const _SkeletonRows()
-            else ...[
-              // Market-Run summary card (derived basket + status counts).
-              Padding(
-                padding: _sectionInsets,
-                child: _MarketRunCard(
-                  money: formatMoney(
-                    estimatedBasketTotal(needed),
-                    activeSpace.currency,
-                    Localizations.localeOf(context),
-                  ),
-                  readyCount: needed.length,
-                  inStock: inStock,
-                  lowStock: lowStock,
-                  outOfStock: outOfStock,
-                  onOpenList: () => context.go(AppRoutes.shopping),
-                  onOpenInventory: () => context.go(AppRoutes.inventory),
-                ),
+      // Status-bar finding (Stage 7): the masthead sits at the top edge
+      // once the AppBar is gone, so lift it out of the system status bar.
+      body: SafeArea(
+        child: ListView(
+          // Dock clearance (design page `pb-24`): last section ends above
+          // the floating pill, scaling with the system inset.
+          padding: EdgeInsets.only(bottom: NavDock.clearanceOf(context)),
+          children: [
+            // Masthead: space quick-switch + sync pill + bell + gear.
+            Padding(
+              padding: const EdgeInsets.fromLTRB(
+                AppTheme.pageMargin,
+                AppTheme.gutterLg,
+                AppTheme.pageMargin,
+                0,
               ),
-
-              // Recently Updated.
-              if (recentTop.isNotEmpty)
+              child: _Masthead(
+                space: activeSpace,
+                memberLabel: activeSpace == null
+                    ? null
+                    : members == null
+                    ? activeSpace.currency
+                    : '${l10n.membersCount(members.length)} · '
+                          '${activeSpace.currency}',
+                queued: queued,
+                onSwitchSpace: () => showSpaceSwitchSheet(context),
+                onActivity: () => context.push(AppRoutes.activity),
+                onSettings: () => context.push(AppRoutes.settings),
+              ),
+            ),
+            if (activeSpace == null)
+              // No space yet: the empty/loading/error answer takes the
+              // content slot (there is nothing to switch to or summarize).
+              spacesSnap.hasError
+                  ? Padding(
+                      padding: const EdgeInsets.fromLTRB(
+                        AppTheme.pageMargin,
+                        10,
+                        AppTheme.pageMargin,
+                        6,
+                      ),
+                      child: Text(
+                        l10n.loadFailedSpaces('${spacesSnap.error}'),
+                        style: theme.textTheme.bodyMedium?.copyWith(
+                          color: scheme.onSurfaceVariant,
+                        ),
+                      ),
+                    )
+                  : !spacesSnap.hasValue
+                  ? const _SkeletonRows()
+                  : Padding(
+                      padding: _sectionInsets,
+                      child: EmptyLedger(
+                        art: const CornerArt(),
+                        title: l10n.emptyCornerTitle,
+                        body: l10n.emptyCornerBody,
+                        action: FilledButton(
+                          onPressed: () => context.push(AppRoutes.spaces),
+                          child: Text(l10n.createOrJoinSpace),
+                        ),
+                      ),
+                    )
+            else ...[
+              DismissibleHint(
+                flagKey: _kHintHomeNeededFlag,
+                message: l10n.hintNeeded,
+              ),
+              if (itemsSnap.hasError)
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(
+                    AppTheme.pageMargin,
+                    10,
+                    AppTheme.pageMargin,
+                    6,
+                  ),
+                  child: Text(
+                    l10n.loadFailedItems('${itemsSnap.error}'),
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      color: scheme.onSurfaceVariant,
+                    ),
+                  ),
+                )
+              else if (!itemsSnap.hasValue)
+                const _SkeletonRows()
+              else ...[
+                // Market-Run summary card (derived basket + status counts).
                 Padding(
                   padding: _sectionInsets,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        children: [
-                          Expanded(
-                            child: Text(
-                              l10n.recentlyUpdated,
-                              style: theme.textTheme.headlineMedium?.copyWith(
-                                color: scheme.onSurface,
-                              ),
-                            ),
-                          ),
-                          InkWell(
-                            onTap: () => context.go(AppRoutes.inventory),
-                            child: Padding(
-                              padding: const EdgeInsets.symmetric(vertical: 4),
+                  child: _MarketRunCard(
+                    money: formatMoney(
+                      estimatedBasketTotal(needed),
+                      activeSpace.currency,
+                      Localizations.localeOf(context),
+                    ),
+                    readyCount: needed.length,
+                    inStock: inStock,
+                    lowStock: lowStock,
+                    outOfStock: outOfStock,
+                    onOpenList: () => context.go(AppRoutes.shopping),
+                    onOpenInventory: () => context.go(AppRoutes.inventory),
+                  ),
+                ),
+
+                // Recently Updated.
+                if (recentTop.isNotEmpty)
+                  Padding(
+                    padding: _sectionInsets,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          children: [
+                            Expanded(
                               child: Text(
-                                l10n.viewAllCount(items.length),
-                                style: theme.textTheme.labelSmall?.copyWith(
-                                  color: scheme.primary,
+                                l10n.recentlyUpdated,
+                                style: theme.textTheme.headlineMedium?.copyWith(
+                                  color: scheme.onSurface,
                                 ),
                               ),
                             ),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: AppTheme.gutterSm),
-                      for (final item in recentTop) ...[
-                        LedgerCard(
-                          variant: LedgerCardVariant.elevated,
-                          // Interim target: the B4 ItemDetails surface
-                          // arrives with the inventory stage.
-                          onTap: () => context.go(AppRoutes.inventory),
-                          children: [
-                            Row(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Expanded(
-                                  child: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: [
-                                      Text(
-                                        item.name,
-                                        maxLines: 1,
-                                        overflow: TextOverflow.ellipsis,
-                                        style: theme.textTheme.titleMedium
-                                            ?.copyWith(color: scheme.onSurface),
-                                      ),
-                                      Text(
-                                        _recentSubtitle(l10n, categories, item),
-                                        maxLines: 2,
-                                        overflow: TextOverflow.ellipsis,
-                                        style: theme.textTheme.bodySmall
-                                            ?.copyWith(
-                                              color: scheme.onSurfaceVariant,
-                                            ),
-                                      ),
-                                    ],
+                            InkWell(
+                              onTap: () => context.go(AppRoutes.inventory),
+                              child: Padding(
+                                padding: const EdgeInsets.symmetric(
+                                  vertical: 4,
+                                ),
+                                child: Text(
+                                  l10n.viewAllCount(items.length),
+                                  style: theme.textTheme.labelSmall?.copyWith(
+                                    color: scheme.primary,
                                   ),
                                 ),
-                                const SizedBox(width: AppTheme.gutterSm),
-                                _statusBadge(l10n, item.stockStatus),
-                              ],
+                              ),
                             ),
                           ],
                         ),
                         const SizedBox(height: AppTheme.gutterSm),
-                      ],
-                    ],
-                  ),
-                ),
-
-              // Household Updates (activity feed restyled; only rendered
-              // once events exist, so the section never shows an empty box).
-              if (activity.isNotEmpty)
-                Padding(
-                  padding: _sectionInsets,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        l10n.householdUpdates,
-                        style: theme.textTheme.headlineMedium?.copyWith(
-                          color: scheme.onSurface,
-                        ),
-                      ),
-                      const SizedBox(height: AppTheme.gutterSm),
-                      LedgerCard(
-                        variant: LedgerCardVariant.interactive,
-                        padding: const EdgeInsets.all(AppTheme.gutterMd),
-                        children: [
-                          Column(
-                            mainAxisSize: MainAxisSize.min,
+                        for (final item in recentTop) ...[
+                          LedgerCard(
+                            variant: LedgerCardVariant.elevated,
+                            // Interim target: the B4 ItemDetails surface
+                            // arrives with the inventory stage.
+                            onTap: () => context.go(AppRoutes.inventory),
                             children: [
-                              for (var i = 0; i < activity.length; i++)
-                                _ActivityRow(
-                                  first: i == 0,
-                                  tinted: i.isOdd,
-                                  initial: switch (displayNameOf(
-                                    activity[i].actorId,
-                                  )) {
-                                    '' => null,
-                                    final name =>
-                                      name.characters.first.toUpperCase(),
-                                  },
-                                  message: activity[i].message,
-                                  timeLabel: _timeAgo(
-                                    context,
-                                    activity[i].createdAt,
+                              Row(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Expanded(
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        Text(
+                                          item.name,
+                                          maxLines: 1,
+                                          overflow: TextOverflow.ellipsis,
+                                          style: theme.textTheme.titleMedium
+                                              ?.copyWith(
+                                                color: scheme.onSurface,
+                                              ),
+                                        ),
+                                        Text(
+                                          _recentSubtitle(
+                                            l10n,
+                                            categories,
+                                            item,
+                                          ),
+                                          maxLines: 2,
+                                          overflow: TextOverflow.ellipsis,
+                                          style: theme.textTheme.bodySmall
+                                              ?.copyWith(
+                                                color: scheme.onSurfaceVariant,
+                                              ),
+                                        ),
+                                      ],
+                                    ),
                                   ),
-                                ),
+                                  const SizedBox(width: AppTheme.gutterSm),
+                                  _statusBadge(l10n, item.stockStatus),
+                                ],
+                              ),
                             ],
                           ),
+                          const SizedBox(height: AppTheme.gutterSm),
                         ],
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
-                ),
 
-              // Interim: Replay intro until Settings exists (J-10).
-              Padding(
-                padding: _sectionInsets,
-                child: _LinkRow(
-                  icon: Icons.info_outline,
-                  title: l10n.replayTitle,
-                  subtitle: l10n.replaySubtitle,
-                  onTap: () => context.go(AppRoutes.welcome),
-                ),
-              ),
+                // Household Updates (activity feed restyled; only rendered
+                // once events exist, so the section never shows an empty box).
+                if (activity.isNotEmpty)
+                  Padding(
+                    padding: _sectionInsets,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          l10n.householdUpdates,
+                          style: theme.textTheme.headlineMedium?.copyWith(
+                            color: scheme.onSurface,
+                          ),
+                        ),
+                        const SizedBox(height: AppTheme.gutterSm),
+                        LedgerCard(
+                          variant: LedgerCardVariant.interactive,
+                          padding: const EdgeInsets.all(AppTheme.gutterMd),
+                          children: [
+                            Column(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                for (var i = 0; i < activity.length; i++)
+                                  _ActivityRow(
+                                    first: i == 0,
+                                    tinted: i.isOdd,
+                                    initial: switch (displayNameOf(
+                                      activity[i].actorId,
+                                    )) {
+                                      '' => null,
+                                      final name =>
+                                        name.characters.first.toUpperCase(),
+                                    },
+                                    message: activity[i].message,
+                                    timeLabel: _timeAgo(
+                                      context,
+                                      activity[i].createdAt,
+                                    ),
+                                  ),
+                              ],
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+              ],
             ],
           ],
-        ],
+        ),
       ),
     );
   }
@@ -435,8 +427,7 @@ class _Masthead extends StatelessWidget {
     required this.queued,
     required this.onSwitchSpace,
     required this.onActivity,
-    required this.onLanguage,
-    required this.onSignOut,
+    required this.onSettings,
   });
 
   final Space? space;
@@ -444,15 +435,13 @@ class _Masthead extends StatelessWidget {
   final int queued;
   final VoidCallback onSwitchSpace;
   final VoidCallback onActivity;
-  final VoidCallback onLanguage;
-  final VoidCallback onSignOut;
+  final VoidCallback onSettings;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final l10n = AppLocalizations.of(context);
     final scheme = theme.colorScheme;
-    final pending = queued > 0;
     return Row(
       children: [
         Expanded(
@@ -463,7 +452,7 @@ class _Masthead extends StatelessWidget {
               padding: const EdgeInsets.symmetric(vertical: 4),
               child: Row(
                 children: [
-                  const _SpaceAvatar(),
+                  const RuknBrandDisc(),
                   const SizedBox(width: AppTheme.gutterSm),
                   Expanded(
                     child: Column(
@@ -509,16 +498,7 @@ class _Masthead extends StatelessWidget {
           ),
         ),
         const SizedBox(width: AppTheme.gutterSm),
-        QuietPill(
-          label: pending ? l10n.syncQueued(queued) : l10n.synced,
-          background: pending
-              ? scheme.secondaryContainer
-              : scheme.primaryContainer,
-          foreground: pending
-              ? scheme.onSecondaryContainer
-              : scheme.onPrimaryContainer,
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-        ),
+        _SyncPill(queued: queued),
         const SizedBox(width: AppTheme.gutterXs),
         _HeaderIcon(
           icon: Icons.notifications_outlined,
@@ -527,28 +507,12 @@ class _Masthead extends StatelessWidget {
           onTap: onActivity,
         ),
         const SizedBox(width: AppTheme.gutterXs),
-        // Interim: the gear carries the language/sign-out menu until the
-        // Settings screen lands (Stage 7 "home header cleanup").
-        PopupMenuButton<_MastheadMenu>(
-          onSelected: (value) {
-            if (value == _MastheadMenu.language) {
-              onLanguage();
-            } else {
-              onSignOut();
-            }
-          },
-          itemBuilder: (_) => [
-            PopupMenuItem(
-              value: _MastheadMenu.language,
-              child: Text(l10n.languageToggle),
-            ),
-            PopupMenuItem(
-              value: _MastheadMenu.signOut,
-              child: Text(l10n.signOut),
-            ),
-          ],
+        // Stage 7: the gear opens the real B8 Settings screen (J-11 / J-20);
+        // language and sign-out moved there with the replay intro (J-10).
+        GestureDetector(
+          onTap: onSettings,
           child: Tooltip(
-            message: l10n.moreOptions,
+            message: l10n.settingsTitle,
             child: _HeaderIconSurface(
               child: Icon(Icons.settings, size: 20, color: scheme.onSurface),
             ),
@@ -609,71 +573,39 @@ class _HeaderIcon extends StatelessWidget {
   }
 }
 
-/// The Rukn mark (rounded square + arc) painted from the logo SVG so no
-/// untracked asset file is needed; strokes follow the theme container
-/// tokens (mint/peach in light, dark equivalents in dark mode).
-class _SpaceAvatar extends StatelessWidget {
-  const _SpaceAvatar();
+/// Sync pill: `Synced` (primary-container) or `N Queued`
+/// (secondary-container) once offline writes are replay-pending (B1
+/// states; the app has no connectivity signal, so only the queue is
+/// observable — see OfflineQueue).
+class _SyncPill extends StatelessWidget {
+  const _SyncPill({required this.queued});
+
+  final int queued;
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
+    final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context);
+    final pending = queued > 0;
+    final scheme = theme.colorScheme;
     return Container(
-      width: 40,
-      height: 40,
-      decoration: BoxDecoration(color: scheme.primary, shape: BoxShape.circle),
-      child: CustomPaint(
-        painter: _RuknMarkPainter(
-          square: scheme.primaryContainer,
-          arc: scheme.secondaryContainer,
+      constraints: const BoxConstraints(minHeight: 36),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        color: pending ? scheme.secondaryContainer : scheme.primaryContainer,
+        borderRadius: BorderRadius.circular(AppTheme.radiusFull),
+      ),
+      child: Text(
+        pending ? l10n.syncQueued(queued) : l10n.synced,
+        style: theme.textTheme.labelSmall?.copyWith(
+          color: pending
+              ? scheme.onSecondaryContainer
+              : scheme.onPrimaryContainer,
         ),
       ),
     );
   }
-}
-
-class _RuknMarkPainter extends CustomPainter {
-  const _RuknMarkPainter({required this.square, required this.arc});
-
-  final Color square;
-  final Color arc;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    // Logo viewBox is 32; the design renders it at 20px inside the 40px
-    // avatar — one scale (strokes included), centered.
-    final side = size.width < size.height ? size.width : size.height;
-    final rendered = side * 0.5;
-    canvas.translate((size.width - rendered) / 2, (size.height - rendered) / 2);
-    canvas.scale(rendered / 32);
-
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(
-        const Rect.fromLTWH(5, 5, 22, 22),
-        const Radius.circular(8.5),
-      ),
-      Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 2.5
-        ..color = square,
-    );
-
-    final arcPath = Path()
-      ..moveTo(12, 20)
-      ..cubicTo(12, 15.5817, 15.5817, 12, 20, 12);
-    canvas.drawPath(
-      arcPath,
-      Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 3
-        ..strokeCap = StrokeCap.round
-        ..color = arc,
-    );
-  }
-
-  @override
-  bool shouldRepaint(_RuknMarkPainter old) =>
-      old.square != square || old.arc != arc;
 }
 
 /// Emerald Market-Run summary card (`card-action`): derived total +
@@ -889,58 +821,6 @@ class _ActivityRow extends StatelessWidget {
             ),
           ),
         ],
-      ),
-    );
-  }
-}
-
-/// Ruled navigation row (interim Replay-intro entry, J-10).
-class _LinkRow extends StatelessWidget {
-  const _LinkRow({
-    required this.icon,
-    required this.title,
-    required this.subtitle,
-    required this.onTap,
-  });
-
-  final IconData icon;
-  final String title;
-  final String subtitle;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return InkWell(
-      onTap: onTap,
-      child: Container(
-        // Horizontal inset comes from the section gutter; only the
-        // vertical padding and hairline live here.
-        padding: const EdgeInsets.symmetric(vertical: 14),
-        decoration: BoxDecoration(
-          border: Border(bottom: BorderSide(color: theme.colorScheme.outline)),
-        ),
-        child: Row(
-          children: [
-            Icon(icon, size: 22, color: theme.colorScheme.onSurfaceVariant),
-            const SizedBox(width: 14),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(title, style: theme.textTheme.titleMedium),
-                  Text(
-                    subtitle,
-                    style: theme.textTheme.bodySmall?.copyWith(
-                      color: theme.colorScheme.onSurfaceVariant,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            const FlowChevron(),
-          ],
-        ),
       ),
     );
   }
