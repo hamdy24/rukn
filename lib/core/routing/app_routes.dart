@@ -28,12 +28,17 @@ abstract final class AppRoutes {
   static const spacesCreate = '/spaces/create';
   static const spacesJoin = '/spaces/join';
   static const spaceDetailsPattern = '/spaces/details/:$spaceIdParam';
+  static const spaceEditPattern =
+      '/spaces/details/:$spaceIdParam/edit';
   static const spaceInvitePattern =
       '/spaces/details/:$spaceIdParam/invite';
   static const spaceMembershipPattern =
       '/spaces/details/:$spaceIdParam/membership';
 
   static String spaceDetails(String spaceId) => '/spaces/details/$spaceId';
+
+  static String spaceEdit(String spaceId) =>
+      '/spaces/details/$spaceId/edit';
 
   static String spaceInvite(String spaceId) =>
       '/spaces/details/$spaceId/invite';
@@ -50,4 +55,16 @@ abstract final class AppRoutes {
       '/history/record/$historyId';
 
   static String historyPriceItem(String itemId) => '/history/price/$itemId';
+
+  // Inventory sub-surfaces (B4) — pushed over the shell, no dock.
+  static const inventoryAdd = '/inventory/add';
+  static const inventoryCategories = '/inventory/categories';
+  static const inventoryItemPattern = '/inventory/item/:$itemIdParam';
+  static const inventoryItemEditPattern =
+      '/inventory/item/:$itemIdParam/edit';
+
+  static String inventoryItem(String itemId) => '/inventory/item/$itemId';
+
+  static String inventoryItemEdit(String itemId) =>
+      '/inventory/item/$itemId/edit';
 }

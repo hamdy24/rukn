@@ -7,10 +7,8 @@ enum StockStatus {
   const StockStatus(this.value);
   final String value;
 
-  static StockStatus fromValue(String v) => values.firstWhere(
-        (s) => s.value == v,
-        orElse: () => inStock,
-      );
+  static StockStatus fromValue(String v) =>
+      values.firstWhere((s) => s.value == v, orElse: () => inStock);
 }
 
 /// Buy priority (FR-INV-01).
@@ -22,10 +20,8 @@ enum Priority {
   const Priority(this.value);
   final String value;
 
-  static Priority fromValue(String v) => values.firstWhere(
-        (p) => p.value == v,
-        orElse: () => essential,
-      );
+  static Priority fromValue(String v) =>
+      values.firstWhere((p) => p.value == v, orElse: () => essential);
 }
 
 /// Household inventory item — field set per FR-INV-01.
@@ -70,12 +66,12 @@ class InventoryItem {
 
   /// 1-tap toggle cycle (FR-INV-03).
   InventoryItem get nextStatus => copyWith(
-        stockStatus: switch (stockStatus) {
-          StockStatus.inStock => StockStatus.lowStock,
-          StockStatus.lowStock => StockStatus.outOfStock,
-          StockStatus.outOfStock => StockStatus.inStock,
-        },
-      );
+    stockStatus: switch (stockStatus) {
+      StockStatus.inStock => StockStatus.lowStock,
+      StockStatus.lowStock => StockStatus.outOfStock,
+      StockStatus.outOfStock => StockStatus.inStock,
+    },
+  );
 
   /// Needed on the shopping list (FR-SHP-01).
   bool get isNeeded =>
@@ -96,68 +92,66 @@ class InventoryItem {
     String? lastPurchasedUnit,
     DateTime? lastPurchasedDate,
     String? notes,
-  }) =>
-      InventoryItem(
-        itemId: itemId,
-        spaceId: spaceId,
-        name: name ?? this.name,
-        categoryId: categoryId ?? this.categoryId,
-        stockStatus: stockStatus ?? this.stockStatus,
-        priority: priority ?? this.priority,
-        remainingQuantity: remainingQuantity ?? this.remainingQuantity,
-        remainingUnit: remainingUnit ?? this.remainingUnit,
-        neededQuantity: neededQuantity ?? this.neededQuantity,
-        neededUnit: neededUnit ?? this.neededUnit,
-        lastPurchasedPrice: lastPurchasedPrice ?? this.lastPurchasedPrice,
-        lastPurchasedQuantity:
-            lastPurchasedQuantity ?? this.lastPurchasedQuantity,
-        lastPurchasedUnit: lastPurchasedUnit ?? this.lastPurchasedUnit,
-        lastPurchasedDate: lastPurchasedDate ?? this.lastPurchasedDate,
-        notes: notes ?? this.notes,
-        updatedBy: updatedBy,
-        updatedAt: updatedAt,
-      );
+  }) => InventoryItem(
+    itemId: itemId,
+    spaceId: spaceId,
+    name: name ?? this.name,
+    categoryId: categoryId ?? this.categoryId,
+    stockStatus: stockStatus ?? this.stockStatus,
+    priority: priority ?? this.priority,
+    remainingQuantity: remainingQuantity ?? this.remainingQuantity,
+    remainingUnit: remainingUnit ?? this.remainingUnit,
+    neededQuantity: neededQuantity ?? this.neededQuantity,
+    neededUnit: neededUnit ?? this.neededUnit,
+    lastPurchasedPrice: lastPurchasedPrice ?? this.lastPurchasedPrice,
+    lastPurchasedQuantity: lastPurchasedQuantity ?? this.lastPurchasedQuantity,
+    lastPurchasedUnit: lastPurchasedUnit ?? this.lastPurchasedUnit,
+    lastPurchasedDate: lastPurchasedDate ?? this.lastPurchasedDate,
+    notes: notes ?? this.notes,
+    updatedBy: updatedBy,
+    updatedAt: updatedAt,
+  );
 
   factory InventoryItem.fromMap(Map<String, dynamic> m) => InventoryItem(
-        itemId: m['item_id'] as String,
-        spaceId: m['space_id'] as String,
-        name: m['name'] as String,
-        categoryId: m['category_id'] as String?,
-        stockStatus: StockStatus.fromValue(m['stock_status'] as String),
-        priority: Priority.fromValue(m['priority'] as String),
-        remainingQuantity: m['remaining_quantity'] as num?,
-        remainingUnit: m['remaining_unit'] as String?,
-        neededQuantity: m['needed_quantity'] as num?,
-        neededUnit: m['needed_unit'] as String?,
-        lastPurchasedPrice: m['last_purchased_price'] as num?,
-        lastPurchasedQuantity: m['last_purchased_quantity'] as num?,
-        lastPurchasedUnit: m['last_purchased_unit'] as String?,
-        lastPurchasedDate: m['last_purchased_date'] == null
-            ? null
-            : DateTime.parse(m['last_purchased_date'] as String),
-        notes: m['notes'] as String?,
-        updatedBy: m['updated_by'] as String?,
-        updatedAt: m['updated_at'] == null
-            ? null
-            : DateTime.parse(m['updated_at'] as String),
-      );
+    itemId: m['item_id'] as String,
+    spaceId: m['space_id'] as String,
+    name: m['name'] as String,
+    categoryId: m['category_id'] as String?,
+    stockStatus: StockStatus.fromValue(m['stock_status'] as String),
+    priority: Priority.fromValue(m['priority'] as String),
+    remainingQuantity: m['remaining_quantity'] as num?,
+    remainingUnit: m['remaining_unit'] as String?,
+    neededQuantity: m['needed_quantity'] as num?,
+    neededUnit: m['needed_unit'] as String?,
+    lastPurchasedPrice: m['last_purchased_price'] as num?,
+    lastPurchasedQuantity: m['last_purchased_quantity'] as num?,
+    lastPurchasedUnit: m['last_purchased_unit'] as String?,
+    lastPurchasedDate: m['last_purchased_date'] == null
+        ? null
+        : DateTime.parse(m['last_purchased_date'] as String),
+    notes: m['notes'] as String?,
+    updatedBy: m['updated_by'] as String?,
+    updatedAt: m['updated_at'] == null
+        ? null
+        : DateTime.parse(m['updated_at'] as String),
+  );
 
   Map<String, dynamic> toMap() => {
-        'item_id': itemId,
-        'space_id': spaceId,
-        'name': name,
-        'category_id': categoryId,
-        'stock_status': stockStatus.value,
-        'priority': priority.value,
-        'remaining_quantity': remainingQuantity,
-        'remaining_unit': remainingUnit,
-        'needed_quantity': neededQuantity,
-        'needed_unit': neededUnit,
-        'last_purchased_price': lastPurchasedPrice,
-        'last_purchased_quantity': lastPurchasedQuantity,
-        'last_purchased_unit': lastPurchasedUnit,
-        'last_purchased_date': lastPurchasedDate?.toIso8601String(),
-        'notes': notes,
-        'updated_by': updatedBy,
-      };
+    'item_id': itemId,
+    'space_id': spaceId,
+    'name': name,
+    'category_id': categoryId,
+    'stock_status': stockStatus.value,
+    'priority': priority.value,
+    'remaining_quantity': remainingQuantity,
+    'remaining_unit': remainingUnit,
+    'needed_quantity': neededQuantity,
+    'needed_unit': neededUnit,
+    'last_purchased_price': lastPurchasedPrice,
+    'last_purchased_quantity': lastPurchasedQuantity,
+    'last_purchased_unit': lastPurchasedUnit,
+    'last_purchased_date': lastPurchasedDate?.toIso8601String(),
+    'notes': notes,
+    'updated_by': updatedBy,
+  };
 }

@@ -22,6 +22,8 @@ class InventoryRepository {
     Priority priority = Priority.essential,
     num? neededQuantity,
     String? neededUnit,
+    num? remainingQuantity,
+    String? remainingUnit,
   }) async {
     final payload = <String, dynamic>{
       'space_id': spaceId,
@@ -32,8 +34,11 @@ class InventoryRepository {
     if (categoryId != null) payload['category_id'] = categoryId;
     if (neededQuantity != null) payload['needed_quantity'] = neededQuantity;
     if (neededUnit != null) payload['needed_unit'] = neededUnit;
-    final row =
-        await _client.from('items').insert(payload).select().single();
+    if (remainingQuantity != null) {
+      payload['remaining_quantity'] = remainingQuantity;
+    }
+    if (remainingUnit != null) payload['remaining_unit'] = remainingUnit;
+    final row = await _client.from('items').insert(payload).select().single();
     return InventoryItem.fromMap(row);
   }
 
@@ -45,10 +50,9 @@ class InventoryRepository {
   }
 
   /// 1-tap status toggle (FR-INV-03): pass the item's current status.
-  Future<void> toggleStatus(InventoryItem item) => updateItem(
-        item.itemId,
-        {'stock_status': item.nextStatus.stockStatus.value},
-      );
+  Future<void> toggleStatus(InventoryItem item) => updateItem(item.itemId, {
+    'stock_status': item.nextStatus.stockStatus.value,
+  });
 
   Future<void> deleteItem(String itemId) =>
       _client.from('items').delete().eq('item_id', itemId);

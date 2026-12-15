@@ -127,6 +127,7 @@ class QuietPill extends StatelessWidget {
     this.iconSize = 16,
     this.minHeight = 36,
     this.padding = const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+    this.shadow,
   });
 
   final String label;
@@ -147,6 +148,9 @@ class QuietPill extends StatelessWidget {
   final double? minHeight;
 
   final EdgeInsetsGeometry padding;
+
+  /// Optional elevation, the Edit chip carries shadow-sm on white.
+  final List<BoxShadow>? shadow;
 
   @override
   Widget build(BuildContext context) {
@@ -179,13 +183,18 @@ class QuietPill extends StatelessWidget {
       );
     }
 
-    return Material(
+    final pill = Material(
       color: bg,
       borderRadius: radius,
       clipBehavior: Clip.antiAlias,
       child: onTap == null
           ? content
           : InkWell(onTap: onTap, borderRadius: radius, child: content),
+    );
+    if (shadow == null) return pill;
+    return DecoratedBox(
+      decoration: BoxDecoration(borderRadius: radius, boxShadow: shadow),
+      child: pill,
     );
   }
 }
