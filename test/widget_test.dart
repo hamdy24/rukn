@@ -37,8 +37,26 @@ void main() {
 
     expect(find.text('Skip'), findsOneWidget);
     expect(find.text('Next'), findsOneWidget);
-    expect(find.text('Your home\u2019s corner'), findsOneWidget);
+    expect(find.text('Welcome to Rukn'), findsOneWidget);
     // The dashboard's nav bar must not be reachable before the intro.
     expect(find.text('Inventory'), findsNothing);
+
+    // Walk all four pages: Next advances, the last page offers Get
+    // Started, and finishing marks the flag (the dock returns).
+    await tester.tap(find.text('Next'));
+    await tester.pumpAndSettle();
+    expect(find.text('The list writes itself'), findsOneWidget);
+    await tester.tap(find.text('Next'));
+    await tester.pumpAndSettle();
+    expect(find.text('A ledger that never forgets'), findsOneWidget);
+    await tester.tap(find.text('Next'));
+    await tester.pumpAndSettle();
+    expect(find.text('Get Started'), findsOneWidget);
+    expect(find.text('Next'), findsNothing);
+
+    await tester.tap(find.text('Get Started'));
+    await tester.pumpAndSettle();
+    expect(find.text('Skip'), findsNothing);
+    expect(find.byTooltip('Inventory'), findsOneWidget);
   });
 }

@@ -1,54 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../l10n/generated/app_localizations.dart';
-
-/// Section heading — title-voice text in primary over a hairline rule.
-/// No kicker/eyebrow: hierarchy comes from weight, color and rule.
-class SectionHeading extends StatelessWidget {
-  const SectionHeading(
-    this.text, {
-    super.key,
-    this.trailing,
-    this.first = false,
-  });
-
-  final String text;
-  final Widget? trailing;
-
-  /// First heading on a screen needs less top space (more space above a
-  /// heading than below it still holds via the bottom gap).
-  final bool first;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Padding(
-      padding: EdgeInsets.fromLTRB(20, first ? 16 : 28, 20, 6),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Expanded(
-                child: Text(
-                  text,
-                  style: theme.textTheme.titleLarge?.copyWith(
-                    color: theme.colorScheme.primary,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-              ),
-              ?trailing,
-            ],
-          ),
-          const SizedBox(height: 6),
-          Container(height: 1, color: theme.colorScheme.outline),
-        ],
-      ),
-    );
-  }
-}
+import '../theme/app_theme.dart';
+import 'button.dart';
 
 /// Stamp-like state mark: squared, outline-only, letterpress feel.
 /// Filled variant is reserved for the committed/critical state (OUT).
@@ -101,6 +57,49 @@ class FlowChevron extends StatelessWidget {
       color: Theme.of(context).colorScheme.onSurfaceVariant,
     );
   }
+}
+
+/// B3/B4 centered sub-header (back circle + centered `title-md` title on
+/// the display face + balancing `w-11` spacer) — shared by the Spaces form
+/// screens and the B4 inventory sub-screens (Add / Edit / Categories).
+/// [fallbackPath] is where the back circle lands when the stack is empty.
+Widget centeredHeader(
+  BuildContext context,
+  String title, {
+  String fallbackPath = '/',
+}) {
+  final theme = Theme.of(context);
+  return Padding(
+    padding: const EdgeInsets.fromLTRB(
+      AppTheme.pageMargin,
+      AppTheme.gutterLg,
+      AppTheme.pageMargin,
+      0,
+    ),
+    child: Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        PillIconButton(
+          icon: Icons.arrow_back,
+          tooltip: MaterialLocalizations.of(context).backButtonTooltip,
+          onPressed: () =>
+              context.canPop() ? context.pop() : context.go(fallbackPath),
+        ),
+        const SizedBox(width: AppTheme.gutterSm),
+        Expanded(
+          child: Center(
+            child: Text(
+              title,
+              style: theme.textTheme.titleMedium?.copyWith(
+                fontFamily: AppTheme.displayOf(context),
+              ),
+            ),
+          ),
+        ),
+        const SizedBox(width: 44), // w-11 spacer balancing the back circle
+      ],
+    ),
+  );
 }
 
 /// Contextual hint at the point of use. Dismissals persist per [flagKey]

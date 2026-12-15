@@ -98,10 +98,12 @@ final offlineQueueProvider = Provider<OfflineQueue>((ref) => OfflineQueue());
 /// contract) — the one place the op tags are spelled.
 const kOpCheckout = 'checkout';
 const kOpToggle = 'toggle';
+const kOpCreateItem = 'create_item';
 
 /// Failure markers of a transport-level error, lowercased — the one
-/// place the sniffing strings live (the queue, checkout/toggle screens
-/// and the join-space offline banner all classify through this).
+/// place the sniffing strings live (the queue, checkout/toggle screens,
+/// the join-space offline banner and the auth offline banner all
+/// classify through this).
 const _transportFailureMarkers = [
   'socketexception',
   'clientexception',
@@ -109,7 +111,9 @@ const _transportFailureMarkers = [
   'no address associated',
   'connection',
   'timeout',
+  'timed out',
   'network',
+  'failed to fetch',
 ];
 
 /// True when [error] looks like a transport failure (queue it) rather than

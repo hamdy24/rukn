@@ -1,4 +1,6 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rukn/app.dart';
 import 'package:rukn/core/routing/app_routes.dart';
@@ -8,8 +10,50 @@ import 'package:rukn/core/widgets/button.dart';
 import 'package:rukn/core/widgets/nav_dock.dart';
 import 'package:rukn/features/spaces/space_model.dart';
 import 'package:rukn/features/spaces/spaces_providers.dart';
+import 'package:rukn/features/spaces/spaces_repository.dart';
 import 'package:rukn/features/walkthrough/walkthrough_providers.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
+
+/// Records `updateSpace` calls instead of hitting Supabase (no backend in
+/// widget tests — `spacesRepositoryProvider` throws when unconfigured).
+class _FakeSpacesRepository extends SpacesRepository {
+  // autoRefreshToken: false — GoTrue's constructor otherwise starts a
+  // 10s periodic timer that trips the widget-test pending-timer invariant.
+  _FakeSpacesRepository()
+    : super(
+        SupabaseClient(
+          'http://localhost',
+          'test',
+          authOptions: const AuthClientOptions(autoRefreshToken: false),
+        ),
+      );
+
+  int updateCalls = 0;
+  String? lastSpaceId;
+  String? lastName;
+  String? lastCurrency;
+
+  @override
+  Future<Space> updateSpace({
+    required String spaceId,
+    required String name,
+    required String currency,
+  }) async {
+    updateCalls++;
+    lastSpaceId = spaceId;
+    lastName = name;
+    lastCurrency = currency;
+    return Space(
+      id: spaceId,
+      name: name,
+      ownerId: 'u1',
+      role: kRoleOwner,
+      inviteCode: 'mk8r4p',
+      currency: currency,
+    );
+  }
+}
 
 /// Stage 6 — B3 Spaces routes: overview, create, join, details (found +
 /// not-found), invite, and membership (dual cards with role-disabled
@@ -34,12 +78,16 @@ void main() {
 
   Future<ProviderContainer> pumpApp(
     WidgetTester tester,
-    List<Space> spaces,
-  ) async {
+    List<Space> spaces, {
+    List<Override> overrides = const [],
+  }) async {
     SharedPreferences.setMockInitialValues({kWalkthroughSeenKey: true});
     await tester.pumpWidget(
       ProviderScope(
-        overrides: [spacesProvider.overrideWith((ref) => Stream.value(spaces))],
+        overrides: [
+          spacesProvider.overrideWith((ref) => Stream.value(spaces)),
+          ...overrides,
+        ],
         child: const RuknApp(),
       ),
     );
@@ -94,13 +142,35 @@ void main() {
 
     expect(find.text('Switch Space'), findsOneWidget);
     expect(find.text('Tap a household to make it active'), findsOneWidget);
-    // The sheet keeps the 4-item dock reachable (B3 design) — one dock in
-    // the sheet + the home branch's shell dock still mounted behind it.
-    expect(find.byType(NavDock), findsNWidgets(2));
+    // Home already shows the shell dock behind the scrim, so the sheet's
+    // own dock is hidden from the masthead entry (hamdy's fix for the
+    // double-dock). Activity (pushed off-shell) still passes the default
+    // and shows the sheet dock.
+    expect(find.byType(NavDock), findsOneWidget);
 
     await tester.tap(find.text('Manage all'));
     await tester.pumpAndSettle();
     expect(find.text('Settings · Shared households'), findsOneWidget);
+  });
+
+  testWidgets('quick-switch sheet: 320px width holds Create/Join labels', (
+    tester,
+  ) async {
+    // D-012: at 320px each action button gets ~138px, "Join with Code"
+    // with icon + padding overflowed the row before PillButton learned to
+    // ellipsize its label (hamdy's reported pixel overflow).
+    tester.view.physicalSize = const Size(320, 640);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
+
+    await pumpApp(tester, const [ownerSpace]);
+    await tester.tap(find.text('Al-Mansour'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+
+    expect(find.text('Join with Code'), findsOneWidget);
+    expect(find.text('Create Space'), findsOneWidget);
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('create: hero, name field, currency grid, submit', (
@@ -148,8 +218,14 @@ void main() {
     );
     expect(find.widgetWithText(PillButton, 'Invite Members'), findsOneWidget);
     expect(find.text('Leave or delete Space'), findsOneWidget);
+    // Header Edit pill (J-3 resolved) opens Edit Space.
+    expect(find.text('Edit'), findsOneWidget);
     // No Supabase in tests → no profiles → no remove affordance for self.
     expect(find.byTooltip('Remove'), findsNothing);
+
+    await tester.tap(find.text('Edit'));
+    await tester.pumpAndSettle();
+    expect(find.text('Edit Space'), findsOneWidget);
   });
 
   testWidgets('details: unknown id lands on the not-found state', (
@@ -167,7 +243,7 @@ void main() {
     expect(find.byType(NavDock), findsNothing);
   });
 
-  testWidgets('invite: selectable code + Copy Code (Share deferred)', (
+  testWidgets('invite: selectable code + Copy Code + Share Invitation', (
     tester,
   ) async {
     final container = await pumpApp(tester, const [ownerSpace]);
@@ -179,6 +255,9 @@ void main() {
     expect(find.text('INVITATION CODE'), findsOneWidget);
     expect(find.text('MK8R4P'), findsOneWidget);
     expect(find.widgetWithText(PillButton, 'Copy Code'), findsOneWidget);
+    // Presence only — tapping would hit the OS share channel, which has no
+    // implementation in widget tests.
+    expect(find.widgetWithText(PillButton, 'Share Invitation'), findsOneWidget);
   });
 
   testWidgets('membership: owner sees both cards, Leave disabled + caption', (
@@ -230,5 +309,136 @@ void main() {
       find.widgetWithText(PillButton, 'Leave Space'),
     );
     expect(leave.onPressed, isNotNull);
+  });
+
+  testWidgets('edit: prefilled name, currency grid, Cancel + Save Changes', (
+    tester,
+  ) async {
+    final container = await pumpApp(tester, const [ownerSpace]);
+    container.read(routerProvider).go(AppRoutes.spaceEdit('abc'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Edit Space'), findsOneWidget);
+    // Prefilled from the resolved space (seeded post-frame).
+    expect(find.text('Al-Mansour'), findsOneWidget);
+    expect(find.text('Space name'), findsOneWidget);
+    expect(find.text('Currency'), findsOneWidget);
+    // Code-only cells (the Create grid adds name sub-labels; Edit doesn't).
+    expect(find.text('EGP'), findsOneWidget);
+    expect(find.text('SAR'), findsOneWidget);
+    expect(find.text('USD'), findsOneWidget);
+    expect(
+      find.text('Changing currency applies to new purchases only.'),
+      findsOneWidget,
+    );
+    expect(find.widgetWithText(PillButton, 'Cancel'), findsOneWidget);
+    expect(find.widgetWithText(PillButton, 'Save Changes'), findsOneWidget);
+    // No saved banner before anything was saved.
+    expect(find.text('Space details updated.'), findsNothing);
+    // Off-shell route: no floating dock.
+    expect(find.byType(NavDock), findsNothing);
+  });
+
+  testWidgets('edit: empty name shows the design validation error', (
+    tester,
+  ) async {
+    final fake = _FakeSpacesRepository();
+    final container = await pumpApp(
+      tester,
+      const [ownerSpace],
+      overrides: [spacesRepositoryProvider.overrideWithValue(fake)],
+    );
+    container.read(routerProvider).go(AppRoutes.spaceEdit('abc'));
+    await tester.pumpAndSettle();
+
+    await tester.enterText(find.byType(TextFormField), '');
+    await tester.tap(find.widgetWithText(PillButton, 'Save Changes'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Space name cannot be empty.'), findsOneWidget);
+    expect(fake.updateCalls, 0);
+  });
+
+  testWidgets('edit: tapping another currency asks for confirmation', (
+    tester,
+  ) async {
+    final fake = _FakeSpacesRepository();
+    final container = await pumpApp(
+      tester,
+      const [ownerSpace],
+      overrides: [spacesRepositoryProvider.overrideWithValue(fake)],
+    );
+    container.read(routerProvider).go(AppRoutes.spaceEdit('abc'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('SAR'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Change Space currency to SAR?'), findsOneWidget);
+    // Rich-text body: old + new currency bold, concatenated plain text.
+    expect(
+      find.text(
+        'Historical purchases will remain recorded in EGP and will not be '
+        'converted or rewritten. New checkouts will use SAR.',
+        findRichText: true,
+      ),
+      findsOneWidget,
+    );
+    // Confirmation gates the write — nothing saved yet.
+    expect(fake.updateCalls, 0);
+
+    // Cancel dismisses without saving (the form's own Cancel sits behind
+    // the modal barrier, so only the dialog's is hit-testable).
+    await tester.tap(find.widgetWithText(PillButton, 'Cancel').hitTestable());
+    await tester.pumpAndSettle();
+    expect(find.text('Change Space currency to SAR?'), findsNothing);
+    expect(fake.updateCalls, 0);
+  });
+
+  testWidgets('edit: Confirm Change saves name + currency + banner', (
+    tester,
+  ) async {
+    final fake = _FakeSpacesRepository();
+    final container = await pumpApp(
+      tester,
+      const [ownerSpace],
+      overrides: [spacesRepositoryProvider.overrideWithValue(fake)],
+    );
+    container.read(routerProvider).go(AppRoutes.spaceEdit('abc'));
+    await tester.pumpAndSettle();
+
+    await tester.enterText(find.byType(TextFormField), 'Al-Mansour Home');
+    await tester.tap(find.text('SAR'));
+    await tester.pumpAndSettle();
+    await tester.tap(
+      find.widgetWithText(PillButton, 'Confirm Change').hitTestable(),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Space details updated.'), findsOneWidget);
+    expect(fake.updateCalls, 1);
+    expect(fake.lastSpaceId, 'abc');
+    expect(fake.lastName, 'Al-Mansour Home');
+    expect(fake.lastCurrency, kCurrencySar);
+  });
+
+  testWidgets('edit: Save Changes persists the edited name', (tester) async {
+    final fake = _FakeSpacesRepository();
+    final container = await pumpApp(
+      tester,
+      const [ownerSpace],
+      overrides: [spacesRepositoryProvider.overrideWithValue(fake)],
+    );
+    container.read(routerProvider).go(AppRoutes.spaceEdit('abc'));
+    await tester.pumpAndSettle();
+
+    await tester.enterText(find.byType(TextFormField), 'Renamed Space');
+    await tester.tap(find.widgetWithText(PillButton, 'Save Changes'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Space details updated.'), findsOneWidget);
+    expect(fake.updateCalls, 1);
+    expect(fake.lastName, 'Renamed Space');
+    expect(fake.lastCurrency, kCurrencyEgp);
   });
 }

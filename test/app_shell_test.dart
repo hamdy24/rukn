@@ -8,8 +8,10 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 /// Stage 3 — floating dock wiring: the shell replaces NavigationBar with
 /// NavDock over an `extendBody` body, keeps branch routing, clears the
-/// system inset, and holds scroll content (and the inventory FAB) clear of
-/// the pill by the design's `pb-24`.
+/// system inset, and holds scroll content clear of the pill by the design's
+/// `pb-24`. Stage 4b Commit C drops the inventory AppBar/FAB (the B4
+/// design puts the headline and the Add pill in the page header), so the
+/// branch test only tracks the dock.
 void main() {
   Future<void> pumpApp(WidgetTester tester) async {
     SharedPreferences.setMockInitialValues({kWalkthroughSeenKey: true});
@@ -22,14 +24,12 @@ void main() {
       .first;
 
   Finder pill() => find
-      .descendant(
-        of: find.byType(NavDock),
-        matching: find.byType(DecoratedBox),
-      )
+      .descendant(of: find.byType(NavDock), matching: find.byType(DecoratedBox))
       .first;
 
-  testWidgets('shell floats the NavDock over the body (no NavigationBar)',
-      (tester) async {
+  testWidgets('shell floats the NavDock over the body (no NavigationBar)', (
+    tester,
+  ) async {
     await pumpApp(tester);
 
     expect(find.byType(NavDock), findsOneWidget);
@@ -49,8 +49,9 @@ void main() {
     expect(find.byTooltip('History'), findsOneWidget);
   });
 
-  testWidgets('tapping a destination switches the branch under the dock',
-      (tester) async {
+  testWidgets('tapping a destination switches the branch under the dock', (
+    tester,
+  ) async {
     await pumpApp(tester);
 
     await tester.tap(find.byTooltip('Inventory'));
@@ -59,10 +60,12 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 400));
 
-    // The pill follows the branch (its label joins the AppBar title, hence
-    // two 'Inventory' texts) and Home demotes to a tooltip.
-    expect(find.text('Inventory'), findsNWidgets(2));
-    expect(find.widgetWithText(AppBar, 'Inventory'), findsOneWidget);
+    // The pill follows the branch and Home demotes to a tooltip. The B4
+    // headline header only renders once Spaces resolve (loading spinner in
+    // this test env), and the design has no AppBar — the dock is the only
+    // 'Inventory' text here.
+    expect(find.text('Inventory'), findsOneWidget);
+    expect(find.byType(AppBar), findsNothing);
     expect(find.byTooltip('Home'), findsOneWidget);
     expect(find.text('Home'), findsNothing);
   });
@@ -85,8 +88,9 @@ void main() {
     expect(tester.getRect(pill()).bottom, 844 - 34 - 16);
   });
 
-  testWidgets('home scroll content clears the dock by the design pb-24',
-      (tester) async {
+  testWidgets('home scroll content clears the dock by the design pb-24', (
+    tester,
+  ) async {
     await pumpApp(tester); // default test metrics: zero system inset
 
     final list = tester.widget<ListView>(find.byType(ListView).first);
@@ -96,8 +100,9 @@ void main() {
     expect(bottom, 96);
   });
 
-  testWidgets('inventory FAB rests 16px above the pill, not behind it',
-      (tester) async {
+  testWidgets('inventory has no FAB / no AppBar — Add lives in the header', (
+    tester,
+  ) async {
     await pumpApp(tester);
     await tester.tap(find.byTooltip('Inventory'));
     // Bounded pumps: branch screens show indeterminate loaders in the test
@@ -105,8 +110,10 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 400));
 
-    final fab = tester.getRect(find.byType(FloatingActionButton));
-    final pillTop = tester.getRect(pill()).top;
-    expect(fab.bottom, closeTo(pillTop - 16, 0.01));
+    // B4 design: the pre-refactor FAB + AppBar are gone; Add moved to the
+    // header pill (rendered by test/inventory_routes_test.dart once Spaces
+    // resolve — they stay loading in this unconfigured test env).
+    expect(find.byType(FloatingActionButton), findsNothing);
+    expect(find.byType(AppBar), findsNothing);
   });
 }

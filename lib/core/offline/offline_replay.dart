@@ -85,9 +85,23 @@ Future<void> _applyOp(
         updatedHomeStock: op['quantity'] as num,
       );
     case kOpToggle:
-      await inventory.updateItem(
-        op['item_id'] as String,
-        {'stock_status': op['stock_status'] as String},
+      await inventory.updateItem(op['item_id'] as String, {
+        'stock_status': op['stock_status'] as String,
+      });
+    // Add Item queued while offline (B4 design's "Saved locally" state):
+    // the whole form payload rides along so the row appears on replay.
+    case kOpCreateItem:
+      await inventory.createItem(
+        spaceId: op['space_id'] as String,
+        name: op['name'] as String,
+        categoryId: op['category_id'] as String?,
+        priority: Priority.fromValue(
+          op['priority'] as String? ?? Priority.essential.value,
+        ),
+        neededQuantity: op['needed_quantity'] as num?,
+        neededUnit: op['needed_unit'] as String?,
+        remainingQuantity: op['remaining_quantity'] as num?,
+        remainingUnit: op['remaining_unit'] as String?,
       );
     default:
       throw StateError('Unknown queued op: ${op['op']}');
