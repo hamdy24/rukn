@@ -38,6 +38,8 @@ Requires Flutter 3.44+ . Supabase credentials are supplied via environment/local
 
 Android builds additionally need `android/app/google-services.json` from FlutterFire. It is never committed either, so a fresh clone must add it (or run `flutterfire configure`) before `flutter build apk` or `flutter run` on Android.
 
+`lib/firebase_options.dart` is gitignored for the same reason: it carries Firebase API keys. A fresh clone must regenerate it with `flutterfire configure` before `flutter analyze`, `flutter test` or any build, because `lib/main.dart` imports it. Never commit it back.
+
 ## Project layout
 
 ```
