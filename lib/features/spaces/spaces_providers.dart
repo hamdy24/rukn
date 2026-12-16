@@ -1,20 +1,19 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../core/config/app_config.dart';
+import '../../core/supabase/supabase_client_provider.dart';
 import 'space_model.dart';
 import 'spaces_repository.dart';
 import 'supabase_spaces_remote_source.dart';
 
 const _kLastSpaceKey = 'last_active_space_id';
 
-final spacesRepositoryProvider = Provider<SpacesRepository>((ref) {
-  if (!AppConfig.hasSupabaseConfig) {
-    throw StateError('Supabase not configured (config.json missing)');
-  }
-  return SpacesRepository(SupabaseSpacesRemoteSource(Supabase.instance.client));
-});
+final spacesRepositoryProvider = Provider<SpacesRepository>(
+  (ref) => SpacesRepository(
+    SupabaseSpacesRemoteSource(ref.watch(supabaseClientProvider)),
+  ),
+);
 
 /// Live list of spaces the signed-in user belongs to (FR-SPC-01).
 final spacesProvider = StreamProvider<List<Space>>((ref) {

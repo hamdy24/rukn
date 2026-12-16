@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../core/offline/offline_queue.dart';
+import '../../core/routing/app_nav.dart';
 import '../../core/routing/app_routes.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/utils/formatter.dart';
@@ -43,10 +43,10 @@ class _ShoppingScreenState extends ConsumerState<ShoppingScreen> {
         title: const Text('Shopping'),
         actions: [
           IconButton(
-            tooltip: _groupByCategory ? 'Sort by priority' : 'Group by category',
-            icon: Icon(
-              _groupByCategory ? Icons.sort : Icons.category_outlined,
-            ),
+            tooltip: _groupByCategory
+                ? 'Sort by priority'
+                : 'Group by category',
+            icon: Icon(_groupByCategory ? Icons.sort : Icons.category_outlined),
             onPressed: () =>
                 setState(() => _groupByCategory = !_groupByCategory),
           ),
@@ -60,16 +60,16 @@ class _ShoppingScreenState extends ConsumerState<ShoppingScreen> {
             return EmptyLedger(
               art: const CornerArt(),
               title: 'No space yet',
-              body: 'Shopping lists live inside a space — create your '
+              body:
+                  'Shopping lists live inside a space — create your '
                   'corner or join your partner\u2019s.',
               action: FilledButton(
-                onPressed: () => context.push(AppRoutes.spaces),
+                onPressed: () => AppNav.push(context, AppRoutes.spaces),
                 child: const Text('Open spaces'),
               ),
             );
           }
-          final spaceId =
-              resolveActiveSpaceId(spaces, storedSpaceId);
+          final spaceId = resolveActiveSpaceId(spaces, storedSpaceId);
           final space = spaces.firstWhere(
             (s) => s.id == spaceId,
             orElse: () => spaces.first,
@@ -112,10 +112,11 @@ class _ShoppingList extends ConsumerWidget {
           return EmptyLedger(
             art: const BasketArt(),
             title: 'Nothing needed',
-            body: 'You are fully stocked. Anything that runs low in '
+            body:
+                'You are fully stocked. Anything that runs low in '
                 'Inventory appears here by itself — no list to maintain.',
             action: FilledButton(
-              onPressed: () => context.go(AppRoutes.inventory),
+              onPressed: () => AppNav.go(context, AppRoutes.inventory),
               child: const Text('View inventory'),
             ),
           );
@@ -127,7 +128,8 @@ class _ShoppingList extends ConsumerWidget {
           children: [
             DismissibleHint(
               flagKey: _kHintCheckoutFlag,
-              message: 'Tap an item to record what you paid at the till — '
+              message:
+                  'Tap an item to record what you paid at the till — '
                   'one tap updates stock and writes it to the ledger.',
             ),
             SectionHeading(
@@ -136,25 +138,23 @@ class _ShoppingList extends ConsumerWidget {
                 formatMoney(total, currency, Localizations.localeOf(context)),
                 style: AppTheme.tabular(Theme.of(context).textTheme.titleLarge)
                     .copyWith(
-                  color: Theme.of(context).colorScheme.primary,
-                  fontWeight: FontWeight.w700,
-                ),
+                      color: Theme.of(context).colorScheme.primary,
+                      fontWeight: FontWeight.w700,
+                    ),
               ),
             ),
             Expanded(
               child: ListView(
                 // Dock clearance (design page `pb-24`): last tile ends above
                 // the floating pill, scaling with the system inset.
-                padding:
-                    EdgeInsets.only(bottom: NavDock.clearanceOf(context)),
+                padding: EdgeInsets.only(bottom: NavDock.clearanceOf(context)),
                 children: [
                   for (final entry in groups) ...[
                     SectionHeading(
                       categoryLabel(categories, entry.key),
                       first: true,
                     ),
-                    for (final item in entry.value)
-                      _ShoppingTile(item: item),
+                    for (final item in entry.value) _ShoppingTile(item: item),
                   ],
                 ],
               ),
@@ -223,10 +223,17 @@ class _ShoppingTile extends ConsumerWidget {
               ),
             ),
             if (urgent)
-              StatusStamp('URGENT', color: theme.colorScheme.primary, filled: true)
+              StatusStamp(
+                'URGENT',
+                color: theme.colorScheme.primary,
+                filled: true,
+              )
             else
-              Icon(Icons.shopping_basket_outlined,
-                  size: 20, color: theme.colorScheme.onSurfaceVariant),
+              Icon(
+                Icons.shopping_basket_outlined,
+                size: 20,
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
           ],
         ),
       ),
@@ -260,16 +267,18 @@ class _ShoppingTile extends ConsumerWidget {
             InputField(
               label: 'Price paid',
               controller: priceController,
-              keyboardType:
-                  const TextInputType.numberWithOptions(decimal: true),
+              keyboardType: const TextInputType.numberWithOptions(
+                decimal: true,
+              ),
               mono: true,
             ),
             const SizedBox(height: 12),
             InputField(
               label: 'Quantity bought',
               controller: qtyController,
-              keyboardType:
-                  const TextInputType.numberWithOptions(decimal: true),
+              keyboardType: const TextInputType.numberWithOptions(
+                decimal: true,
+              ),
               mono: true,
             ),
             const SizedBox(height: 16),
@@ -296,7 +305,9 @@ class _ShoppingTile extends ConsumerWidget {
 
     try {
       // FR-SHP-04: IN_STOCK + lastPurchased* update + immutable history row.
-      await ref.read(historyRepositoryProvider).checkout(
+      await ref
+          .read(historyRepositoryProvider)
+          .checkout(
             item: item,
             pricePaid: price,
             quantityBought: qty,
@@ -311,16 +322,19 @@ class _ShoppingTile extends ConsumerWidget {
     } catch (e) {
       if (isNetworkError(e)) {
         // Offline mode (NFR-01): queue for replay when connectivity returns.
-        await ref.read(offlineQueueProvider).enqueue({
-          'op': kOpCheckout,
-          'item_id': item.itemId,
-          'space_id': item.spaceId,
-          'name': item.name,
-          'unit': item.lastPurchasedUnit,
-          'price': price,
-          'quantity': qty,
-          'at': DateTime.now().toIso8601String(),
-        });
+        await ref
+            .read(offlineQueueProvider)
+            .enqueue(
+              CheckoutQueuedOp(
+                itemId: item.itemId,
+                spaceId: item.spaceId,
+                name: item.name,
+                unit: item.lastPurchasedUnit,
+                price: price,
+                quantity: qty,
+                enqueuedAt: DateTime.now(),
+              ),
+            );
         if (!context.mounted) return;
         AppToast.show(
           context,

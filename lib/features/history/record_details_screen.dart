@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
+import '../../core/routing/app_nav.dart';
 import '../../core/routing/app_routes.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/utils/formatter.dart';
@@ -61,8 +61,7 @@ class RecordDetailsScreen extends ConsumerWidget {
           error: (e, _) => Center(child: Text(l10n.loadFailed('$e'))),
           data: (_) => historyAsync.when(
             loading: () => const Center(child: CircularProgressIndicator()),
-            error: (e, _) =>
-                Center(child: Text(l10n.loadFailedHistory('$e'))),
+            error: (e, _) => Center(child: Text(l10n.loadFailedHistory('$e'))),
             data: (records) {
               PurchaseRecord? record;
               for (final r in records) {
@@ -78,7 +77,7 @@ class RecordDetailsScreen extends ConsumerWidget {
                   body: l10n.recordNotFoundBody,
                   action: PillButton(
                     l10n.goBackHistory,
-                    onPressed: () => context.go(AppRoutes.history),
+                    onPressed: () => AppNav.go(context, AppRoutes.history),
                   ),
                 );
               }
@@ -163,7 +162,7 @@ class _RecordBody extends StatelessWidget {
               PillIconButton(
                 icon: Icons.arrow_back,
                 tooltip: MaterialLocalizations.of(context).backButtonTooltip,
-                onPressed: () => context.pop(),
+                onPressed: () => AppNav.pop(context),
               ),
               const SizedBox(width: AppTheme.gutterSm),
               Expanded(
@@ -365,8 +364,10 @@ class _RecordBody extends StatelessWidget {
                   child: PillButton(
                     l10n.viewPriceHistory,
                     icon: Icons.show_chart,
-                    onPressed: () =>
-                        context.push(AppRoutes.historyPriceItem(record.itemId)),
+                    onPressed: () => AppNav.push(
+                      context,
+                      AppRoutes.historyPriceItem(record.itemId),
+                    ),
                   ),
                 ),
               ],
@@ -382,7 +383,7 @@ class _RecordBody extends StatelessWidget {
           ),
           child: Center(
             child: TextButton(
-              onPressed: () => context.go(AppRoutes.inventory),
+              onPressed: () => AppNav.go(context, AppRoutes.inventory),
               child: Text(
                 l10n.openInInventory(item?.name ?? ''),
                 style: theme.textTheme.labelSmall?.copyWith(

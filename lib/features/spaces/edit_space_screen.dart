@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
+import '../../core/routing/app_nav.dart';
 import '../../core/routing/app_routes.dart';
 import '../../core/widgets/button.dart';
 import '../../core/widgets/ledger_art.dart';
@@ -53,7 +53,7 @@ class EditSpaceScreen extends ConsumerWidget {
                       action: PillButton(
                         l10n.navHome,
                         variant: PillButtonVariant.tertiary,
-                        onPressed: () => context.go(AppRoutes.home),
+                        onPressed: () => AppNav.go(context, AppRoutes.home),
                       ),
                     )
                   : resolved == null

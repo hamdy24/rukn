@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
+import '../../core/routing/app_nav.dart';
 import '../../core/routing/app_routes.dart';
 import '../../core/widgets/ledger_art.dart';
 import '../../core/widgets/mistara.dart';
@@ -28,18 +28,17 @@ class ActivityScreen extends ConsumerWidget {
             return EmptyLedger(
               art: const CornerArt(),
               title: 'No space yet',
-              body: 'Activity and notification settings live inside a '
+              body:
+                  'Activity and notification settings live inside a '
                   'space — create your corner or join your partner\u2019s.',
               action: FilledButton(
-                onPressed: () => context.push(AppRoutes.spaces),
+                onPressed: () => AppNav.push(context, AppRoutes.spaces),
                 child: const Text('Open spaces'),
               ),
             );
           }
-          final spaceId =
-              resolveActiveSpaceId(spaces, storedSpaceId);
-          final muted =
-              prefsAsync.value?.isMuted(spaceId) ?? false;
+          final spaceId = resolveActiveSpaceId(spaces, storedSpaceId);
+          final muted = prefsAsync.value?.isMuted(spaceId) ?? false;
 
           return Column(
             children: [
@@ -49,9 +48,9 @@ class ActivityScreen extends ConsumerWidget {
                 title: const Text('Mute notifications for this space'),
                 trailing: Switch(
                   value: muted,
-                  onChanged: (_) =>
-                      ref.read(notificationPrefsProvider.notifier)
-                          .toggleMute(spaceId),
+                  onChanged: (_) => ref
+                      .read(notificationPrefsProvider.notifier)
+                      .toggleMute(spaceId),
                 ),
               ),
               const Divider(),
@@ -60,15 +59,13 @@ class ActivityScreen extends ConsumerWidget {
                 title: const Text('URGENT items only'),
                 trailing: Switch(
                   value: prefsAsync.value?.urgentOnly ?? false,
-                  onChanged: (v) =>
-                      ref.read(notificationPrefsProvider.notifier)
-                          .setUrgentOnly(v),
+                  onChanged: (v) => ref
+                      .read(notificationPrefsProvider.notifier)
+                      .setUrgentOnly(v),
                 ),
               ),
               SectionHeading('The log'),
-              Expanded(
-                child: _EventList(spaceId: spaceId),
-              ),
+              Expanded(child: _EventList(spaceId: spaceId)),
             ],
           );
         },
@@ -93,7 +90,8 @@ class _EventList extends ConsumerWidget {
           ? EmptyLedger(
               art: const CornerArt(),
               title: 'Nothing has happened yet',
-              body: 'When someone adds, edits, or buys something, the '
+              body:
+                  'When someone adds, edits, or buys something, the '
                   'line appears here — the household\u2019s trail of hands.',
             )
           : ListView.separated(

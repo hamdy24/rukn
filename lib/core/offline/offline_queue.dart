@@ -4,6 +4,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../features/inventory/inventory_item.dart';
+import 'queued_op.dart';
+
+// Re-exported so call sites that enqueue ops import one file.
+export 'queued_op.dart';
 
 /// Offline supermarket mode (NFR-01).
 ///
@@ -42,15 +46,13 @@ class OfflineQueue {
     }
   }
 
-  /// Enqueues a failed mutation. [op] is a stable operation name consumed
-  /// by [replay].
-  Future<void> enqueue(Map<String, dynamic> op) async {
+  /// Enqueues a failed mutation. [op] is a typed operation persisted through
+  /// its `toJson` mapper and replayed through [QueuedOp.fromJson].
+  Future<void> enqueue(QueuedOp op) async {
     final prefs = await SharedPreferences.getInstance();
     final raw = prefs.getString(_kQueueKey);
-    final list = raw == null
-        ? <dynamic>[]
-        : jsonDecode(raw) as List<dynamic>;
-    list.add(op);
+    final list = raw == null ? <dynamic>[] : jsonDecode(raw) as List<dynamic>;
+    list.add(op.toJson());
     await prefs.setString(_kQueueKey, jsonEncode(list));
   }
 
@@ -61,13 +63,13 @@ class OfflineQueue {
     return (jsonDecode(raw) as List).length;
   }
 
-  /// All queued ops in FIFO order (a snapshot copy).
-  Future<List<Map<String, dynamic>>> loadAll() async {
+  /// All queued ops in FIFO order (a snapshot copy), mapped to typed ops.
+  Future<List<QueuedOp>> loadAll() async {
     final prefs = await SharedPreferences.getInstance();
     final raw = prefs.getString(_kQueueKey);
     if (raw == null) return const [];
     return (jsonDecode(raw) as List)
-        .map((e) => (e as Map).cast<String, dynamic>())
+        .map((e) => QueuedOp.fromJson((e as Map).cast<String, dynamic>()))
         .toList();
   }
 
@@ -93,11 +95,6 @@ class OfflineQueue {
 }
 
 final offlineQueueProvider = Provider<OfflineQueue>((ref) => OfflineQueue());
-
-/// Stable operation names in a queued payload (`enqueue` → replay
-/// contract) — the one place the op tags are spelled.
-const kOpCheckout = 'checkout';
-const kOpToggle = 'toggle';
 
 /// Failure markers of a transport-level error, lowercased — the one
 /// place the sniffing strings live (the queue, checkout/toggle screens

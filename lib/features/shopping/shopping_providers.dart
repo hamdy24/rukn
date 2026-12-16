@@ -1,19 +1,15 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
 
-import '../../core/config/app_config.dart';
+import '../../core/supabase/supabase_client_provider.dart';
 import '../history/history_repository.dart';
 import '../history/supabase_history_remote_source.dart';
 import '../inventory/inventory_item.dart';
 
-final historyRepositoryProvider = Provider<HistoryRepository>((ref) {
-  if (!AppConfig.hasSupabaseConfig) {
-    throw StateError('Supabase not configured (config.json missing)');
-  }
-  return HistoryRepository(
-    SupabaseHistoryRemoteSource(Supabase.instance.client),
-  );
-});
+final historyRepositoryProvider = Provider<HistoryRepository>(
+  (ref) => HistoryRepository(
+    SupabaseHistoryRemoteSource(ref.watch(supabaseClientProvider)),
+  ),
+);
 
 /// Items the shopper needs: LOW_STOCK or OUT_OF_STOCK (FR-SHP-01).
 List<InventoryItem> filterNeeded(List<InventoryItem> items) =>

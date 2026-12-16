@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
+import '../../core/routing/app_nav.dart';
 import '../../core/routing/app_routes.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/utils/formatter.dart';
@@ -80,9 +80,8 @@ class PriceHistoryScreen extends ConsumerWidget {
                     tooltip: MaterialLocalizations.of(
                       context,
                     ).backButtonTooltip,
-                    onPressed: () => context.canPop()
-                        ? context.pop()
-                        : context.go(AppRoutes.history),
+                    onPressed: () =>
+                        AppNav.goBack(context, fallback: AppRoutes.history),
                   ),
                   const SizedBox(width: AppTheme.gutterSm),
                   Expanded(
@@ -144,7 +143,7 @@ class PriceHistoryScreen extends ConsumerWidget {
                       body: l10n.noPriceHistoryBody,
                       action: PillButton(
                         l10n.openShoppingList,
-                        onPressed: () => context.go(AppRoutes.shopping),
+                        onPressed: () => AppNav.go(context, AppRoutes.shopping),
                       ),
                     );
                   }
@@ -385,7 +384,8 @@ class PriceHistoryScreen extends ConsumerWidget {
         TrendChart(
           values: unitPrices,
           labels: [for (final r in sorted) formatMonthDay(r.purchasedAt)],
-          semanticLabel: '$currency ${formatMoneyDigits(low)} – ${formatMoneyDigits(high)}',
+          semanticLabel:
+              '$currency ${formatMoneyDigits(low)} – ${formatMoneyDigits(high)}',
         ),
         Text(
           l10n.chartCurrencyNote(currency),

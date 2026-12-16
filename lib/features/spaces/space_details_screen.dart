@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
+import '../../core/routing/app_nav.dart';
 import '../../core/routing/app_routes.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/app_dialog.dart';
@@ -68,9 +68,8 @@ class SpaceDetailsScreen extends ConsumerWidget {
                     tooltip: MaterialLocalizations.of(
                       context,
                     ).backButtonTooltip,
-                    onPressed: () => context.canPop()
-                        ? context.pop()
-                        : context.go(AppRoutes.spaces),
+                    onPressed: () =>
+                        AppNav.goBack(context, fallback: AppRoutes.spaces),
                   ),
                   const SizedBox(width: AppTheme.gutterSm),
                   Expanded(
@@ -92,7 +91,7 @@ class SpaceDetailsScreen extends ConsumerWidget {
                       ),
                       shadow: AppTheme.shadowSm,
                       onTap: () =>
-                          context.push(AppRoutes.spaceEdit(spaceId)),
+                          AppNav.push(context, AppRoutes.spaceEdit(spaceId)),
                     ),
                   ],
                 ],
@@ -107,7 +106,7 @@ class SpaceDetailsScreen extends ConsumerWidget {
                       action: PillButton(
                         l10n.navHome,
                         variant: PillButtonVariant.tertiary,
-                        onPressed: () => context.go(AppRoutes.home),
+                        onPressed: () => AppNav.go(context, AppRoutes.home),
                       ),
                     )
                   : resolved == null
@@ -288,7 +287,7 @@ class SpaceDetailsScreen extends ConsumerWidget {
             child: PillButton(
               l10n.inviteMembers,
               onPressed: () =>
-                  context.push(AppRoutes.spaceInvite(space.id)),
+                  AppNav.push(context, AppRoutes.spaceInvite(space.id)),
             ),
           ),
 
@@ -300,7 +299,7 @@ class SpaceDetailsScreen extends ConsumerWidget {
             child: InkWell(
               borderRadius: BorderRadius.circular(AppTheme.radiusMd),
               onTap: () =>
-                  context.push(AppRoutes.spaceMembership(space.id)),
+                  AppNav.push(context, AppRoutes.spaceMembership(space.id)),
               child: Padding(
                 padding: const EdgeInsets.symmetric(
                   horizontal: AppTheme.gutterLg,
@@ -355,8 +354,6 @@ class SpaceDetailsScreen extends ConsumerWidget {
     }
   }
 }
-
-
 
 /// One member row: 36px tonal avatar + name (You) + equal-access line,
 /// with the owner-only trailing remove action.
@@ -423,5 +420,3 @@ class _MemberRow extends StatelessWidget {
     );
   }
 }
-
-

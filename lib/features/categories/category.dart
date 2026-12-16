@@ -1,3 +1,5 @@
+import '../../core/supabase/supabase_schema.dart';
+
 /// A space-scoped category (FR-CAT-01 seeds defaults, FR-CAT-02 allows
 /// custom ones). Row shape matches migration 0003.
 class Category {
@@ -18,11 +20,11 @@ class Category {
   final bool isDefault;
 
   factory Category.fromMap(Map<String, dynamic> m) => Category(
-        id: m['id'] as String,
-        spaceId: m['space_id'] as String,
-        name: m['name'] as String,
-        icon: m['icon'] as String? ?? 'category',
-        color: m['color'] as String? ?? '#3D5A80',
-        isDefault: m['is_default'] as bool? ?? false,
-      );
+    id: m[kColId] as String,
+    spaceId: m[kColSpaceId] as String,
+    name: m[kColName] as String,
+    icon: m[kColIcon] as String? ?? 'category',
+    color: m[kColColor] as String? ?? '#3D5A80',
+    isDefault: m[kColIsDefault] as bool? ?? false,
+  );
 }

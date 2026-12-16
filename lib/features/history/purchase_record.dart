@@ -1,3 +1,5 @@
+import '../../core/supabase/supabase_schema.dart';
+
 /// One immutable purchase record (FR-HIS-01).
 ///
 /// Lives in its own file so both the repository and its remote source can
@@ -24,13 +26,13 @@ class PurchaseRecord {
   final DateTime purchasedAt;
 
   factory PurchaseRecord.fromMap(Map<String, dynamic> m) => PurchaseRecord(
-    historyId: m['history_id'] as String,
-    itemId: m['item_id'] as String,
-    spaceId: m['space_id'] as String,
-    price: m['price'] as num,
-    quantity: m['quantity'] as num,
-    unit: m['unit'] as String?,
-    purchasedBy: m['purchased_by'] as String?,
-    purchasedAt: DateTime.parse(m['purchased_at'] as String),
+    historyId: m[kColHistoryId] as String,
+    itemId: m[kColItemId] as String,
+    spaceId: m[kColSpaceId] as String,
+    price: m[kColPrice] as num,
+    quantity: m[kColQuantity] as num,
+    unit: m[kColUnit] as String?,
+    purchasedBy: m[kColPurchasedBy] as String?,
+    purchasedAt: DateTime.parse(m[kColPurchasedAt] as String),
   );
 }

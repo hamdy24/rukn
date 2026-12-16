@@ -2,15 +2,15 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../core/config/app_config.dart';
+import '../../core/supabase/supabase_client_provider.dart';
 import 'auth_repository.dart';
 import 'supabase_auth_remote_source.dart';
 
-final authRepositoryProvider = Provider<AuthRepository>((ref) {
-  if (!AppConfig.hasSupabaseConfig) {
-    throw StateError('Supabase not configured (config.json missing)');
-  }
-  return AuthRepository(SupabaseAuthRemoteSource(Supabase.instance.client));
-});
+final authRepositoryProvider = Provider<AuthRepository>(
+  (ref) => AuthRepository(
+    SupabaseAuthRemoteSource(ref.watch(supabaseClientProvider)),
+  ),
+);
 
 /// Current session user; null when signed out or Supabase unconfigured.
 /// Watches the auth event stream so this recomputes on sign-in/out/refresh —

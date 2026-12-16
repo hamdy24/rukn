@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
+import '../../core/routing/app_nav.dart';
 import '../../core/routing/app_routes.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/utils/currency.dart';
@@ -201,7 +201,7 @@ class _CreateSpaceScreenState extends ConsumerState<CreateSpaceScreen> {
               width: double.infinity,
               child: PillButton(
                 l10n.openSpaceHome,
-                onPressed: () => context.go(AppRoutes.home),
+                onPressed: () => AppNav.go(context, AppRoutes.home),
               ),
             ),
             const SizedBox(height: AppTheme.gutterSm),
@@ -212,7 +212,7 @@ class _CreateSpaceScreenState extends ConsumerState<CreateSpaceScreen> {
                 l10n.inviteMembers,
                 variant: PillButtonVariant.secondary,
                 onPressed: () =>
-                    context.push(AppRoutes.spaceInvite(created.id)),
+                    AppNav.push(context, AppRoutes.spaceInvite(created.id)),
               ),
             ),
           ],

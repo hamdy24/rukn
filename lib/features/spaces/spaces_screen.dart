@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/l10n/locale_provider.dart';
+import '../../core/routing/app_nav.dart';
 import '../../core/routing/app_routes.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/badge.dart';
@@ -62,7 +63,7 @@ class SpacesScreen extends ConsumerWidget {
                       context,
                     ).backButtonTooltip,
                     onPressed: () =>
-                        context.canPop() ? context.pop() : context.go(AppRoutes.home),
+                        AppNav.goBack(context, fallback: AppRoutes.home),
                   ),
                   const SizedBox(width: AppTheme.gutterSm),
                   Expanded(
@@ -105,7 +106,8 @@ class SpacesScreen extends ConsumerWidget {
                     child: PillButton(
                       l10n.createSpace,
                       icon: Icons.add,
-                      onPressed: () => context.push(AppRoutes.spacesCreate),
+                      onPressed: () =>
+                          AppNav.push(context, AppRoutes.spacesCreate),
                     ),
                   ),
                   const SizedBox(width: AppTheme.gutterSm),
@@ -114,7 +116,8 @@ class SpacesScreen extends ConsumerWidget {
                       l10n.joinSpace,
                       icon: Icons.group_add,
                       variant: PillButtonVariant.secondary,
-                      onPressed: () => context.push(AppRoutes.spacesJoin),
+                      onPressed: () =>
+                          AppNav.push(context, AppRoutes.spacesJoin),
                     ),
                   ),
                 ],
@@ -178,8 +181,10 @@ class SpacesScreen extends ConsumerWidget {
                         return _ActiveSpaceCard(
                           space: space,
                           memberCount: memberCount,
-                          onDetails: () =>
-                              context.push(AppRoutes.spaceDetails(space.id)),
+                          onDetails: () => AppNav.push(
+                            context,
+                            AppRoutes.spaceDetails(space.id),
+                          ),
                         );
                       }
                       return _OtherSpaceCard(
@@ -295,7 +300,7 @@ Widget spacesCenteredHeader(BuildContext context, String title) {
         PillIconButton(
           icon: Icons.arrow_back,
           tooltip: MaterialLocalizations.of(context).backButtonTooltip,
-          onPressed: () => context.canPop() ? context.pop() : context.go(AppRoutes.home),
+          onPressed: () => AppNav.goBack(context, fallback: AppRoutes.home),
         ),
         const SizedBox(width: AppTheme.gutterSm),
         Expanded(
@@ -417,7 +422,7 @@ class _ActiveSpaceCard extends StatelessWidget {
                   iconSize: 15,
                   minHeight: null,
                   onTap: () =>
-                      context.push(AppRoutes.spaceInvite(space.id)),
+                      AppNav.push(context, AppRoutes.spaceInvite(space.id)),
                 ),
               ],
             ),

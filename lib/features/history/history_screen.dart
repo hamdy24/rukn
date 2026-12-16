@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
+import '../../core/routing/app_nav.dart';
 import '../../core/routing/app_routes.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/utils/formatter.dart';
@@ -57,7 +57,7 @@ class HistoryScreen extends ConsumerWidget {
                   'The ledger lives inside a space — create your '
                   'corner or join your partner’s first.',
               action: FilledButton(
-                onPressed: () => context.push(AppRoutes.spaces),
+                onPressed: () => AppNav.push(context, AppRoutes.spaces),
                 child: const Text('Open spaces'),
               ),
             );
@@ -272,7 +272,8 @@ class _HistoryScreenState extends ConsumerState<_HistoryBody> {
                         body: l10n.emptyHistoryBody,
                         action: PillButton(
                           l10n.goToShoppingList,
-                          onPressed: () => context.go(AppRoutes.shopping),
+                          onPressed: () =>
+                              AppNav.go(context, AppRoutes.shopping),
                         ),
                       )
                     : EmptyLedger(
@@ -360,7 +361,8 @@ class _HistoryScreenState extends ConsumerState<_HistoryBody> {
           onTap: () {
             // B6's trends surface is per-item: open the newest purchase
             // in the current view (empty list → the empty state).
-            context.push(
+            AppNav.push(
+              context,
               newestItemId == null
                   ? AppRoutes.historyPrice
                   : AppRoutes.historyPriceItem(newestItemId),
@@ -525,7 +527,8 @@ class _HistoryScreenState extends ConsumerState<_HistoryBody> {
             currency: widget.currency,
             locale: locale,
             l10n: l10n,
-            onTap: () => context.push(AppRoutes.historyRecord(r.historyId)),
+            onTap: () =>
+                AppNav.push(context, AppRoutes.historyRecord(r.historyId)),
           ),
       ],
     );

@@ -1,3 +1,4 @@
+import '../../core/supabase/supabase_schema.dart';
 import '../../core/utils/currency.dart';
 
 /// Membership roles (FR-SPC-02): owner and editor both have full CRUD
@@ -32,21 +33,21 @@ class Space {
   bool get isOwner => role == kRoleOwner;
 
   factory Space.fromMap(Map<String, dynamic> map) => Space(
-        id: map['id'] as String,
-        name: map['name'] as String,
-        ownerId: map['owner_id'] as String,
-        role: map['role'] as String,
-        inviteCode: map['invite_code'] as String?,
-        currency: map['currency'] as String? ?? kCurrencyEgp,
+        id: map[kColId] as String,
+        name: map[kColName] as String,
+        ownerId: map[kColOwnerId] as String,
+        role: map[kColRole] as String,
+        inviteCode: map[kColInviteCode] as String?,
+        currency: map[kColCurrency] as String? ?? kCurrencyEgp,
       );
 
   Map<String, dynamic> toMap() => {
-        'id': id,
-        'name': name,
-        'owner_id': ownerId,
-        'role': role,
-        'invite_code': inviteCode,
-        'currency': currency,
+        kColId: id,
+        kColName: name,
+        kColOwnerId: ownerId,
+        kColRole: role,
+        kColInviteCode: inviteCode,
+        kColCurrency: currency,
       };
 }
 
@@ -71,12 +72,12 @@ class SpaceMember {
   bool get isOwner => role == kRoleOwner;
 
   factory SpaceMember.fromMap(Map<String, dynamic> m) => SpaceMember(
-        userId: m['user_id'] as String,
-        role: m['role'] as String,
-        email: m['email'] as String?,
-        displayName: m['display_name'] as String?,
-        joinedAt: m['joined_at'] == null
+        userId: m[kColUserId] as String,
+        role: m[kColRole] as String,
+        email: m[kColEmail] as String?,
+        displayName: m[kColDisplayName] as String?,
+        joinedAt: m[kColJoinedAt] == null
             ? null
-            : DateTime.parse(m['joined_at'] as String),
+            : DateTime.parse(m[kColJoinedAt] as String),
       );
 }

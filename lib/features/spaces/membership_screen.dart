@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
+import '../../core/routing/app_nav.dart';
 import '../../core/routing/app_routes.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/app_dialog.dart';
@@ -56,7 +56,7 @@ class MembershipScreen extends ConsumerWidget {
                   action: PillButton(
                     l10n.navHome,
                     variant: PillButtonVariant.tertiary,
-                    onPressed: () => context.go(AppRoutes.home),
+                    onPressed: () => AppNav.go(context, AppRoutes.home),
                   ),
                 ),
               ),
@@ -162,7 +162,7 @@ class MembershipScreen extends ConsumerWidget {
       await ref.read(spacesRepositoryProvider).leaveSpace(spaceId: space.id);
       ref.invalidate(spacesProvider);
       if (!context.mounted) return;
-      context.go(AppRoutes.spaces);
+      AppNav.go(context, AppRoutes.spaces);
     } catch (e) {
       if (!context.mounted) return;
       AppToast.show(context, '$e', tone: ToastTone.error);
@@ -188,7 +188,7 @@ class MembershipScreen extends ConsumerWidget {
       await ref.read(spacesRepositoryProvider).deleteSpace(space.id);
       ref.invalidate(spacesProvider);
       if (!context.mounted) return;
-      context.go(AppRoutes.spaces);
+      AppNav.go(context, AppRoutes.spaces);
     } catch (e) {
       if (!context.mounted) return;
       AppToast.show(context, '$e', tone: ToastTone.error);
@@ -291,5 +291,3 @@ class _MembershipCard extends StatelessWidget {
     );
   }
 }
-
-

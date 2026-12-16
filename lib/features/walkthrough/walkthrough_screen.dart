@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
+import '../../core/routing/app_nav.dart';
 import '../../core/routing/app_routes.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/utils/currency.dart';
@@ -33,7 +33,7 @@ class _WalkthroughScreenState extends ConsumerState<WalkthroughScreen> {
 
   Future<void> _finish() async {
     await ref.read(walkthroughSeenProvider.notifier).markSeen();
-    if (mounted) context.go(AppRoutes.home);
+    if (mounted) AppNav.go(context, AppRoutes.home);
   }
 
   void _next() {
@@ -71,10 +71,7 @@ class _WalkthroughScreenState extends ConsumerState<WalkthroughScreen> {
           children: [
             Align(
               alignment: AlignmentDirectional.centerEnd,
-              child: TextButton(
-                onPressed: _finish,
-                child: Text(l10n.walkSkip),
-              ),
+              child: TextButton(onPressed: _finish, child: Text(l10n.walkSkip)),
             ),
             Expanded(
               child: PageView(
@@ -145,8 +142,11 @@ class _WalkthroughScreenState extends ConsumerState<WalkthroughScreen> {
 }
 
 class _BrandPage extends StatelessWidget {
-  const _BrandPage(
-      {required this.word, required this.title, required this.body});
+  const _BrandPage({
+    required this.word,
+    required this.title,
+    required this.body,
+  });
 
   final String word;
   final String title;
@@ -206,8 +206,11 @@ class _DemoPage extends StatelessWidget {
         children: [
           art,
           const SizedBox(height: 34),
-          Text(title,
-              textAlign: TextAlign.center, style: theme.textTheme.headlineSmall),
+          Text(
+            title,
+            textAlign: TextAlign.center,
+            style: theme.textTheme.headlineSmall,
+          ),
           const SizedBox(height: 10),
           Text(
             body,
@@ -268,9 +271,9 @@ class _DeriveDemoState extends State<_DeriveDemo>
   }
 
   Animation<double> _at(double begin, double end) => CurvedAnimation(
-        parent: _c,
-        curve: Interval(begin, end, curve: Curves.easeOutCubic),
-      );
+    parent: _c,
+    curve: Interval(begin, end, curve: Curves.easeOutCubic),
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -298,9 +301,7 @@ class _DeriveDemoState extends State<_DeriveDemo>
             padding: const EdgeInsets.symmetric(vertical: 7),
             child: Row(
               children: [
-                Expanded(
-                  child: Text(name, style: theme.textTheme.bodyLarge),
-                ),
+                Expanded(child: Text(name, style: theme.textTheme.bodyLarge)),
                 StatusStamp(stamp, color: color, filled: kind == _stampOut),
               ],
             ),
@@ -328,8 +329,12 @@ class _DeriveDemoState extends State<_DeriveDemo>
         const SizedBox(height: 6),
         Container(height: 1, color: theme.colorScheme.outline),
         for (var i = 0; i < rows.length; i++)
-          row(rows[i].$1, rows[i].$2, rows[i].$3,
-              _at(0.1 + i * 0.12, 0.4 + i * 0.12)),
+          row(
+            rows[i].$1,
+            rows[i].$2,
+            rows[i].$3,
+            _at(0.1 + i * 0.12, 0.4 + i * 0.12),
+          ),
         const SizedBox(height: 14),
         FadeTransition(
           opacity: _at(0.55, 0.7),
@@ -360,9 +365,16 @@ class _DeriveDemoState extends State<_DeriveDemo>
               child: Row(
                 children: [
                   Expanded(
-                      child: Text(l10n.demoMilk, style: theme.textTheme.bodyLarge)),
-                  Icon(Icons.shopping_basket_outlined,
-                      size: 18, color: theme.colorScheme.primary),
+                    child: Text(
+                      l10n.demoMilk,
+                      style: theme.textTheme.bodyLarge,
+                    ),
+                  ),
+                  Icon(
+                    Icons.shopping_basket_outlined,
+                    size: 18,
+                    color: theme.colorScheme.primary,
+                  ),
                 ],
               ),
             ),
@@ -380,10 +392,16 @@ class _DeriveDemoState extends State<_DeriveDemo>
               child: Row(
                 children: [
                   Expanded(
-                      child:
-                          Text(l10n.demoDetergent, style: theme.textTheme.bodyLarge)),
-                  Icon(Icons.shopping_basket_outlined,
-                      size: 18, color: theme.colorScheme.primary),
+                    child: Text(
+                      l10n.demoDetergent,
+                      style: theme.textTheme.bodyLarge,
+                    ),
+                  ),
+                  Icon(
+                    Icons.shopping_basket_outlined,
+                    size: 18,
+                    color: theme.colorScheme.primary,
+                  ),
                 ],
               ),
             ),
@@ -442,10 +460,12 @@ class _PriceLineDemoState extends State<_PriceLineDemo>
     return AnimatedBuilder(
       animation: _c,
       builder: (context, _) {
-        final lineT = Curves.easeOutCubic
-            .transform((_c.value / 0.7).clamp(0.0, 1.0));
-        final totalT = Curves.easeOutCubic
-            .transform(((_c.value - 0.7) / 0.3).clamp(0.0, 1.0));
+        final lineT = Curves.easeOutCubic.transform(
+          (_c.value / 0.7).clamp(0.0, 1.0),
+        );
+        final totalT = Curves.easeOutCubic.transform(
+          ((_c.value - 0.7) / 0.3).clamp(0.0, 1.0),
+        );
         return Column(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -516,17 +536,24 @@ class _PriceLineDemoState extends State<_PriceLineDemo>
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
-                  Text(l10n.demoThisMonth,
-                      style: theme.textTheme.bodySmall
-                          ?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+                  Text(
+                    l10n.demoThisMonth,
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: theme.colorScheme.onSurfaceVariant,
+                    ),
+                  ),
                   const SizedBox(width: 10),
                   Text(
-                    formatMoney(1240, kCurrencyEgp, Localizations.localeOf(context)),
+                    formatMoney(
+                      1240,
+                      kCurrencyEgp,
+                      Localizations.localeOf(context),
+                    ),
                     style: AppTheme.tabular(theme.textTheme.titleLarge)
                         .copyWith(
-                      color: theme.colorScheme.primary,
-                      fontWeight: FontWeight.w700,
-                    ),
+                          color: theme.colorScheme.primary,
+                          fontWeight: FontWeight.w700,
+                        ),
                   ),
                 ],
               ),
@@ -571,8 +598,7 @@ class _MiniPricePainter extends CustomPainter {
       canvas.drawLine(Offset(0, y), Offset(w, y), rulePaint);
     }
 
-    final path = Path()
-      ..moveTo(_pts.first.$1 * w, _pts.first.$2 * h);
+    final path = Path()..moveTo(_pts.first.$1 * w, _pts.first.$2 * h);
     for (final p in _pts.skip(1)) {
       path.lineTo(p.$1 * w, p.$2 * h);
     }
@@ -646,13 +672,17 @@ class _InviteStamp extends StatelessWidget {
         Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(Icons.person_outline,
-                size: 18, color: theme.colorScheme.onSurfaceVariant),
+            Icon(
+              Icons.person_outline,
+              size: 18,
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
             const SizedBox(width: 6),
             Text(
               l10n.demoPartnerJoins,
-              style: theme.textTheme.bodySmall
-                  ?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
             ),
           ],
         ),

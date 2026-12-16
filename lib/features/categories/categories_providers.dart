@@ -1,19 +1,16 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../core/config/app_config.dart';
+import '../../core/supabase/supabase_client_provider.dart';
 import 'categories_repository.dart';
 import 'category.dart';
 import 'supabase_categories_remote_source.dart';
 
-final categoriesRepositoryProvider = Provider<CategoriesRepository>((ref) {
-  if (!AppConfig.hasSupabaseConfig) {
-    throw StateError('Supabase not configured (config.json missing)');
-  }
-  return CategoriesRepository(
-    SupabaseCategoriesRemoteSource(Supabase.instance.client),
-  );
-});
+final categoriesRepositoryProvider = Provider<CategoriesRepository>(
+  (ref) => CategoriesRepository(
+    SupabaseCategoriesRemoteSource(ref.watch(supabaseClientProvider)),
+  ),
+);
 
 /// Live category list for a space (seeded defaults + custom ones).
 final categoriesProvider = StreamProvider.autoDispose

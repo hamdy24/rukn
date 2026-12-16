@@ -1,5 +1,6 @@
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../core/supabase/supabase_schema.dart';
 import 'categories_remote_source.dart';
 import 'category.dart';
 
@@ -13,17 +14,17 @@ class SupabaseCategoriesRemoteSource implements CategoriesRemoteSource {
 
   @override
   Stream<List<Category>> watchCategories(String spaceId) => _client
-      .from('categories')
-      .stream(primaryKey: ['id'])
-      .eq('space_id', spaceId)
-      .order('created_at')
+      .from(kTableCategories)
+      .stream(primaryKey: [kColId])
+      .eq(kColSpaceId, spaceId)
+      .order(kColCreatedAt)
       .map((rows) => rows.map(Category.fromMap).toList());
 
   @override
   Future<void> create({required String spaceId, required String name}) async {
-    await _client.from('categories').insert({
-      'space_id': spaceId,
-      'name': name.trim(),
+    await _client.from(kTableCategories).insert({
+      kColSpaceId: spaceId,
+      kColName: name.trim(),
     });
   }
 
@@ -32,11 +33,11 @@ class SupabaseCategoriesRemoteSource implements CategoriesRemoteSource {
   @override
   Future<void> rename({required String categoryId, required String name}) =>
       _client
-          .from('categories')
-          .update({'name': name.trim()})
-          .eq('id', categoryId);
+          .from(kTableCategories)
+          .update({kColName: name.trim()})
+          .eq(kColId, categoryId);
 
   @override
   Future<void> delete(String categoryId) =>
-      _client.from('categories').delete().eq('id', categoryId);
+      _client.from(kTableCategories).delete().eq(kColId, categoryId);
 }

@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import 'package:share_plus/share_plus.dart';
 
+import '../../core/routing/app_nav.dart';
 import '../../core/routing/app_routes.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/button.dart';
@@ -56,7 +56,7 @@ class InviteMembersScreen extends ConsumerWidget {
                       action: PillButton(
                         l10n.navHome,
                         variant: PillButtonVariant.tertiary,
-                        onPressed: () => context.go(AppRoutes.home),
+                        onPressed: () => AppNav.go(context, AppRoutes.home),
                       ),
                     )
                   : resolved == null

@@ -27,7 +27,9 @@ class RuknApp extends ConsumerWidget {
     // Offline replay (NFR-01): run queued mutations whenever a session is
     // present — app start (initialSession), sign-in, and token refresh.
     ref.listen(authStateChangesProvider, (_, next) {
-      if (next.value?.session != null) replayWithSupabase();
+      if (next.value?.session != null) {
+        ref.read(offlineReplayProvider).replay();
+      }
     });
 
     // First frame(s): the seen-flag decides between walkthrough and app —

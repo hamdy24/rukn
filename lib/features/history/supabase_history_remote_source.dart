@@ -1,5 +1,6 @@
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../core/supabase/supabase_schema.dart';
 import '../inventory/inventory_item.dart';
 import 'history_remote_source.dart';
 import 'purchase_record.dart';
@@ -23,13 +24,13 @@ class SupabaseHistoryRemoteSource implements HistoryRemoteSource {
     num? updatedHomeStock,
   }) async {
     await _client.rpc(
-      'checkout_item',
+      kRpcCheckoutItem,
       params: {
-        'p_item_id': item.itemId,
-        'p_price': pricePaid,
-        'p_quantity': quantityBought,
-        'p_unit': item.lastPurchasedUnit,
-        'p_updated_stock': updatedHomeStock,
+        kParamItemId: item.itemId,
+        kParamPrice: pricePaid,
+        kParamQuantity: quantityBought,
+        kParamUnit: item.lastPurchasedUnit,
+        kParamUpdatedStock: updatedHomeStock,
       },
     );
   }
@@ -41,22 +42,26 @@ class SupabaseHistoryRemoteSource implements HistoryRemoteSource {
     DateTime? to,
   }) async {
     var query = _client
-        .from('purchase_history')
+        .from(kTablePurchaseHistory)
         .select()
-        .eq('space_id', spaceId);
-    if (from != null) query = query.gte('purchased_at', from.toIso8601String());
-    if (to != null) query = query.lte('purchased_at', to.toIso8601String());
-    final rows = await query.order('purchased_at', ascending: false);
+        .eq(kColSpaceId, spaceId);
+    if (from != null) {
+      query = query.gte(kColPurchasedAt, from.toIso8601String());
+    }
+    if (to != null) {
+      query = query.lte(kColPurchasedAt, to.toIso8601String());
+    }
+    final rows = await query.order(kColPurchasedAt, ascending: false);
     return rows.map(PurchaseRecord.fromMap).toList();
   }
 
   @override
   Future<List<PurchaseRecord>> historyForItem(String itemId) async {
     final rows = await _client
-        .from('purchase_history')
+        .from(kTablePurchaseHistory)
         .select()
-        .eq('item_id', itemId)
-        .order('purchased_at', ascending: false);
+        .eq(kColItemId, itemId)
+        .order(kColPurchasedAt, ascending: false);
     return rows.map(PurchaseRecord.fromMap).toList();
   }
 }

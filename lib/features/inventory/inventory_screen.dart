@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../core/offline/offline_queue.dart';
+import '../../core/routing/app_nav.dart';
 import '../../core/routing/app_routes.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/app_dialog.dart';
@@ -30,8 +30,10 @@ class InventoryScreen extends ConsumerWidget {
     final storedSpaceId = ref.watch(lastActiveSpaceIdProvider).value ?? '';
     // Falls back to the first space when the stored id went stale
     // (space left/deleted) — also feeds the add-item FAB.
-    final spaceId =
-        resolveActiveSpaceId(spacesAsync.value ?? const [], storedSpaceId);
+    final spaceId = resolveActiveSpaceId(
+      spacesAsync.value ?? const [],
+      storedSpaceId,
+    );
 
     return Scaffold(
       // The floating shell dock anchors this screen's FAB via contentBottom,
@@ -51,10 +53,9 @@ class InventoryScreen extends ConsumerWidget {
             onPressed: spaceId.isEmpty
                 ? null
                 : () => showDialog<void>(
-                      context: context,
-                      builder: (_) =>
-                          ManageCategoriesDialog(spaceId: spaceId),
-                    ),
+                    context: context,
+                    builder: (_) => ManageCategoriesDialog(spaceId: spaceId),
+                  ),
           ),
         ],
       ),
@@ -110,10 +111,11 @@ class _NoSpaces extends StatelessWidget {
     return EmptyLedger(
       art: const CornerArt(),
       title: 'No space yet',
-      body: 'Inventory lives inside a space. Create your home\u2019s corner '
+      body:
+          'Inventory lives inside a space. Create your home\u2019s corner '
           'or join your partner\u2019s first.',
       action: FilledButton(
-        onPressed: () => context.push(AppRoutes.spaces),
+        onPressed: () => AppNav.push(context, AppRoutes.spaces),
         child: const Text('Open spaces'),
       ),
     );
@@ -138,7 +140,8 @@ class _ItemList extends ConsumerWidget {
           return EmptyLedger(
             art: const ShelfArt(),
             title: 'The shelf is bare',
-            body: 'Add what your home keeps — staples, cleaners, '
+            body:
+                'Add what your home keeps — staples, cleaners, '
                 'anything. Status and priority turn it into a shopping '
                 'list by itself.',
             action: FilledButton.icon(
@@ -152,27 +155,33 @@ class _ItemList extends ConsumerWidget {
           children: [
             DismissibleHint(
               flagKey: _kHintToggleFlag,
-              message: 'Tap a row to flip its status (IN \u2194 LOW \u2194 '
+              message:
+                  'Tap a row to flip its status (IN \u2194 LOW \u2194 '
                   'OUT). Anything not IN lands on Shopping automatically.',
             ),
-            SectionHeading('All items',
-                trailing: Text(
-                  '${items.length}',
-                  style: theme.textTheme.labelLarge
-                      ?.copyWith(color: theme.colorScheme.primary),
-                )),
+            SectionHeading(
+              'All items',
+              trailing: Text(
+                '${items.length}',
+                style: theme.textTheme.labelLarge?.copyWith(
+                  color: theme.colorScheme.primary,
+                ),
+              ),
+            ),
             Expanded(
               child: ListView.separated(
                 // Dock clearance (design page `pb-24`): last row ends above
                 // the floating pill, scaling with the system inset.
-                padding:
-                    EdgeInsets.only(bottom: NavDock.clearanceOf(context)),
+                padding: EdgeInsets.only(bottom: NavDock.clearanceOf(context)),
                 itemCount: items.length,
                 separatorBuilder: (_, _) =>
                     Divider(indent: 20, endIndent: 20, height: 1),
                 itemBuilder: (context, index) {
                   final item = items[index];
-                  return _ItemRow(item: item, onTap: () => toggleItem(context, ref, item));
+                  return _ItemRow(
+                    item: item,
+                    onTap: () => toggleItem(context, ref, item),
+                  );
                 },
               ),
             ),
@@ -196,8 +205,11 @@ class _ItemRow extends StatelessWidget {
     final (label, color, filled) = switch (item.stockStatus) {
       StockStatus.inStock => (l10n.stampIn, AppTheme.inStock, false),
       StockStatus.lowStock => (l10n.stampLow, AppTheme.lowStock, false),
-      StockStatus.outOfStock =>
-        (l10n.stampOut, theme.colorScheme.primary, true),
+      StockStatus.outOfStock => (
+        l10n.stampOut,
+        theme.colorScheme.primary,
+        true,
+      ),
     };
     return InkWell(
       onTap: onTap,
@@ -243,13 +255,15 @@ Future<void> toggleItem(
     await ref.read(inventoryRepositoryProvider).toggleStatus(item);
   } catch (e) {
     if (isNetworkError(e)) {
-      await ref.read(offlineQueueProvider).enqueue({
-        'op': kOpToggle,
-        'item_id': item.itemId,
-        'space_id': item.spaceId,
-        'stock_status': item.nextStatus.stockStatus.value,
-        'at': DateTime.now().toIso8601String(),
-      });
+      await ref
+          .read(offlineQueueProvider)
+          .enqueue(
+            ToggleQueuedOp(
+              itemId: item.itemId,
+              stockStatus: item.nextStatus.stockStatus,
+              enqueuedAt: DateTime.now(),
+            ),
+          );
       if (!context.mounted) return;
       AppToast.show(
         context,
