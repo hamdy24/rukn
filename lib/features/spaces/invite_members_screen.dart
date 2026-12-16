@@ -106,9 +106,7 @@ class InviteMembersScreen extends ConsumerWidget {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const Center(
-                child: IconDisc(Icons.qr_code_2, size: 56),
-              ),
+              const Center(child: IconDisc(Icons.qr_code_2, size: 56)),
               const SizedBox(height: AppTheme.gutterLg),
               Text(
                 space.name,
@@ -232,9 +230,15 @@ class InviteMembersScreen extends ConsumerWidget {
                             ),
                           ),
                         );
-                      } catch (e) {
+                      } catch (_) {
                         if (!context.mounted) return;
-                        AppToast.show(context, '$e', tone: ToastTone.error);
+                        // Present a clean message, not the raw exception
+                        // (the app-wide error handler lands later).
+                        AppToast.show(
+                          context,
+                          l10n.actionFailed,
+                          tone: ToastTone.error,
+                        );
                       }
                     },
                   ),

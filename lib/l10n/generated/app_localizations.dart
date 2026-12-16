@@ -1496,6 +1496,12 @@ abstract class AppLocalizations {
   /// **'Could not load price history: {error}'**
   String loadFailedPriceHistory(String error);
 
+  /// Generic action failure shown to the user instead of a raw exception
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Please try again.'**
+  String get actionFailed;
+
   /// No description provided for @itemNameFallback.
   ///
   /// In en, this message translates to:

@@ -861,6 +861,9 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get actionFailed => 'Something went wrong. Please try again.';
+
+  @override
   String get itemNameFallback => 'Item';
 
   @override

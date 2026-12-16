@@ -476,6 +476,10 @@
       "error": { "type": "String" }
     }
   },
+  "actionFailed": "Something went wrong. Please try again.",
+  "@actionFailed": {
+    "description": "Generic action failure shown to the user instead of a raw exception"
+  },
   "itemNameFallback": "Item",
   "spaceNameHint": "Maadi Apartment"
 }

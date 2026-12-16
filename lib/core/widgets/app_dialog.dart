@@ -59,6 +59,25 @@ class AppDialog {
       ),
     );
   }
+
+  /// Bespoke dialog that doesn't fit [confirm] or [prompt]: the service
+  /// still owns the single `showDialog` entry point (PR #2 review — no
+  /// screen calls `showDialog` directly) while the caller supplies a fully
+  /// custom [child]. Reusable/generic dialogs get their own dedicated
+  /// method above instead of going through here.
+  ///
+  /// Returns the value the dialog pops with, or null when dismissed.
+  static Future<T?> custom<T>({
+    required BuildContext context,
+    required Widget child,
+    bool barrierDismissible = true,
+  }) {
+    return showDialog<T>(
+      context: context,
+      barrierDismissible: barrierDismissible,
+      builder: (_) => child,
+    );
+  }
 }
 
 class _ConfirmDialog extends StatelessWidget {
@@ -194,10 +213,7 @@ class _PromptDialogState extends State<_PromptDialog> {
           children: [
             SizedBox(
               height: 48,
-              child: PillButton(
-                widget.confirmLabel,
-                onPressed: _submit,
-              ),
+              child: PillButton(widget.confirmLabel, onPressed: _submit),
             ),
             SizedBox(
               height: 48,

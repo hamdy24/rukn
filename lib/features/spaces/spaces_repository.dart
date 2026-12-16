@@ -1,53 +1,30 @@
-import 'package:supabase_flutter/supabase_flutter.dart';
-
 import '../../core/utils/currency.dart';
 import 'space_model.dart';
+import 'spaces_remote_source.dart';
 
 /// Spaces CRUD + join-by-code (FR-SPC-01…05).
+///
+/// Domain-facing facade over [SpacesRemoteSource] (PR #2 review, clean
+/// architecture): the repository no longer constructs or holds a Supabase
+/// client, and row → entity conversion lives in the remote source.
 class SpacesRepository {
-  SpacesRepository(this._client);
+  SpacesRepository(this._remoteSource);
 
-  final SupabaseClient _client;
+  final SpacesRemoteSource _remoteSource;
 
   /// Spaces the current user belongs to (RLS-scoped server-side).
-  Future<List<Space>> listMySpaces() async {
-    final rows = await _client
-        .from('spaces')
-        .select(
-          'id, name, owner_id, invite_code, currency, role:space_members(role)',
-        )
-        .order('created_at');
-    return _rowsToSpaces(rows);
-  }
+  Future<List<Space>> listMySpaces() => _remoteSource.listMySpaces();
 
-  Stream<List<Space>> watchMySpaces() => _client
-      .from('spaces')
-      .stream(primaryKey: ['id'])
-      .order('created_at')
-      .map(_rowsToSpaces);
+  Stream<List<Space>> watchMySpaces() => _remoteSource.watchMySpaces();
 
   Future<Space> createSpace({
     required String name,
     String currency = kCurrencyEgp,
-  }) async {
-    final userId =
-        _client.auth.currentUser?.id ??
-        (throw StateError('Cannot create a space while signed out'));
-    final row = await _client
-        .from('spaces')
-        .insert({'name': name, 'owner_id': userId, 'currency': currency})
-        .select(
-          'id, name, owner_id, invite_code, currency, role:space_members(role)',
-        )
-        .single();
-    return _rowsToSpaces([row]).first;
-  }
+  }) => _remoteSource.createSpace(name: name, currency: currency);
 
   /// Accepting an invite links the partner to that Space (FR-SPC-03).
-  Future<void> joinByCode({required String code}) => _client.rpc(
-    'join_space_by_code',
-    params: {'p_code': code.trim().toUpperCase()},
-  );
+  Future<void> joinByCode({required String code}) =>
+      _remoteSource.joinByCode(code: code);
 
   /// Members update a Space's name/currency from Edit Space (FR-SPC-02 —
   /// owner and editor both have full CRUD). RLS: `spaces_update_member`
@@ -56,74 +33,27 @@ class SpacesRepository {
     required String spaceId,
     required String name,
     required String currency,
-  }) async {
-    final row = await _client
-        .from('spaces')
-        .update({'name': name, 'currency': currency})
-        .eq('id', spaceId)
-        .select(
-          'id, name, owner_id, invite_code, currency, role:space_members(role)',
-        )
-        .single();
-    return _rowsToSpaces([row]).first;
-  }
+  }) => _remoteSource.updateSpace(
+    spaceId: spaceId,
+    name: name,
+    currency: currency,
+  );
 
   Future<void> leaveSpace({required String spaceId}) =>
-      _client.from('space_members').delete().eq('space_id', spaceId);
+      _remoteSource.leaveSpace(spaceId: spaceId);
 
   /// Members of a space (RLS: owner sees every row, editor only self) plus
-  /// each member's basic profile — profiles come from a second query because
-  /// PostgREST has no FK between space_members and profiles (both point at
-  /// auth.users); migration 0008 grants co-member profile visibility.
-  Future<List<SpaceMember>> listMembers(String spaceId) async {
-    final memberRows = await _client
-        .from('space_members')
-        .select('user_id, role, joined_at')
-        .eq('space_id', spaceId)
-        .order('joined_at');
-    if (memberRows.isEmpty) return const [];
-
-    final userIds = memberRows.map((r) => r['user_id'] as String).toList();
-    final profileRows = await _client
-        .from('profiles')
-        .select('user_id, email, display_name')
-        .inFilter('user_id', userIds);
-    final profiles = {for (final p in profileRows) p['user_id'] as String: p};
-
-    return memberRows.map((m) {
-      final p = profiles[m['user_id']];
-      return SpaceMember.fromMap({
-        ...m,
-        'email': p?['email'],
-        'display_name': p?['display_name'],
-      });
-    }).toList();
-  }
+  /// each member's basic profile.
+  Future<List<SpaceMember>> listMembers(String spaceId) =>
+      _remoteSource.listMembers(spaceId);
 
   /// Owner removes a member (FR-SPC-05); RLS `members_delete_own_or_owner`.
   Future<void> removeMember({
     required String spaceId,
     required String userId,
-  }) => _client
-      .from('space_members')
-      .delete()
-      .eq('space_id', spaceId)
-      .eq('user_id', userId);
+  }) => _remoteSource.removeMember(spaceId: spaceId, userId: userId);
 
   /// Owner deletes the whole space (cascade) — RLS `spaces_delete_owner`.
   Future<void> deleteSpace(String spaceId) =>
-      _client.from('spaces').delete().eq('id', spaceId);
-
-  List<Space> _rowsToSpaces(List<Map<String, dynamic>> rows) {
-    // Realtime stream rows carry no embedded space_members(role) — derive
-    // owner from owner_id (schema allows only owner/editor).
-    final uid = _client.auth.currentUser?.id;
-    return rows.map((row) {
-      final member = row['role'];
-      final role = (member is Map && member['role'] != null)
-          ? member['role'] as String
-          : (row['owner_id'] == uid ? kRoleOwner : kRoleEditor);
-      return Space.fromMap({...row, 'role': role});
-    }).toList();
-  }
+      _remoteSource.deleteSpace(spaceId);
 }

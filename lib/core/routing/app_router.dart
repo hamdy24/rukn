@@ -25,10 +25,10 @@ import 'app_routes.dart';
 
 /// Root router — ledger shell (M0–M7 history in extras/IMPLEMENTATION_PLAN.md).
 ///
-/// Every `path:` reads from [AppRoutes] (magic-string rule): the routes
-/// class is the single source for both declarations and navigation, and
-/// nested Spaces/History children are declared flat with their full path
-/// so no path literal lives outside it.
+/// Every `path:` and `name:` reads from [AppRoutes] (magic-string rule):
+/// the routes class is the single source for declarations and navigation,
+/// and nested Spaces/History children are declared flat with their full
+/// path so no path or name literal lives outside it.
 ///
 /// Guards, in order:
 /// 1. First-run walkthrough (FR onboarding): seen flag from
@@ -58,7 +58,7 @@ final routerProvider = Provider<GoRouter>((ref) {
     routes: [
       GoRoute(
         path: AppRoutes.welcome,
-        name: 'welcome',
+        name: AppRoutes.welcomeName,
         builder: (context, state) => const WalkthroughScreen(),
       ),
       StatefulShellRoute.indexedStack(
@@ -69,7 +69,7 @@ final routerProvider = Provider<GoRouter>((ref) {
             routes: [
               GoRoute(
                 path: AppRoutes.home,
-                name: 'home',
+                name: AppRoutes.homeName,
                 builder: (context, state) => const HomeScreen(),
               ),
             ],
@@ -78,7 +78,7 @@ final routerProvider = Provider<GoRouter>((ref) {
             routes: [
               GoRoute(
                 path: AppRoutes.inventory,
-                name: 'inventory',
+                name: AppRoutes.inventoryName,
                 builder: (context, state) => const InventoryScreen(),
               ),
             ],
@@ -87,7 +87,7 @@ final routerProvider = Provider<GoRouter>((ref) {
             routes: [
               GoRoute(
                 path: AppRoutes.shopping,
-                name: 'shopping',
+                name: AppRoutes.shoppingName,
                 builder: (context, state) => const ShoppingScreen(),
               ),
             ],
@@ -96,7 +96,7 @@ final routerProvider = Provider<GoRouter>((ref) {
             routes: [
               GoRoute(
                 path: AppRoutes.history,
-                name: 'history',
+                name: AppRoutes.historyName,
                 builder: (context, state) => const HistoryScreen(),
               ),
             ],
@@ -105,7 +105,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: AppRoutes.auth,
-        name: 'auth',
+        name: AppRoutes.authName,
         builder: (context, state) => const AuthScreen(),
       ),
       // B3 Spaces surfaces: overview, then Create / Join pushed from the
@@ -113,50 +113,50 @@ final routerProvider = Provider<GoRouter>((ref) {
       // Space, with Invite + Membership nested under it.
       GoRoute(
         path: AppRoutes.spaces,
-        name: 'spaces',
+        name: AppRoutes.spacesName,
         builder: (context, state) => const SpacesScreen(),
       ),
       GoRoute(
         path: AppRoutes.spacesCreate,
-        name: 'spaces-create',
+        name: AppRoutes.spacesCreateName,
         builder: (context, state) => const CreateSpaceScreen(),
       ),
       GoRoute(
         path: AppRoutes.spacesJoin,
-        name: 'spaces-join',
+        name: AppRoutes.spacesJoinName,
         builder: (context, state) => const JoinSpaceScreen(),
       ),
       GoRoute(
         path: AppRoutes.spaceDetailsPattern,
-        name: 'space-details',
+        name: AppRoutes.spaceDetailsName,
         builder: (context, state) => SpaceDetailsScreen(
           spaceId: state.pathParameters[AppRoutes.spaceIdParam]!,
         ),
       ),
       GoRoute(
         path: AppRoutes.spaceEditPattern,
-        name: 'space-edit',
+        name: AppRoutes.spaceEditName,
         builder: (context, state) => EditSpaceScreen(
           spaceId: state.pathParameters[AppRoutes.spaceIdParam]!,
         ),
       ),
       GoRoute(
         path: AppRoutes.spaceInvitePattern,
-        name: 'space-invite',
+        name: AppRoutes.spaceInviteName,
         builder: (context, state) => InviteMembersScreen(
           spaceId: state.pathParameters[AppRoutes.spaceIdParam]!,
         ),
       ),
       GoRoute(
         path: AppRoutes.spaceMembershipPattern,
-        name: 'space-membership',
+        name: AppRoutes.spaceMembershipName,
         builder: (context, state) => MembershipScreen(
           spaceId: state.pathParameters[AppRoutes.spaceIdParam]!,
         ),
       ),
       GoRoute(
         path: AppRoutes.activity,
-        name: 'activity',
+        name: AppRoutes.activityName,
         builder: (context, state) => const ActivityScreen(),
       ),
       // B6 detail surfaces — pushed *over* the shell (no dock), like the
@@ -164,7 +164,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       // Item Price History (J-18, itemId optional → empty state).
       GoRoute(
         path: AppRoutes.historyRecordPattern,
-        name: 'history-record',
+        name: AppRoutes.historyRecordName,
         builder: (context, state) => RecordDetailsScreen(
           historyId: state.pathParameters[AppRoutes.historyIdParam]!,
         ),
@@ -174,12 +174,12 @@ final routerProvider = Provider<GoRouter>((ref) {
       // by test), the literal route + param route is unambiguous.
       GoRoute(
         path: AppRoutes.historyPrice,
-        name: 'history-price',
+        name: AppRoutes.historyPriceName,
         builder: (context, state) => const PriceHistoryScreen(),
       ),
       GoRoute(
         path: AppRoutes.historyPriceItemPattern,
-        name: 'history-price-item',
+        name: AppRoutes.historyPriceItemName,
         builder: (context, state) => PriceHistoryScreen(
           itemId: state.pathParameters[AppRoutes.itemIdParam],
         ),

@@ -11,6 +11,7 @@ import 'package:rukn/core/widgets/nav_dock.dart';
 import 'package:rukn/features/spaces/space_model.dart';
 import 'package:rukn/features/spaces/spaces_providers.dart';
 import 'package:rukn/features/spaces/spaces_repository.dart';
+import 'package:rukn/features/spaces/supabase_spaces_remote_source.dart';
 import 'package:rukn/features/walkthrough/walkthrough_providers.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -22,10 +23,12 @@ class _FakeSpacesRepository extends SpacesRepository {
   // 10s periodic timer that trips the widget-test pending-timer invariant.
   _FakeSpacesRepository()
     : super(
-        SupabaseClient(
-          'http://localhost',
-          'test',
-          authOptions: const AuthClientOptions(autoRefreshToken: false),
+        SupabaseSpacesRemoteSource(
+          SupabaseClient(
+            'http://localhost',
+            'test',
+            authOptions: const AuthClientOptions(autoRefreshToken: false),
+          ),
         ),
       );
 

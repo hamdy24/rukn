@@ -1,19 +1,18 @@
-import 'package:supabase_flutter/supabase_flutter.dart';
-
 import 'inventory_item.dart';
+import 'inventory_remote_source.dart';
 
 /// Item CRUD + realtime sync (FR-INV-02) and 1-tap toggle (FR-INV-03).
+///
+/// Domain-facing facade over [InventoryRemoteSource] (PR #2 review, clean
+/// architecture): no Supabase client, row → entity conversion in the remote
+/// source.
 class InventoryRepository {
-  InventoryRepository(this._client);
+  InventoryRepository(this._remoteSource);
 
-  final SupabaseClient _client;
+  final InventoryRemoteSource _remoteSource;
 
-  Stream<List<InventoryItem>> watchItems(String spaceId) => _client
-      .from('items')
-      .stream(primaryKey: ['item_id'])
-      .eq('space_id', spaceId)
-      .order('created_at')
-      .map((rows) => rows.map(InventoryItem.fromMap).toList());
+  Stream<List<InventoryItem>> watchItems(String spaceId) =>
+      _remoteSource.watchItems(spaceId);
 
   Future<InventoryItem> createItem({
     required String spaceId,
@@ -22,34 +21,22 @@ class InventoryRepository {
     Priority priority = Priority.essential,
     num? neededQuantity,
     String? neededUnit,
-  }) async {
-    final payload = <String, dynamic>{
-      'space_id': spaceId,
-      'name': name,
-      'priority': priority.value,
-      'updated_by': _client.auth.currentUser?.id,
-    };
-    if (categoryId != null) payload['category_id'] = categoryId;
-    if (neededQuantity != null) payload['needed_quantity'] = neededQuantity;
-    if (neededUnit != null) payload['needed_unit'] = neededUnit;
-    final row =
-        await _client.from('items').insert(payload).select().single();
-    return InventoryItem.fromMap(row);
-  }
+  }) => _remoteSource.createItem(
+    spaceId: spaceId,
+    name: name,
+    categoryId: categoryId,
+    priority: priority,
+    neededQuantity: neededQuantity,
+    neededUnit: neededUnit,
+  );
 
-  Future<void> updateItem(String itemId, Map<String, dynamic> patch) async {
-    await _client
-        .from('items')
-        .update({...patch, 'updated_by': _client.auth.currentUser?.id})
-        .eq('item_id', itemId);
-  }
+  Future<void> updateItem(String itemId, Map<String, dynamic> patch) =>
+      _remoteSource.updateItem(itemId, patch);
 
   /// 1-tap status toggle (FR-INV-03): pass the item's current status.
-  Future<void> toggleStatus(InventoryItem item) => updateItem(
-        item.itemId,
-        {'stock_status': item.nextStatus.stockStatus.value},
-      );
+  Future<void> toggleStatus(InventoryItem item) => updateItem(item.itemId, {
+    'stock_status': item.nextStatus.stockStatus.value,
+  });
 
-  Future<void> deleteItem(String itemId) =>
-      _client.from('items').delete().eq('item_id', itemId);
+  Future<void> deleteItem(String itemId) => _remoteSource.deleteItem(itemId);
 }

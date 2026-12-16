@@ -884,6 +884,9 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get actionFailed => 'حدث خطأ ما. حاول مرة أخرى.';
+
+  @override
   String get itemNameFallback => 'العنصر';
 
   @override
