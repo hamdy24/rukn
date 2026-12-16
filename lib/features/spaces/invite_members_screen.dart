@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:share_plus/share_plus.dart';
 
 import '../../core/routing/app_routes.dart';
 import '../../core/theme/app_theme.dart';
@@ -17,11 +18,9 @@ import 'spaces_providers.dart';
 import 'spaces_screen.dart';
 
 /// B3 "Invite Members" (FR-SPC-03): QR disc + how-it-works copy + the
-/// selectable 6-character invitation code + Copy Code.
-///
-/// The design's Share button is deferred (Stage 6 flag): no share/url_
-/// launcher dependency exists in pubspec.yaml and adding one needs hamdy's
-/// approval — Copy Code covers the manual path.
+/// selectable 6-character invitation code, Copy Code, and Share
+/// Invitation — `share_plus` hands the invite text to the OS share sheet
+/// (dependency approved by hamdy this session).
 class InviteMembersScreen extends ConsumerWidget {
   const InviteMembersScreen({super.key, required this.spaceId});
 
@@ -107,9 +106,7 @@ class InviteMembersScreen extends ConsumerWidget {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const Center(
-                child: IconDisc(Icons.qr_code_2, size: 56),
-              ),
+              const Center(child: IconDisc(Icons.qr_code_2, size: 56)),
               const SizedBox(height: AppTheme.gutterLg),
               Text(
                 space.name,
@@ -213,6 +210,36 @@ class InviteMembersScreen extends ConsumerWidget {
                         l10n.codeCopied,
                         tone: ToastTone.success,
                       );
+                    },
+                  ),
+                ),
+                const SizedBox(height: AppTheme.gutterSm),
+                SizedBox(
+                  height: 48,
+                  child: PillButton(
+                    l10n.shareInvitation,
+                    variant: PillButtonVariant.secondary,
+                    icon: Icons.share,
+                    onPressed: () async {
+                      try {
+                        await SharePlus.instance.share(
+                          ShareParams(
+                            text: l10n.shareInviteText(
+                              space.name,
+                              code.toUpperCase(),
+                            ),
+                          ),
+                        );
+                      } catch (_) {
+                        if (!context.mounted) return;
+                        // Present a clean message, not the raw exception
+                        // (the app-wide error handler lands later).
+                        AppToast.show(
+                          context,
+                          l10n.actionFailed,
+                          tone: ToastTone.error,
+                        );
+                      }
                     },
                   ),
                 ),

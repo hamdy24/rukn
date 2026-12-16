@@ -1,8 +1,10 @@
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../features/history/history_repository.dart';
+import '../../features/history/supabase_history_remote_source.dart';
 import '../../features/inventory/inventory_item.dart';
 import '../../features/inventory/inventory_repository.dart';
+import '../../features/inventory/supabase_inventory_remote_source.dart';
 import '../config/app_config.dart';
 import 'offline_queue.dart';
 
@@ -50,8 +52,10 @@ Future<void> replayWithSupabase() async {
   _replaying = true;
   try {
     final client = Supabase.instance.client;
-    final history = HistoryRepository(client);
-    final inventory = InventoryRepository(client);
+    final history = HistoryRepository(SupabaseHistoryRemoteSource(client));
+    final inventory = InventoryRepository(
+      SupabaseInventoryRemoteSource(client),
+    );
     await replayPendingOps(
       queue: OfflineQueue(),
       apply: (op) => _applyOp(op, history, inventory),
@@ -85,10 +89,9 @@ Future<void> _applyOp(
         updatedHomeStock: op['quantity'] as num,
       );
     case kOpToggle:
-      await inventory.updateItem(
-        op['item_id'] as String,
-        {'stock_status': op['stock_status'] as String},
-      );
+      await inventory.updateItem(op['item_id'] as String, {
+        'stock_status': op['stock_status'] as String,
+      });
     default:
       throw StateError('Unknown queued op: ${op['op']}');
   }

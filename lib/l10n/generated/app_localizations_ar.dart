@@ -601,6 +601,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get spaceNameError => 'أدخل اسماً للمساحة (حرفان على الأقل).';
 
   @override
+  String get spaceNameEmpty => 'لا يمكن أن يكون اسم المساحة فارغاً.';
+
+  @override
   String get currencyLabel => 'العملة';
 
   @override
@@ -611,6 +614,40 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get currencyUsdName => 'دولار أمريكي';
+
+  @override
+  String get editSpace => 'تعديل المساحة';
+
+  @override
+  String get editAction => 'تعديل';
+
+  @override
+  String get saveChanges => 'حفظ التغييرات';
+
+  @override
+  String get currencyChangeNote =>
+      'تغيير العملة يُطبَّق على المشتريات الجديدة فقط.';
+
+  @override
+  String get editSpaceSaved => 'تم تحديث بيانات المساحة.';
+
+  @override
+  String currencyChangeDialogTitle(String currency) {
+    return 'هل تريد تغيير عملة المساحة إلى $currency؟';
+  }
+
+  @override
+  String get currencyDlgBefore => 'ستظل المشتريات السابقة مسجّلة بعملة ';
+
+  @override
+  String get currencyDlgMiddle =>
+      ' ولن تُحوَّل أو تُعاد كتابتها. وسيُستعمل الدفع الجديد بعملة ';
+
+  @override
+  String get currencyDlgAfter => '.';
+
+  @override
+  String get currencyChangeConfirm => 'تأكيد التغيير';
 
   @override
   String spaceReady(String name) {
@@ -757,6 +794,14 @@ class AppLocalizationsAr extends AppLocalizations {
   String get codeCopied => 'تم نسخ رمز الدعوة';
 
   @override
+  String get shareInvitation => 'مشاركة الدعوة';
+
+  @override
+  String shareInviteText(String name, String code) {
+    return 'انضم إلى مساحتي في Rukn: $name! استخدم رمز الدعوة $code من «انضمام للمساحة» داخل Rukn.';
+  }
+
+  @override
   String get spaceNotFoundTitle => 'المساحة غير موجودة';
 
   @override
@@ -837,6 +882,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String loadFailedPriceHistory(String error) {
     return 'تعذّر تحميل تاريخ الأسعار: $error';
   }
+
+  @override
+  String get actionFailed => 'حدث خطأ ما. حاول مرة أخرى.';
 
   @override
   String get itemNameFallback => 'العنصر';

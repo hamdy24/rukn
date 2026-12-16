@@ -7,6 +7,7 @@ import '../../core/theme/app_theme.dart';
 import '../../core/widgets/app_dialog.dart';
 import '../../core/widgets/badge.dart';
 import '../../core/widgets/button.dart';
+import '../../core/widgets/chip.dart';
 import '../../core/widgets/ledger_art.dart';
 import '../../core/widgets/mistara.dart';
 import '../../core/widgets/skeleton.dart';
@@ -22,8 +23,9 @@ import 'spaces_screen.dart';
 /// with per-member rows (owner can remove others — J-8), the full-width
 /// Invite Members action, and the danger row into Membership & Removal.
 ///
-/// The design's Edit pill is deferred (Stage 6 flag J-3): no `updateSpace`
-/// backend exists yet, so building it would need a gated non-UI commit.
+/// The header's Edit pill opens Edit Space (J-3 resolved — the
+/// `updateSpace` backend landed in migration 0013). Both roles may edit
+/// (FR-SPC-02), so the pill is not role-gated, matching the design.
 class SpaceDetailsScreen extends ConsumerWidget {
   const SpaceDetailsScreen({super.key, required this.spaceId});
 
@@ -33,6 +35,7 @@ class SpaceDetailsScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
     final spacesAsync = ref.watch(spacesProvider);
     final spaces = spacesAsync.value ?? const <Space>[];
     Space? space;
@@ -76,6 +79,22 @@ class SpaceDetailsScreen extends ConsumerWidget {
                       style: theme.textTheme.headlineLarge,
                     ),
                   ),
+                  if (space != null) ...[
+                    const SizedBox(width: AppTheme.gutterSm),
+                    QuietPill(
+                      label: l10n.editAction,
+                      icon: Icons.edit,
+                      background: scheme.surfaceContainerLowest,
+                      minHeight: 40,
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 14,
+                        vertical: 6,
+                      ),
+                      shadow: AppTheme.shadowSm,
+                      onTap: () =>
+                          context.push(AppRoutes.spaceEdit(spaceId)),
+                    ),
+                  ],
                 ],
               ),
             ),
@@ -336,6 +355,8 @@ class SpaceDetailsScreen extends ConsumerWidget {
     }
   }
 }
+
+
 
 /// One member row: 36px tonal avatar + name (You) + equal-access line,
 /// with the owner-only trailing remove action.

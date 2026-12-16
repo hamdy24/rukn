@@ -3,12 +3,13 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../core/config/app_config.dart';
 import 'auth_repository.dart';
+import 'supabase_auth_remote_source.dart';
 
 final authRepositoryProvider = Provider<AuthRepository>((ref) {
   if (!AppConfig.hasSupabaseConfig) {
     throw StateError('Supabase not configured (config.json missing)');
   }
-  return AuthRepository(Supabase.instance.client);
+  return AuthRepository(SupabaseAuthRemoteSource(Supabase.instance.client));
 });
 
 /// Current session user; null when signed out or Supabase unconfigured.
