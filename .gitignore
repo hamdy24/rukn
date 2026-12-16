@@ -65,3 +65,7 @@ secrets/
 key.properties
 service-account*.json
 supabase/.temp/
+# Never-commit (D-021 + standing rule): generated keys file, agent handoff doc, logo asset
+lib/firebase_options.dart
+HANDOFF_UI_REFACTOR.md
+assets/rukn_logo.png
